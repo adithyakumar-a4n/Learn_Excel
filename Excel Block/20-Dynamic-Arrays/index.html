@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fill many cells with one formula.">
+    <title>Dynamic Arrays | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html" aria-current="page">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../19-Flexible-Lookups/index.html">← Previous: Flexible Lookups</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../21-Data-Validation/index.html">Next: Data Validation →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Dynamic-Arrays" data-kind="lesson">
+        <p class="meta">Lesson 20 of 50 · Working with Data · Intermediate</p>
+        <h1>Dynamic Arrays</h1>
+        <p class="lead">Fill many cells with one formula.</p>
+        <p class="needs"><strong>Microsoft 365.</strong> The main functions of this lesson need Microsoft 365 or a recent version of Excel. The sheets on this page work without it.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#one-formula-many-cells">One formula, many cells</a></li>
+                <li><a href="#modern-and-classic-arrays">Modern and classic arrays</a></li>
+                <li><a href="#filter-only-the-rows-that-fit">FILTER: only the rows that fit</a></li>
+                <li><a href="#sort-sortby-and-unique">SORT, SORTBY and UNIQUE</a></li>
+                <li><a href="#make-numbers-with-sequence">Make numbers with SEQUENCE</a></li>
+                <li><a href="#a-small-search-tool">A small search tool</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Read a spill range, and repair <code>#SPILL!</code>.</li>
+            <li>Tell modern arrays from classic ones, and refer to both.</li>
+            <li>Filter, sort and shorten lists with formulas.</li>
+            <li>Combine these functions to build a small report.</li>
+            <li>Do the same in older versions.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="one-formula-many-cells">One formula, many cells</h2>
+            <p>A formula can return a whole list. It <strong>spills</strong> into the cells below and beside it.</p>
+            <figure class="xl" data-tools="steps" data-start="E2">
+            <figcaption>One formula for the column</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Item</th><th>Price</th><th>Sold</th><td></td><th>Income</th><th>Sum</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td></td><td data-input="=B2:B5*C2:C5" data-format="₹#,##0">₹800</td><td></td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td></td><td data-input="" data-format="₹#,##0">₹875</td><td></td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td></td><td data-input="" data-format="₹#,##0">₹900</td><td></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td></td><td data-input="" data-format="₹#,##0">₹720</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Block the way","set":{"E4":"X"},"select":"E2","note":"#SPILL! means that a cell in the way is not empty. Delete the X."},{"label":"Use the whole result","set":{"F2":"=SUM(E2#)"},"select":"F2","note":"E2# means everything that spills from E2, however long it is."}]}</script>
+            </figure>
+            <p>Only <code>E2</code> contains the formula. You change it there, and the other cells follow. Click one of them: the formula bar shows the formula in grey, and a thin blue frame with a soft shadow surrounds the whole result.</p>
+            <p>The sign <code>#</code> after a cell means its complete spill range.</p>
+        </section>
+
+        <section>
+            <h2 id="modern-and-classic-arrays">Modern and classic arrays</h2>
+            <p>Before dynamic arrays, you had to select all cells of the result first and finish with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>. You still meet these <strong>classic arrays</strong> in older files. Click the cells in <code>D</code> and in <code>F</code>, and compare the frame and the formula bar:</p>
+            <figure class="xl" data-tools="array formulas" data-start="D3">
+            <figcaption>The same formula, entered in two ways</figcaption>
+            <div class="scroll">
+            <table data-name="Orders" data-rows="8" data-cols="8">
+            <tr><th>Item</th><th>Price</th><th>Sold</th><th>Modern</th><td></td><th>Classic</th><td></td><td></td></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td data-input="=B2:B5*C2:C5">800</td><td></td><td data-input="">800</td><td></td><td></td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td data-input="">875</td><td></td><td data-input="">875</td><td></td><td></td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td data-input="">900</td><td></td><td data-input="">900</td><td></td><td></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td data-input="">720</td><td></td><td data-input="">720</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"arrays":[{"sheet":"Orders","range":"F2:F5","formula":"=B2:B5*C2:C5"}],"actions":[{"label":"Block the modern one","set":{"D4":"X"},"select":"D2","note":"The dashed frame shows the cells that the result needs. Something in D4 is in the way."},{"label":"Change one classic cell","set":{"F4":"5"},"select":"F4","note":"Excel refuses: “You can't change part of an array.” The four cells belong together."},{"label":"Select too many cells","set":{"H2:H7":"{=B2:B5*C2:C5}"},"select":"H6","note":"A classic array does not fit itself to the result. The two extra cells show #N/A."}]}</script>
+            </figure>
+            <p>Now enter a classic array yourself: press <strong>Reset</strong>, select <code>H2:H5</code>, type <code>=B2:B5*2</code> and press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>. The button below the sheet does the same.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col"></th><th scope="col">Modern (dynamic)</th><th scope="col">Classic</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>You finish with</td><td><kbd>Enter</kbd></td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>, after selecting all cells</td></tr>
+            <tr><td>Formula bar</td><td><code>=B2:B5*C2:C5</code>, grey in the spilled cells</td><td><code>{=B2:B5*C2:C5}</code> in every cell</td></tr>
+            <tr><td>Frame</td><td>Blue, when you select one of the cells</td><td>None</td></tr>
+            <tr><td>Size</td><td>Fits the result</td><td>Stays as you selected it</td></tr>
+            <tr><td>To change it</td><td>Change the first cell</td><td>Change all cells together</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Never type the curly brackets yourself. Excel would read the formula as text.</p>
+            <h3 id="refer-to-the-result">Refer to the result</h3>
+            <p>When you write a formula and point at a whole array, Excel writes <code>C2#</code> for a modern one, and a normal range such as <code>E2:E4</code> for a classic one. The difference shows when the data changes:</p>
+            <figure class="xl" data-tools="steps" data-start="G2">
+            <figcaption>A new city arrives</figcaption>
+            <div class="scroll">
+            <table data-name="Orders" data-rows="7" data-cols="7">
+            <tr><th>City</th><td></td><th>Modern</th><td></td><th>Classic</th><td></td><th>Cities</th></tr>
+            <tr><td>Delhi</td><td></td><td data-input="=UNIQUE(A2:A7)">Delhi</td><td></td><td data-input="">Delhi</td><td></td><td data-input="=COUNTA(C2#)">3</td></tr>
+            <tr><td>Hyderabad</td><td></td><td data-input="">Hyderabad</td><td></td><td data-input="">Hyderabad</td><td></td><td data-input="=COUNTA(E2:E4)">3</td></tr>
+            <tr><td>Mumbai</td><td></td><td data-input="">Mumbai</td><td></td><td data-input="">Mumbai</td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"arrays":[{"sheet":"Orders","range":"E2:E4","formula":"=UNIQUE(A2:A7)"}],"actions":[{"label":"A fourth city","set":{"A7":"Pune"},"select":"G2","note":"The modern list grew, and C2# grew with it. The classic list has no room for Pune."},{"label":"Only two cities","set":{"A4":"Delhi","A6":"Delhi"},"select":"G3","note":"The modern list became shorter. The classic one fills its last cell with #N/A, and COUNTA counts that too."}]}</script>
+            </figure>
+            <h3 id="one-value-from-a-list">One value from a list: @</h3>
+            <p>The sign <code>@</code> does the opposite of spilling. It takes only the value from the row of the formula:</p>
+            <figure class="xl" data-tools="steps" data-start="D3">
+            <figcaption>With and without @</figcaption>
+            <div class="scroll">
+            <table data-name="Prices">
+            <tr><th>Item</th><th>Price</th><td></td><th>With @</th><td></td><th>Without</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td data-input="=@B2:B5">₹20</td><td></td><td data-input="=B2:B5" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td data-input="=@B2:B5">₹35</td><td></td><td data-input="" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td data-input="=@B2:B5">₹15</td><td></td><td data-input="" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td></td><td data-input="=@B2:B5">₹60</td><td></td><td data-input="" data-format="₹#,##0">₹60</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Outside the list","set":{"D6":"=@B2:B5"},"select":"D6","note":"There is no price in row 6 of the list, so Excel shows #VALUE!."}]}</script>
+            </figure>
+            <p>Excel adds <code>@</code> when it opens some formulas from an older version, so that they keep their old result. When you want the whole list, delete it.</p>
+        </section>
+
+        <section>
+            <h2 id="filter-only-the-rows-that-fit">FILTER: only the rows that fit</h2>
+            <figure class="xl" data-tools="steps" data-start="F3">
+            <figcaption>All orders of one city</figcaption>
+            <div class="scroll">
+            <table data-name="Sales" data-rows="10" data-cols="8">
+            <tr><th>City</th><th>Item</th><th>Sold</th><th>Income</th><th>Show</th><th>Hyderabad</th><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Tea</td><td>40</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Coffee</td><td>25</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td data-input="=FILTER(B2:D9,A2:A9=F1,&quot;No orders&quot;)">Tea</td><td data-input="">40</td><td data-input="" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Mumbai</td><td>Cake</td><td>12</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td data-input="">Cake</td><td data-input="">9</td><td data-input="" data-format="₹#,##0">₹540</td></tr>
+            <tr><td>Delhi</td><td>Tea</td><td>31</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td data-input="">Coffee</td><td data-input="">18</td><td data-input="" data-format="₹#,##0">₹630</td></tr>
+            <tr><td>Hyderabad</td><td>Cake</td><td>9</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Coffee</td><td>22</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Cake</td><td>14</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Coffee</td><td>18</td><td data-input="630" data-format="₹#,##0">₹630</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Another city","set":{"F1":"Delhi"},"select":"F3","note":"The list is as long as it must be: three rows this time."},{"label":"A city without orders","set":{"F1":"Pune"},"select":"F3","note":"The third part of FILTER is shown when no row fits."}]}</script>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Conditions</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Both must be true</td><td><code>=FILTER(A2:D9,(A2:A9=&quot;Delhi&quot;)*(D2:D9&gt;800))</code></td></tr>
+            <tr><td>One is enough</td><td><code>=FILTER(A2:D9,(A2:A9=&quot;Delhi&quot;)+(A2:A9=&quot;Pune&quot;))</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Multiplication means AND. Addition means OR.</p>
+        </section>
+
+        <section>
+            <h2 id="sort-sortby-and-unique">SORT, SORTBY and UNIQUE</h2>
+            <figure class="xl" data-tools="steps" data-start="D2">
+            <figcaption>Lists that keep themselves in order</figcaption>
+            <div class="scroll">
+            <table data-name="Sales">
+            <tr><th>Item</th><th>Income</th><td></td><th>Best first</th><td></td><th>Cities in order</th></tr>
+            <tr><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td data-input="=SORT(A2:B7,2,-1)">Cake</td><td data-input="" data-format="₹#,##0">₹1,260</td><td data-input="=SORTBY(A2:A7,B2:B7,-1)">Cake</td></tr>
+            <tr><td>Coffee</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td data-input="">Coffee</td><td data-input="" data-format="₹#,##0">₹1,050</td><td data-input="">Coffee</td></tr>
+            <tr><td>Samosa</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td data-input="">Samosa</td><td data-input="" data-format="₹#,##0">₹900</td><td data-input="">Samosa</td></tr>
+            <tr><td>Juice</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td data-input="">Tea</td><td data-input="" data-format="₹#,##0">₹800</td><td data-input="">Tea</td></tr>
+            <tr><td>Cake</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td data-input="">Juice</td><td data-input="" data-format="₹#,##0">₹640</td><td data-input="">Juice</td></tr>
+            <tr><td>Ladoo</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td data-input="">Ladoo</td><td data-input="" data-format="₹#,##0">₹310</td><td data-input="">Ladoo</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"A new best seller","set":{"B5":"2000"},"select":"D2","note":"Juice moved to the top without a click."}]}</script>
+            </figure>
+            <p><code>SORT(list, 2, -1)</code> sorts by the second column, from large to small. <code>SORTBY</code> sorts a list by another list, which you do not have to show.</p>
+            <figure class="xl" data-tools="steps" data-start="C2">
+            <figcaption>Every city once</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>City</th><th>Income</th><th>Cities</th><th>Their income</th></tr>
+            <tr><td>Delhi</td><td>875</td><td data-input="=SORT(UNIQUE(A2:A8))">Delhi</td><td data-input="=SUMIF(A2:A8,C2#,B2:B8)" data-format="₹#,##0">₹1,495</td></tr>
+            <tr><td>Hyderabad</td><td>800</td><td data-input="">Hyderabad</td><td data-input="" data-format="₹#,##0">₹1,340</td></tr>
+            <tr><td>Delhi</td><td>620</td><td data-input="">Mumbai</td><td data-input="" data-format="₹#,##0">₹1,490</td></tr>
+            <tr><td>Mumbai</td><td>720</td><td data-input="">Pune</td><td data-input="" data-format="₹#,##0">₹410</td></tr>
+            <tr><td>Hyderabad</td><td>540</td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Pune</td><td>410</td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>770</td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>This is a report with two formulas. <code>C2#</code> gives the whole list of cities to <code>SUMIF</code>. When a new city appears in the data, the report grows.</p>
+            <div class="choice">
+            <p>How do you count how many different cities are in A2:A8?</p>
+            <ul>
+            <li><code>=COUNTA(A2:A8)</code> <span class="why">This counts all rows: 7.</span></li>
+            <li data-right><code>=COUNTA(UNIQUE(A2:A8))</code> <span class="why">(right) UNIQUE leaves each city once, then COUNTA counts them.</span></li>
+            <li><code>=UNIQUE(A2:A8)</code> <span class="why">This shows the cities, but it does not count them.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="make-numbers-with-sequence">Make numbers with SEQUENCE</h2>
+            <figure class="xl" data-tools="steps" data-start="A2">
+            <figcaption>A list of dates</figcaption>
+            <div class="scroll">
+            <table data-name="Numbers" data-rows="8" data-cols="6">
+            <tr><th>Seven days</th><td></td><th>A table with 3 rows and 4 columns</th><td></td><td></td><td></td></tr>
+            <tr><td data-input="=SEQUENCE(7,1,DATE(2026,3,2))" data-format="ddd d mmm">Mon 2 Mar</td><td></td><td data-input="=SEQUENCE(3,4)" data-format="0">1</td><td data-input="" data-format="0">2</td><td data-input="" data-format="0">3</td><td data-input="" data-format="0">4</td></tr>
+            </table>
+            </div>
+            </figure>
+            <p><code>SEQUENCE(rows, columns, start, step)</code> creates calendars, numbers for rows, and test data. <code>TEXTSPLIT</code> from <a href="../15-Cleaning-Text/index.html">Cleaning Text</a> also spills.</p>
+        </section>
+
+        <section>
+            <h2 id="a-small-search-tool">A small search tool</h2>
+            <p>Put the functions together, from the inside to the outside: first filter, then sort.</p>
+            <figure class="xl" data-tools="steps" data-start="E3">
+            <figcaption>Type a part of a name</figcaption>
+            <div class="scroll">
+            <table data-name="Menu" data-rows="9" data-cols="6">
+            <tr><th>Item</th><th>Group</th><th>Price</th><th>Search</th><th>co</th><td></td></tr>
+            <tr><td>Black tea</td><td>Drinks</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td><td></td></tr>
+            <tr><td>Cold coffee</td><td>Drinks</td><td data-input="45" data-format="₹#,##0">₹45</td><td></td><td data-input="=SORT(FILTER(CHOOSECOLS(A2:C8,1,3),ISNUMBER(SEARCH(E1,A2:A8)),&quot;Nothing found&quot;),2,-1)">Chocolate cake</td><td data-input="" data-format="₹#,##0">₹75</td></tr>
+            <tr><td>Coffee</td><td>Drinks</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td data-input="">Cold coffee</td><td data-input="" data-format="₹#,##0">₹45</td></tr>
+            <tr><td>Green tea</td><td>Drinks</td><td data-input="25" data-format="₹#,##0">₹25</td><td></td><td data-input="">Coffee</td><td data-input="" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Samosa</td><td>Snacks</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td data-input="">Coconut ladoo</td><td data-input="" data-format="₹#,##0">₹30</td></tr>
+            <tr><td>Chocolate cake</td><td>Sweets</td><td data-input="75" data-format="₹#,##0">₹75</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Coconut ladoo</td><td>Sweets</td><td data-input="30" data-format="₹#,##0">₹30</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Search for tea","set":{"E1":"tea"},"select":"E3","note":"SEARCH finds the letters anywhere, and ISNUMBER turns the answer into TRUE or FALSE."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li>**<code>#SPILL!</code>:** look for a value, a space or a merged cell in the dashed frame. Excel Tables also cannot contain a spilling formula.</li>
+            <li>**<code>#CALC!</code>:** <code>FILTER</code> found nothing, and its third part is missing.</li>
+            <li>**<code>{ }</code> typed by hand:** the formula becomes text. Only <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> makes a classic array.</li>
+            <li><strong>Typing into a spilled cell:</strong> you block the result. Change the first cell instead.</li>
+            <li><strong>A fixed range below a list that grows:</strong> use the <code>#</code> or an Excel Table.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <figure class="xl xl-task" data-tools="steps" data-start="E2">
+            <figcaption>Task 1: All large orders</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Item</th><th>Income</th></tr>
+            <tr><td>Hyderabad</td><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Cake</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Tea</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Coffee</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Pune</td><td>Tea</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"E2","answer":"=FILTER(A2:C8,C2:C8>=700)","area":"E2:G5","tests":[{"C2":"100"},{"C5":"701"}],"hints":["The list is A2:C8. The test looks at C2:C8.","“From 700 on” is >=700."],"miss":"Show all three columns of the orders from ₹700 on."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="steps" data-start="D2">
+            <figcaption>Task 2: The top three</figcaption>
+            <div class="scroll">
+            <table data-name="Sales">
+            <tr><th>Item</th><th>Income</th><td></td><th>Item</th><th>Income</th></tr>
+            <tr><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Coffee</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Samosa</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Juice</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td></td><td></td></tr>
+            <tr><td>Cake</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td></td><td></td></tr>
+            <tr><td>Ladoo</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=TAKE(SORT(A2:B7,2,-1),3)","area":"D2:E4","tests":[{"B7":"5000"}],"hints":["First sort the list by its second column, from large to small.","TAKE(list,3) keeps the first three rows."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="steps" data-start="D2">
+            <figcaption>Task 3: Count the customers</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Customer</th><td></td><th>Different customers</th></tr>
+            <tr><td>1</td><td>C1</td><td></td><td></td></tr>
+            <tr><td>2</td><td>C2</td><td></td><td></td></tr>
+            <tr><td>3</td><td>C1</td><td></td><td></td></tr>
+            <tr><td>4</td><td>C3</td><td></td><td></td></tr>
+            <tr><td>5</td><td>C2</td><td></td><td></td></tr>
+            <tr><td>6</td><td>C4</td><td></td><td></td></tr>
+            <tr><td>7</td><td>C1</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=COUNTA(UNIQUE(B2:B8))","tests":[{"B3":"C9"},{"B8":"C1"}],"hints":["Every customer counts once, also with several orders.","Which function removes the repeated values?"]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="steps" data-start="E2">
+            <figcaption>Task 4: Two conditions</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Item</th><th>Income</th></tr>
+            <tr><td>Hyderabad</td><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Cake</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Tea</td><td data-input="520" data-format="₹#,##0">₹520</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Cake</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Pune</td><td>Tea</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"E2","answer":"=FILTER(A2:C8,(A2:A8=\"Delhi\")*(C2:C8>600),\"None\")","area":"E2:G4","tests":[{"C3":"10"},{"A6":"Delhi","C6":"999"}],"hints":["Multiply two tests, each in its own brackets."],"miss":"Show the orders from Delhi with more than ₹600."}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <div class="workbook">
+            <p class="files"><a href="dynamic-report-starter.xlsx" download>Download the starter workbook</a> <a href="dynamic-report-solution.xlsx" download>Download the solution</a> <a href="array-lab.xlsx" download>array-lab.xlsx</a></p>
+            <ol>
+            <li>In <code>A5</code>, make a sorted list of all cities. In <code>B5</code> and <code>C5</code>, calculate the income and the number of orders with one formula each. Use <code>A5#</code>.</li>
+            <li>In <code>E5</code>, show the ten largest orders of the city in <code>B2</code>: order, date, item and amount.</li>
+            <li>Build it step by step: <code>FILTER</code>, then <code>CHOOSECOLS</code>, then <code>SORT</code>, then <code>TAKE</code>.</li>
+            <li>Change the city in <code>B2</code>. The solution has a dropdown there; <a href="../21-Data-Validation/index.html">Data Validation</a> shows how to make one.</li>
+            <li>For modern and classic arrays, open <code>array-lab.xlsx</code>. It has 40 orders, a sheet with both kinds side by side, and a sheet to practise on.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>A5</code> on the sheet Report</td><td>Delhi</td></tr>
+            <tr><td><code>B5</code> on the sheet Report</td><td>₹67,840</td></tr>
+            <tr><td><code>H5</code> on the sheet Report</td><td>₹2,320</td></tr>
+            <tr><td>Different items</td><td>9</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <details class="quiz">
+            <summary>What does <code>A5#</code> mean?</summary>
+            <p>All cells into which the formula in <code>A5</code> spills.</p>
+            </details>
+            <details class="quiz">
+            <summary>A formula stands in curly brackets. What does that tell you?</summary>
+            <p>It is a classic array, entered with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>. All its cells must be changed together.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do you repair <code>#SPILL!</code>?</summary>
+            <p>Empty the cells where the result wants to go, or undo merged cells there.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do you write OR in a <code>FILTER</code>?</summary>
+            <p>Add the tests: <code>(test1)+(test2)</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>What is the difference between <code>SORT</code> and <code>SORTBY</code>?</summary>
+            <p><code>SORT</code> sorts by one of its own columns. <code>SORTBY</code> sorts by any other list.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>One formula can fill many cells. <code>FILTER</code> keeps rows, <code>SORT</code> and <code>SORTBY</code> order them, <code>UNIQUE</code> removes repeats, and <code>SEQUENCE</code> counts. Use <code>#</code> for the whole result. Multiply tests for AND, and add them for OR.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="from-classic-to-modern">From classic to modern</h3>
+            <p>Click a cell of the classic array and press <kbd>Ctrl</kbd> + <kbd>/</kbd> to select all of it. Copy the formula from the formula bar, delete the cells, and enter it again in the first cell with <kbd>Enter</kbd>. A classic formula in a single cell needs less: click into the formula bar and press <kbd>Enter</kbd>.</p>
+            <h3 id="older-versions">Older versions</h3>
+            <p><code>FILTER</code>, <code>SORT</code>, <code>SORTBY</code>, <code>UNIQUE</code> and <code>SEQUENCE</code> came with Excel 2021. <code>TAKE</code> and <code>CHOOSECOLS</code> came with Excel 2024. Before that, use these ways:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">New</th><th scope="col">In older versions</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>FILTER</code></td><td><strong>Data → Advanced</strong> with a range of conditions, or a PivotTable</td></tr>
+            <tr><td><code>UNIQUE</code></td><td><strong>Data → Remove Duplicates</strong> on a copy, or a PivotTable</td></tr>
+            <tr><td><code>SORT</code></td><td>Sort the data, or <code>LARGE</code> with <code>ROWS($1:1)</code></td></tr>
+            <tr><td>Many cells at once</td><td>Select the cells and press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="advanced-filter">Advanced Filter</h3>
+            <p>Write the conditions above the list, with the same headings. Conditions in one row mean AND. Conditions in different rows mean OR. Choose <strong>Copy to another location</strong> and <strong>Unique records only</strong> for a clean copy.</p>
+            <h3 id="unique-has-two-more-parts">UNIQUE has two more parts</h3>
+            <p><code>=UNIQUE(A2:A9,,TRUE)</code> shows only the values that appear exactly once. With <code>TRUE</code> as the second part, it compares columns instead of rows. This practice sheet knows only the first part.</p>
+            <h3 id="random-samples">Random samples</h3>
+            <p><code>=TAKE(SORTBY(A2:D99,RANDARRAY(98)),10)</code> picks ten random rows. They change with every calculation, so paste them as values.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../19-Flexible-Lookups/index.html">← Previous: Flexible Lookups</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../21-Data-Validation/index.html">Next: Data Validation →</a>
+        </nav>
+    </footer>
+</body>
+</html>
