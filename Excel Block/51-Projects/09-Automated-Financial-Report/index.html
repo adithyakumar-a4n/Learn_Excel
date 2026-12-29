@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Match two records of the same payments, and automate the report.">
+    <title>Automated Financial Report | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../08-Sales-Intelligence/index.html">← Previous: Sales Intelligence</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../10-Complete-Business-Analysis/index.html">Next: Complete Business Analysis →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 9 of 10 · Advanced · After lesson 49</p>
+        <h1>Automated Financial Report</h1>
+        <p class="lead">Match two records of the same payments, and automate the report.</p>
+        <p><strong>You will use:</strong> <a href="../../18-Lookups/index.html">Lookups</a>, <a href="../../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a>, <a href="../../47-Recording-Macros/index.html">Recording Macros</a>, <a href="../../48-Writing-VBA/index.html">Writing VBA</a>, <a href="../../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>Every month, the office compares the orders with the payments at the bank by hand. This takes a day, and mistakes stay. Build a workbook that finds <strong>who hasn't paid, who paid the wrong amount, and which payment belongs to nobody</strong>. Then make the report with one click.</p>
+            <p>Comparing two records of the same thing is called <strong>reconciliation</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <ul>
+            <li><strong>Orders:</strong> 90 orders from April to June, with the amount.</li>
+            <li><strong>Bank:</strong> every payment with a reference such as <code>TH-4003</code>. The number is the order.</li>
+            </ul>
+            <figure class="xl" data-tools="steps" data-start="D2">
+            <figcaption>The idea with four orders</figcaption>
+            <div class="scroll">
+            <table data-name="Match">
+            <tr><th>Order</th><th>Amount</th><th>Paid</th><th>Status</th><td></td><td></td><th>Reference</th><th>Paid</th></tr>
+            <tr><td>1</td><td data-input="500" data-format="₹#,##0">₹500</td><td data-input="=SUMIFS(H$2:H$5,G$2:G$5,&quot;TH-&quot;&amp;A2)" data-format="₹#,##0">₹500</td><td data-input="=IF(C2=0,&quot;Open&quot;,IF(C2=B2,&quot;OK&quot;,IF(C2&lt;B2,&quot;Too little&quot;,&quot;Too much&quot;)))">OK</td><td></td><td></td><td>TH-1</td><td data-input="500" data-format="₹#,##0">₹500</td></tr>
+            <tr><td>2</td><td data-input="800" data-format="₹#,##0">₹800</td><td data-input="=SUMIFS(H$2:H$5,G$2:G$5,&quot;TH-&quot;&amp;A3)" data-format="₹#,##0">₹750</td><td data-input="=IF(C3=0,&quot;Open&quot;,IF(C3=B3,&quot;OK&quot;,IF(C3&lt;B3,&quot;Too little&quot;,&quot;Too much&quot;)))">Too little</td><td></td><td></td><td>TH-2</td><td data-input="750" data-format="₹#,##0">₹750</td></tr>
+            <tr><td>3</td><td data-input="250" data-format="₹#,##0">₹250</td><td data-input="=SUMIFS(H$2:H$5,G$2:G$5,&quot;TH-&quot;&amp;A4)" data-format="₹#,##0">₹250</td><td data-input="=IF(C4=0,&quot;Open&quot;,IF(C4=B4,&quot;OK&quot;,IF(C4&lt;B4,&quot;Too little&quot;,&quot;Too much&quot;)))">OK</td><td></td><td></td><td>TH-3</td><td data-input="250" data-format="₹#,##0">₹250</td></tr>
+            <tr><td>4</td><td data-input="300" data-format="₹#,##0">₹300</td><td data-input="=SUMIFS(H$2:H$5,G$2:G$5,&quot;TH-&quot;&amp;A5)" data-format="₹#,##0">₹0</td><td data-input="=IF(C5=0,&quot;Open&quot;,IF(C5=B5,&quot;OK&quot;,IF(C5&lt;B5,&quot;Too little&quot;,&quot;Too much&quot;)))">Open</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"The last one pays","set":{"G5":"TH-4","H5":"300"},"select":"D5","note":"The order is found through its reference, and the status changes."},{"label":"Paid twice","set":{"G5":"TH-1","H5":"500"},"select":"D2","note":"Both payments are added up. So the double payment is visible."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="the-proof">The proof</h2>
+            <p>A reconciliation is finished only when both sides agree to the last rupee:</p>
+            <blockquote><p>Orders − what is still missing + what was paid too much + unknown payments = Bank</p></blockquote>
+            <p>If one side differs, something was overlooked. That's why the proof stands on the report, where everybody can see it.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="financial-report-starter.xlsx" download>Download the starter workbook</a> <a href="financial-report-solution.xlsx" download>Download the solution</a> <a href="monthly-report.bas" download>monthly-report.bas</a> <a href="monthly-report.ts" download>monthly-report.ts</a></p>
+            <ol>
+            <li>On <strong>Orders</strong>, add up all payments of each order. Several payments for one order must be added.</li>
+            <li>Calculate the difference and the status: <code>OK</code>, <code>Open</code>, <code>Too little</code> or <code>Too much</code>.</li>
+            <li>On <strong>Bank</strong>, take the order number out of the reference. Mark payments without an order as <code>Unknown</code>, and orders with more than one payment.</li>
+            <li>Fill in the report: how many orders have each status, and how much is missing.</li>
+            <li>How old are the open orders on 31 July? 0 to 30 days, 31 to 60, or more?</li>
+            <li>Write the proof. It must say <code>OK</code>.</li>
+            <li>Now automate it. Choose <strong>one</strong> way: import <code>monthly-report.bas</code> into a macro-enabled copy, or paste <code>monthly-report.ts</code> into the Code Editor of Office Scripts.</li>
+            <li>Read the code before you run it. It checks the proof first, and stops if it doesn't say <code>OK</code>. Then it lists the open orders on a sheet of their own.</li>
+            <li>Test it with a mistake: change one amount in <strong>Bank</strong> to a text. The order becomes <code>Open</code>, but the proof still says <code>OK</code>, because the amount is missing on both sides. Add a second check: <code>COUNT</code> of the amounts must equal <code>COUNTA</code>.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Orders without any payment <input type="text" autocomplete="off" data-answer="5" data-near="0.6"></label>
+            <label>Amount of these open orders <input type="text" autocomplete="off" data-answer="2095" data-near="0.6"></label>
+            <label>Orders that were paid with a wrong amount, too little or too much <input type="text" autocomplete="off" data-answer="3" data-near="0.6"></label>
+            <label>Amount of unknown payments <input type="text" autocomplete="off" data-answer="730" data-near="0.6"></label>
+            <label>Total of the bank <input type="text" autocomplete="off" data-answer="45070" data-near="0.6"></label>
+            <label>Open orders older than 60 days <input type="text" autocomplete="off" data-answer="4" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Orders without any payment</td><td>5</td></tr>
+            <tr><td>Amount of these open orders</td><td>₹2,095</td></tr>
+            <tr><td>Orders that were paid with a wrong amount, too little or too much</td><td>3</td></tr>
+            <tr><td>Amount of unknown payments</td><td>₹730</td></tr>
+            <tr><td>Total of the bank</td><td>₹45,070</td></tr>
+            <tr><td>Open orders older than 60 days</td><td>4</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>Nothing matches.</summary>
+            <p>Compare the types: the order is a number, and the reference is a text. Build the same text on both sides: <code>&quot;TH-&quot;&amp;A2</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>The proof differs by one amount.</summary>
+            <p>Look for this amount in the differences. Then try half of it: often a sign was wrong.</p>
+            </details>
+            <details class="quiz">
+            <summary>Why not XLOOKUP for the payment?</summary>
+            <p>It finds only the first one. An order that was paid twice would look fine. <code>SUMIFS</code> adds both.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write to the head of the office: how much is missing, which three orders come first, and which payment needs a question to the bank. Leave out the orders that are fine.</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Read both lists with Power Query from files, so that next month you only replace the files.</li>
+            <li>The macro can also mail the report. Think first: who may see it?</li>
+            <li>Warehouses count their goods, clinics count their medicine, and banks count their transfers. All of them compare two lists like this.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../08-Sales-Intelligence/index.html">← Previous: Sales Intelligence</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../10-Complete-Business-Analysis/index.html">Next: Complete Business Analysis →</a>
+        </nav>
+    </footer>
+</body>
+</html>
