@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Show money, percentages and dates without changing the values.">
+    <title>Number Formats | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html" aria-current="page">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../03-Formatting/index.html">← Previous: Formatting</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../05-Formulas/index.html">Next: Formulas →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Number-Formats" data-kind="lesson">
+        <p class="meta">Lesson 4 of 50 · Foundations · Beginner</p>
+        <h1>Number Formats</h1>
+        <p class="lead">Show money, percentages and dates without changing the values.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#the-value-and-what-you-see">The value and what you see</a></li>
+                <li><a href="#rounded-only-for-your-eyes">Rounded only for your eyes</a></li>
+                <li><a href="#percentages">Percentages</a></li>
+                <li><a href="#write-your-own-format">Write your own format</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Show a number as money, percentage, date, time or fraction.</li>
+            <li>Tell the value from what you see.</li>
+            <li>Write your own format code.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-value-and-what-you-see">The value and what you see</h2>
+            <p>A <strong>number format</strong> changes the look of a number. The value in the cell stays the same, and formulas use the value.</p>
+            <figure class="xl" data-tools="format codes" data-start="B2">
+            <figcaption>One value, many looks</figcaption>
+            <div class="scroll">
+            <table data-name="Looks" data-rows="7" data-cols="2">
+            <tr><th>Value</th><th>Shown as</th></tr>
+            <tr><td>General</td><td>1234.5</td></tr>
+            <tr><td>Pick a format above</td><td>1234.5</td></tr>
+            <tr><td>Next one</td><td>0.125</td></tr>
+            <tr><td>And this one</td><td>46023</td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>Select a cell in column B and choose a format from the list. The line under the sheet tells you what the cell still contains.</p>
+            <p><code>46023</code> becomes <code>1 Jan 2026</code> when you choose <strong>Date</strong>. Excel counts days, and day 1 was 1 January 1900. The lesson <a href="../16-Dates/index.html">Dates</a> uses this.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Format</th><th scope="col">1234.5 looks like</th><th scope="col">Use it for</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>General</td><td>1234.5</td><td>No special look</td></tr>
+            <tr><td>Number</td><td>1,234.50</td><td>Quantities and measurements</td></tr>
+            <tr><td>Currency</td><td>₹1,234.50</td><td>Money in a text or a small table</td></tr>
+            <tr><td>Accounting</td><td>₹ 1,234.50, with the signs in one line</td><td>Columns of money</td></tr>
+            <tr><td>Percentage</td><td>123450.00%</td><td>Shares: <code>0.45</code> is 45%</td></tr>
+            <tr><td>Scientific</td><td>1.23E+03</td><td>Very large or very small numbers</td></tr>
+            <tr><td>Text</td><td>1234.5, on the left</td><td>Codes and phone numbers</td></tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="rounded-only-for-your-eyes">Rounded only for your eyes</h2>
+            <figure class="xl" data-tools="steps" data-start="B4">
+            <figcaption>Why is the total wrong?</figcaption>
+            <div class="scroll">
+            <table data-name="Sum">
+            <tr><th>Item</th><th>Shown</th><th>Real</th></tr>
+            <tr><td>A</td><td data-input="10.4" data-format="0">10</td><td></td></tr>
+            <tr><td>B</td><td data-input="10.4" data-format="0">10</td><td></td></tr>
+            <tr><td>Total</td><td data-input="=B2+B3" data-format="0">21</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Show the decimals","set":{"B2":"10.4","B3":"10.4","C2":"=B2","C3":"=B3","C4":"=B4"},"select":"C4","note":"Column C shows the real values: 10.4 + 10.4 = 20.8."},{"label":"Round the values","set":{"B2":"=ROUND(10.4,0)","B3":"=ROUND(10.4,0)"},"select":"B4","note":"ROUND changes the value itself. Now 10 + 10 = 20."}]}</script>
+            </figure>
+            <p>The sheet says 10 + 10 = 21. The format hides the decimals, but the sum uses them. Decide what you need: a rounded look, or rounded values with <code>ROUND</code> from <a href="../07-Essential-Functions/index.html">Essential Functions</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="percentages">Percentages</h2>
+            <p>A percentage is a normal number: 45% is <code>0.45</code>. Type <code>45%</code>, and Excel stores 0.45.</p>
+            <div class="choice">
+            <p>A cell contains <code>45</code>. You choose the format Percentage. What do you see?</p>
+            <ul>
+            <li>45% <span class="why">Excel does not divide the number. 45 is the same as 4500%.</span></li>
+            <li data-right>4500% <span class="why">(right) The format multiplies the look by 100. Type 45% or 0.45 instead.</span></li>
+            <li>0.45% <span class="why">That would be the value 0.0045.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="write-your-own-format">Write your own format</h2>
+            <p>A <strong>format code</strong> is a small pattern. Open <kbd>Ctrl</kbd> + <kbd>1</kbd> → <strong>Number → Custom</strong>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Sign</th><th scope="col">Meaning</th><th scope="col">Code</th><th scope="col">7.5 looks like</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>0</code></td><td>A digit, and a zero if there is none</td><td><code>000.00</code></td><td>007.50</td></tr>
+            <tr><td><code>#</code></td><td>A digit only if there is one</td><td><code>#.##</code></td><td>7.5</td></tr>
+            <tr><td><code>,</code></td><td>Groups of thousands</td><td><code>#,##0</code></td><td>8</td></tr>
+            <tr><td><code>&quot;text&quot;</code></td><td>A text</td><td><code>0.0&quot; kg&quot;</code></td><td>7.5 kg</td></tr>
+            <tr><td><code>%</code></td><td>Multiply the look by 100</td><td><code>0%</code></td><td>750%</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="xl" data-tools="format codes" data-start="B2">
+            <figcaption>Try a format code</figcaption>
+            <div class="scroll">
+            <table data-name="Codes" data-rows="6" data-cols="2">
+            <tr><th>What</th><th>Look</th></tr>
+            <tr><td>A weight</td><td data-input="7.5" data-format="0.0&quot; kg&quot;">7.5 kg</td></tr>
+            <tr><td>A roll number</td><td data-input="42" data-format="0000">0042</td></tr>
+            <tr><td>Thousands</td><td data-input="1254000" data-format="#,##0.0,&quot;K&quot;">1,254.0K</td></tr>
+            <tr><td>The day of a date</td><td data-input="2026-03-05" data-format="dddd">Thursday</td></tr>
+            <tr><td>Red below 50</td><td data-format="[Red][&lt;50]0;0">38</td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>Select a cell in column B, write a code in the field and press <strong>Use code</strong>. The value still works in formulas. Try <code>0&quot; cups&quot;</code>, <code>dd-mm-yyyy</code> or <code>#,##0.00</code>.</p>
+            <p>A unit in the <strong>format</strong> is good. A unit in the <strong>cell</strong> makes it text.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Believing the look:</strong> the formula bar shows the real value.</li>
+            <li>**<code>45</code> as a percentage:** you get 4500%. Type the sign: <code>45%</code>.</li>
+            <li><strong>Text that looks like a number:</strong> a format does nothing to it. Change it to a number first, as in <a href="../15-Cleaning-Text/index.html">Cleaning Text</a>.</li>
+            <li><strong>A date appears in a number column:</strong> Excel kept an old date format. Choose General or Number.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <figure class="xl xl-task" data-tools="format codes" data-start="B2">
+            <figcaption>Task 1: Percentages</figcaption>
+            <div class="scroll">
+            <table data-name="Shares">
+            <tr><th>Item</th><th>Share of sales, with one decimal</th></tr>
+            <tr><td>Tea</td><td>0.4275</td></tr>
+            <tr><td>Coffee</td><td>0.31</td></tr>
+            <tr><td>Cake</td><td>0.2625</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B4","tests":[],"hints":["The code needs a zero, a point, a zero and the percent sign."]},"formatTask":{"range":"B2:B4","code":"0.0%","tests":[0.3333],"hint":"One digit after the point: 0.0%"}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="format codes" data-start="B2">
+            <figcaption>Task 2: Numbers with a unit</figcaption>
+            <div class="scroll">
+            <table data-name="Sold">
+            <tr><th>Month</th><th>Cups, such as 1,250 cups</th></tr>
+            <tr><td>January</td><td>1250</td></tr>
+            <tr><td>February</td><td>980</td></tr>
+            <tr><td>March</td><td>14020</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B4","tests":[],"hints":["Begin with #,##0 and add \" cups\" in quotation marks."]},"formatTask":{"range":"B2:B4","code":"#,##0\" cups\"","tests":[12345],"hint":"Write the pattern for thousands, then the text in quotation marks with a space in front."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="format codes" data-start="A2">
+            <figcaption>Task 3: Four-digit codes</figcaption>
+            <div class="scroll">
+            <table data-name="Codes">
+            <tr><th>Code, such as 0007</th></tr>
+            <tr><td>7</td></tr>
+            <tr><td>42</td></tr>
+            <tr><td>1250</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"A2:A4","tests":[],"hints":["A 0 in the pattern shows a zero when there is no digit."]},"formatTask":{"range":"A2:A4","code":"0000","tests":[5],"hint":"Every code must have four digits: 0007."}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <div class="workbook">
+            <p class="files"><a href="number-formats-starter.xlsx" download>Download the starter workbook</a> <a href="number-formats-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>The starter workbook already has the formats. Select a cell of each column, press <kbd>Ctrl</kbd> + <kbd>1</kbd> and read the code.</li>
+            <li>Calculate the income, and its share of the total: income divided by the sum of all incomes.</li>
+            <li>Change the format of column F to <code>dddd</code>. Which days were these?</li>
+            <li>Show the income in thousands with the code <code>#,##0.0,&quot;K&quot;</code>.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>D4</code></td><td>₹31,500</td></tr>
+            <tr><td><code>E2</code></td><td>16.5%</td></tr>
+            <tr><td><code>F2</code></td><td>Tue 31 Mar</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <details class="quiz">
+            <summary>A cell shows 21, and it is the sum of two cells that show 10 and 10. Why?</summary>
+            <p>The format hides decimals. The sum uses the real values.</p>
+            </details>
+            <details class="quiz">
+            <summary>What is the difference between <code>0</code> and <code>#</code> in a format code?</summary>
+            <p><code>0</code> shows a zero where there is no digit. <code>#</code> shows nothing.</p>
+            </details>
+            <details class="quiz">
+            <summary>How can a cell show <code>7.5 kg</code> and still work in a formula?</summary>
+            <p>Type <code>7.5</code> and use the format <code>0.0&quot; kg&quot;</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>What is 45% as a normal number?</summary>
+            <p>0.45.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A number format changes the look, never the value. The formula bar shows the value. Percentages are parts of 1. With a custom code such as <code>#,##0&quot; cups&quot;</code>, a number can have a unit and still be a number.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="four-parts-of-a-code">Four parts of a code</h3>
+            <p>A code can have up to four parts with semicolons between them: <code>positive;negative;zero;text</code>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">5</th><th scope="col">-5</th><th scope="col">0</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>0;-0;&quot;none&quot;</code></td><td>5</td><td>-5</td><td>none</td></tr>
+            <tr><td><code>+0;-0;0</code></td><td>+5</td><td>-5</td><td>0</td></tr>
+            <tr><td><code>0;(0);-</code></td><td>5</td><td>(5)</td><td>-</td></tr>
+            <tr><td><code>;;;</code></td><td></td><td></td><td></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The last code hides everything. The value is still in the cell.</p>
+            <h3 id="lakh-and-crore">Lakh and crore</h3>
+            <p><code>[&gt;=10000000]##\,##\,##\,##0;[&gt;=100000]##\,##\,##0;##,##0</code> groups large numbers in the Indian way, such as 12,54,000. On a computer with an Indian region, <code>#,##0</code> can do this alone.</p>
+            <h3 id="codes-for-dates-and-times">Codes for dates and times</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">5 March 2026, 14:07</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>d</code>, <code>dd</code></td><td>5, 05</td></tr>
+            <tr><td><code>ddd</code>, <code>dddd</code></td><td>Thu, Thursday</td></tr>
+            <tr><td><code>m</code>, <code>mm</code>, <code>mmm</code>, <code>mmmm</code></td><td>3, 03, Mar, March</td></tr>
+            <tr><td><code>yy</code>, <code>yyyy</code></td><td>26, 2026</td></tr>
+            <tr><td><code>h:mm</code></td><td>14:07</td></tr>
+            <tr><td><code>h:mm AM/PM</code></td><td>2:07 PM</td></tr>
+            <tr><td><code>[h]:mm</code></td><td>Hours that go on after 24</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="thousands-and-millions">Thousands and millions</h3>
+            <p>A comma at the end divides the look by a thousand. <code>0,&quot;K&quot;</code> shows 1254000 as 1254K, and <code>0.0,,&quot;M&quot;</code> shows it as 1.3M.</p>
+            <h3 id="precision-as-displayed">Precision as displayed</h3>
+            <p><strong>File → Options → Advanced → Set precision as displayed</strong> makes Excel cut every value to what you see. It changes your data for ever. Use <code>ROUND</code> instead.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../03-Formatting/index.html">← Previous: Formatting</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../05-Formulas/index.html">Next: Formulas →</a>
+        </nav>
+    </footer>
+</body>
+</html>
