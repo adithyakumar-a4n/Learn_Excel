@@ -53,7 +53,11 @@
         <section>
             <h2 id="the-goal">The goal</h2>
             <p>Every month, the office compares the orders with the payments at the bank by hand. This takes a day, and mistakes stay. Build a workbook that finds <strong>who hasn't paid, who paid the wrong amount, and which payment belongs to nobody</strong>. Then make the report with one click.</p>
-            <p>Comparing two records of the same thing is called <strong>reconciliation</strong>.</p>
+            <p>Comparing two records of the same thing is called <strong>reconciliation</strong>. Two more words that you will hear in every office:</p>
+            <ul>
+            <li><strong>Open</strong> means here: no payment has arrived. Money that customers still owe is called <strong>accounts receivable</strong>.</li>
+            <li><strong>Overdue</strong> means: the date for paying has passed. These lists have no such date, so you can only say how <strong>old</strong> an open order is, and not that it is overdue.</li>
+            </ul>
         </section>
 
         <section>
@@ -93,7 +97,7 @@
             <li>Calculate the difference and the status: <code>OK</code>, <code>Open</code>, <code>Too little</code> or <code>Too much</code>.</li>
             <li>On <strong>Bank</strong>, take the order number out of the reference. Mark payments without an order as <code>Unknown</code>, and orders with more than one payment.</li>
             <li>Fill in the report: how many orders have each status, and how much is missing.</li>
-            <li>How old are the open orders on 31 July? 0 to 30 days, 31 to 60, or more?</li>
+            <li>How old are the open orders on 31 July, counted from the day of the order? 0 to 30 days, 31 to 60, or more?</li>
             <li>Write the proof. It must say <code>OK</code>.</li>
             <li>Now automate it. Choose <strong>one</strong> way: import <code>monthly-report.bas</code> into a macro-enabled copy, or paste <code>monthly-report.ts</code> into the Code Editor of Office Scripts.</li>
             <li>Read the code before you run it. It checks the proof first, and stops if it doesn't say <code>OK</code>. Then it lists the open orders on a sheet of their own.</li>

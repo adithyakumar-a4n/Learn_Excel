@@ -1,4 +1,4 @@
-Short explanations of the words in this course. The number leads to the lesson.
+Short explanations of the words in this course. The number leads to the lesson. For words from work, such as churn rate, lead time or ROAS, see [Business terms](business-terms.html).
 
 ## Workbook and cells
 
@@ -66,20 +66,22 @@ Short explanations of the words in this course. The number leads to the lesson.
 ## Business
 
 | Word | Meaning | Lesson |
-| Attrition rate | The share of employees who left in a period | [[33]] |
+| Attrition rate | The people who left in a period, compared with the average number of employees | [[33]] |
 | Break-even | The quantity where profit is exactly 0 | [[33]] |
 | Budget and variance | The plan, and the difference from it | [[33]] |
 | CAGR | The same growth each year that leads from the start to the end | [[33]] |
-| Conversion rate | The share of visitors who buy | [[33]] |
+| Conversion rate | The share of clicks or visits that end with an order | [[33]] |
 | Dashboard | One page with the numbers for a decision | [[38]] |
 | Earned value | What the finished part of a project is worth, according to the budget | [[33]] |
 | Gross profit | Income minus the cost of the goods | [[33]] |
 | Interest | The price of borrowed money | [[35]] |
 | KPI | A key number that shows if a goal is reached | [[33]] |
-| Margin | Profit as a share of the income | [[33]] |
+| Income | The money from sales, also called revenue. It is not the profit | [[33]] |
+| Margin | Profit as a share of the income. The gross margin uses the gross profit, the net margin the net profit | [[33]] |
 | NPV and IRR | What a project is worth today, and its yearly return | [[35]] |
 | Reconciliation | Compare two records of the same thing until they agree | [[50]] |
-| ROI | Profit compared with the money that was spent | [[33]] |
+| Return rate | The share of orders or pieces that came back | [[33]] |
+| ROI | Profit after all costs, compared with the money that was spent | [[33]] |
 | Scenario | A set of assumptions, such as good, normal and bad | [[34]] |
 
 ## Power Query, model and code

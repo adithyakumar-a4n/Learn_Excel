@@ -9,7 +9,7 @@ Each project is one realistic problem. You get the data, a goal and the results 
 | 3 | [Inventory Management](03-Inventory-Management/README.md) | Know what to order, when, and from which supplier. | Intermediate | 22 |
 | 4 | [Retail Sales Analysis](04-Retail-Sales-Analysis/README.md) | Find out where the sales come from, and what changed. | Intermediate | 27 |
 | 5 | [HR Analytics](05-HR-Analytics/README.md) | Study a workforce: size, pay, and the people who leave. | Intermediate | 31 |
-| 6 | [Marketing Campaigns](06-Marketing-Campaigns/README.md) | Compare campaigns by cost, conversion and return. | Intermediate | 33 |
+| 6 | [Marketing Campaigns](06-Marketing-Campaigns/README.md) | Compare campaigns by cost, conversion rate and ROI. | Intermediate | 33 |
 | 7 | [Automated Data Pipeline](07-Automated-Data-Pipeline/README.md) | Join and clean monthly files with queries that you refresh with one click. | Advanced | 43 |
 | 8 | [Sales Intelligence](08-Sales-Intelligence/README.md) | Build a data model with measures that answer many questions. | Advanced | 46 |
 | 9 | [Automated Financial Report](09-Automated-Financial-Report/README.md) | Match two records of the same payments, and automate the report. | Advanced | 49 |

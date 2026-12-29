@@ -89,7 +89,7 @@ const projects = [
     ["Inventory Management", "Know what to order, when, and from which supplier.", "Intermediate", 22, [11, 12, 18, 21, 22], SOLUTION],
     ["Retail Sales Analysis", "Find out where the sales come from, and what changed.", "Intermediate", 27, [18, 25, 26, 27], SOLUTION],
     ["HR Analytics", "Study a workforce: size, pay, and the people who leave.", "Intermediate", 31, [12, 15, 24, 25, 28, 31], ["Excel 2021 or newer.", "The solution uses FILTER to find the median of each department. In an older version, sort by department and use MEDIAN on each group."]],
-    ["Marketing Campaigns", "Compare campaigns by cost, conversion and return.", "Intermediate", 33, [12, 30, 33]],
+    ["Marketing Campaigns", "Compare campaigns by cost, conversion rate and ROI.", "Intermediate", 33, [12, 30, 33]],
     ["Automated Data Pipeline", "Join and clean monthly files with queries that you refresh with one click.", "Advanced", 43, [40, 41, 42, 43], ["Excel for Windows.", "Power Query is complete on Windows. On a Mac, some sources and menus are missing."]],
     ["Sales Intelligence", "Build a data model with measures that answer many questions.", "Advanced", 46, [44, 45, 46], ["Excel for Windows.", "Data models with Power Pivot need Excel for Windows."]],
     ["Automated Financial Report", "Match two records of the same payments, and automate the report.", "Advanced", 49, [12, 15, 22, 47, 48, 49], ["Microsoft 365 or Excel 2024.", "The solution uses TEXTAFTER, which older versions don't have. The macro needs desktop Excel. The Office Script needs a work or school account."]],

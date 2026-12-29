@@ -1,6 +1,6 @@
 # Project 6. Marketing Campaigns
 
-Compare campaigns by cost, conversion and return.
+Compare campaigns by cost, conversion rate and ROI.
 
 **Level:** Intermediate, after lesson 33
 
