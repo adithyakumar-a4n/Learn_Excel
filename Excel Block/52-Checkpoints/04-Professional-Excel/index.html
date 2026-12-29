@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mixed tasks that don't tell you which function to use.">
+    <title>Checkpoint: Professional Excel | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next page, top">
+            <a rel="prev" href="../../50-Professional-Workbooks/index.html">← Previous: Professional Workbooks</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../51-Projects/index.html">Next: Projects →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Checkpoint-4" data-kind="checkpoint">
+        <p class="meta">After lesson 50 · Professional Excel</p>
+        <h1>Checkpoint: Professional Excel</h1>
+        <p class="lead">8 mixed tasks. They don't tell you which function to use, because nobody will at work.</p>
+        <p>Every way with the right result counts. Use a hint only when you are stuck: the first one helps you think, and the last one names the function.</p>
+
+        <section>
+            <h2 id="the-tasks">The tasks</h2>
+            <figure class="xl xl-task" data-tools="none" data-start="B5">
+            <figcaption>Task 1: What does the oven cost each month?</figcaption>
+            <p>Give the payment as a <strong>positive</strong> amount.</p>
+            <div class="scroll">
+            <table data-name="Loan">
+            <tr><th>Line</th><th>Value</th></tr>
+            <tr><td>Loan</td><td data-input="240000" data-format="₹#,##0">₹240,000</td></tr>
+            <tr><td>Interest per year</td><td data-format="0%">9%</td></tr>
+            <tr><td>Years</td><td>3</td></tr>
+            <tr><td>Payment per month</td><td data-format="₹#,##0.00"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B5","answer":"=-PMT(B3/12,B4*12,B2)","tests":[{"B2":"100000"},{"B4":"5"}],"hints":["You pay the same amount every month until loan and interest are paid back.","`PMT` needs the rate per month, the number of months and the loan. A minus sign makes the result positive."],"miss":"The payments are monthly, so the rate and the number of payments must be monthly too."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="G2">
+            <figcaption>Task 2: One list from two shops</figcaption>
+            <p>Write <strong>one</strong> formula. The largest income comes first.</p>
+            <div class="scroll">
+            <table data-name="Shops">
+            <tr><th>Delhi</th><th>Income</th><td></td><th>Pune</th><th>Income</th><td></td><th>Item</th><th>Income</th></tr>
+            <tr><td>Tea</td><td data-input="4100" data-format="₹#,##0">₹4,100</td><td></td><td>Juice</td><td data-input="2500" data-format="₹#,##0">₹2,500</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Cake</td><td data-input="1900" data-format="₹#,##0">₹1,900</td><td></td><td>Dosa</td><td data-input="3300" data-format="₹#,##0">₹3,300</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Coffee</td><td data-input="3700" data-format="₹#,##0">₹3,700</td><td></td><td>Samosa</td><td data-input="1450" data-format="₹#,##0">₹1,450</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td>Ladoo</td><td data-input="2750" data-format="₹#,##0">₹2,750</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"G2","answer":"=SORT(VSTACK(A2:B4,D2:E5),2,-1)","area":"G2:H8","tests":[{"B3":"9000"},{"E5":"50"}],"hints":["Put the second list below the first one. Then sort by the income.","`VSTACK` joins, and `SORT` with 2 and -1 sorts by the second column, largest first."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="C2">
+            <figcaption>Task 3: The account, day by day</figcaption>
+            <p>Write <strong>one</strong> formula in C2 that fills all six cells.</p>
+            <div class="scroll">
+            <table data-name="Account">
+            <tr><th>Day</th><th>In or out</th><th>Balance</th></tr>
+            <tr><td>1</td><td data-input="5000" data-format="₹#,##0">₹5,000</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>2</td><td data-input="-1200" data-format="₹#,##0">-₹1,200</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>3</td><td data-input="2600" data-format="₹#,##0">₹2,600</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>4</td><td data-input="-900" data-format="₹#,##0">-₹900</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>5</td><td data-input="1450" data-format="₹#,##0">₹1,450</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>6</td><td data-input="-3000" data-format="₹#,##0">-₹3,000</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2","answer":"=SCAN(0,B2:B7,LAMBDA(total,x,total+x))","area":"C2:C7","tests":[{"B2":"0"},{"B5":"5000"}],"hints":["Begin with 0, and add one amount after the other. Keep every step.","`SCAN(0, the amounts, LAMBDA(total,x, …))`"]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="D2">
+            <figcaption>Task 4: Green, yellow or red?</figcaption>
+            <p><strong>Green:</strong> the target is reached. <strong>Yellow:</strong> at least 90% of it. <strong>Red:</strong> less.</p>
+            <div class="scroll">
+            <table data-name="Dashboard">
+            <tr><th>City</th><th>Income</th><th>Target</th><th>Light</th></tr>
+            <tr><td>Hyderabad</td><td data-input="42000" data-format="₹#,##0">₹42,000</td><td data-input="40000" data-format="₹#,##0">₹40,000</td><td></td></tr>
+            <tr><td>Delhi</td><td data-input="37000" data-format="₹#,##0">₹37,000</td><td data-input="40000" data-format="₹#,##0">₹40,000</td><td></td></tr>
+            <tr><td>Mumbai</td><td data-input="27000" data-format="₹#,##0">₹27,000</td><td data-input="30000" data-format="₹#,##0">₹30,000</td><td></td></tr>
+            <tr><td>Pune</td><td data-input="15000" data-format="₹#,##0">₹15,000</td><td data-input="25000" data-format="₹#,##0">₹25,000</td><td></td></tr>
+            <tr><td>Chennai</td><td data-input="30000" data-format="₹#,##0">₹30,000</td><td data-input="30000" data-format="₹#,##0">₹30,000</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2:D6","answer":"=IF(B2>=C2,\"Green\",IF(B2>=0.9*C2,\"Yellow\",\"Red\"))","tests":[{"B2":"36000"},{"C3":"10000"}],"hints":["Check the best case first, then the next one.","Two `IF` inside each other, or `IFS`. The limit for yellow is `0.9*C2`."],"miss":"Exactly 90% of the target is still yellow."}}</script>
+            </figure>
+            <figure class="query">
+            <figcaption>Task 5: A table for people becomes a table for Excel</figcaption>
+            <p>The result needs the columns <strong>Item, City, Sold</strong>.</p>
+            <div class="query-table">
+            <table><thead><tr><th><small>ABC</small> Item</th><th><small>123</small> Delhi</th><th><small>123</small> Mumbai</th><th><small>123</small> Pune</th></tr></thead>
+            <tbody>
+            <tr><td>Tea</td><td class="number">40</td><td class="number">35</td><td class="number">28</td></tr>
+            <tr><td>Coffee</td><td class="number">22</td><td class="number">30</td><td class="number">12</td></tr>
+            <tr><td>Cake</td><td class="number">9</td><td class="number">14</td><td class="number">6</td></tr>
+            </tbody></table>
+            <p class="label">3 rows, 4 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Item","type":"text"},{"name":"Delhi","type":"number"},{"name":"Mumbai","type":"number"},{"name":"Pune","type":"number"}],"rows":[["Tea",40,35,28],["Coffee",22,30,12],["Cake",9,14,6]]},"others":{},"steps":[],"add":"unpivot rename type filter remove","task":{"steps":[["unpivot","Item"],["rename","Attribute","City"],["rename","Value","Sold"]],"done":"One fact in each row. Every PivotTable can read this.","hints":["The cities are headings now, but they should stand in one column.","Unpivot everything except Item. Then rename the two new columns."]}}</script>
+            </figure>
+            <figure class="query">
+            <figcaption>Task 6: Clean the orders, then add them</figcaption>
+            <p>The result needs the columns <strong>City</strong> and <strong>Income</strong>, and each city once.</p>
+            <div class="query-table">
+            <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> City</th><th><small>123</small> Amount</th></tr></thead>
+            <tbody>
+            <tr><td class="number">1</td><td>Delhi</td><td class="number">450</td></tr>
+            <tr><td class="number">2</td><td>␣delhi</td><td class="number">300</td></tr>
+            <tr><td class="number">3</td><td>PUNE</td><td class="number">120</td></tr>
+            <tr><td class="number">4</td><td>Pune␣</td><td class="number">80</td></tr>
+            <tr><td class="number">5</td><td>DELHI</td><td class="number">250</td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 3 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"City","type":"text"},{"name":"Amount","type":"number"}],"rows":[[1,"Delhi",450],[2," delhi",300],[3,"PUNE",120],[4,"Pune ",80],[5,"DELHI",250]]},"others":{},"steps":[],"add":"trim proper type group remove distinct","task":{"steps":[["trim","City"],["proper","City"],["group","City","sum","Amount","Income"]],"done":"Group at the end: before the cleaning, Delhi would appear three times.","hints":["The same city is written in different ways. Repair this first.","Remove the spaces and capitalize each word. Then group by City with the sum of Amount, named Income."]}}</script>
+            </figure>
+            <figure class="pivot">
+            <figcaption>Task 7: The right measure</figcaption>
+            <p>How much does <strong>one order</strong> bring on average, in each <strong>city</strong>?</p>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">Category</th><th scope="col">Income</th></tr></thead><tbody><tr><th scope="row">Drinks</th><td data-cell="0,0">₹10,540</td></tr><tr><th scope="row">Snacks</th><td data-cell="1,0">₹7,120</td></tr><tr><th scope="row">Sweets</th><td data-cell="2,0">₹9,375</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="3,0">₹27,035</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["Category"],"values":[{"measure":"Income"}]},"free":1,"measures":[{"name":"Income","spec":"sum Amount","dax":"SUM(Sales[Amount])","format":"₹#,##0"},{"name":"Orders","spec":"count","dax":"COUNTROWS(Sales)","format":"0"},{"name":"Cities","spec":"distinct City","dax":"DISTINCTCOUNT(Sales[City])","format":"0"},{"name":"Average order","spec":"divide [Income] [Orders]","dax":"DIVIDE([Income], [Orders])","format":"₹#,##0"}],"task":{"setup":{"rows":["City"],"values":[{"measure":"Average order"}]},"done":"The total line asks the measure again with all orders. It is not the average of the cities."}}</script>
+            </figure>
+            <figure class="xl" data-tools="none">
+            <figcaption>Task 8: Repeat it for every row</figcaption>
+            <p>Write <strong>Yes</strong> in column C for every shop with an income of at least 5,000. The other cells stay empty.</p>
+            <div class="scroll">
+            <table data-name="Shops">
+            <tr><th>Shop</th><th>Income</th><th>Bonus</th></tr>
+            <tr><td>Hyderabad</td><td>6200</td><td></td></tr>
+            <tr><td>Delhi</td><td>4100</td><td></td></tr>
+            <tr><td>Mumbai</td><td>5300</td><td></td></tr>
+            <tr><td>Pune</td><td>2800</td><td></td></tr>
+            <tr><td>Chennai</td><td>7400</td><td></td></tr>
+            </table>
+            </div>
+            <pre class="code-plain"><code>Sub MarkBonus()
+    Dim r As Long
+
+End Sub</code></pre>
+            <script type="application/json">{"codeDone":"Two lines more, and it works for a thousand shops.","code":{"language":"vba","text":"Sub MarkBonus()\n    Dim r As Long\n\nEnd Sub"},"answerCode":"Sub MarkBonus()\n    Dim r As Long\n    For r = 2 To 6\n        If Cells(r, 2).Value >= 5000 Then\n            Cells(r, 3).Value = \"Yes\"\n        End If\n    Next r\nEnd Sub","codeTests":[{},{"B2":"9000","B5":"10"},{"B3":"5000"}],"codeHints":["The same decision is needed for rows 2 to 6. What repeats commands?","`For r = 2 To 6`, and inside it an `If` with `Cells(r, 2).Value >= 5000`."]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-lesson-helps">Which lesson helps?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">If you had trouble with</th><th scope="col">Read</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Task 1</td><td><a href="../../35-Financial-Functions/index.html">Financial Functions</a></td></tr>
+            <tr><td>Tasks 2 and 3</td><td><a href="../../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a> and <a href="../../37-Advanced-Arrays/index.html">Advanced Arrays</a></td></tr>
+            <tr><td>Task 4</td><td><a href="../../39-Building-a-Dashboard/index.html">Building a Dashboard</a></td></tr>
+            <tr><td>Tasks 5 and 6</td><td><a href="../../41-Power-Query-Transform/index.html">Power Query: Transform</a></td></tr>
+            <tr><td>Task 7</td><td><a href="../../45-DAX-Basics/index.html">DAX Basics</a></td></tr>
+            <tr><td>Task 8</td><td><a href="../../48-Writing-VBA/index.html">Writing VBA</a></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>At least 6 tasks without a hint? Then take a large project, such as the last one in the list, or try the <a href="../../53-Interview-Practice/index.html">interview practice</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next page, bottom">
+            <a rel="prev" href="../../50-Professional-Workbooks/index.html">← Previous: Professional Workbooks</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../51-Projects/index.html">Next: Projects →</a>
+        </nav>
+    </footer>
+</body>
+</html>
