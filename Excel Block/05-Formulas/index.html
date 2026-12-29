@@ -167,9 +167,11 @@
 
         <section>
             <h2 id="the-order-of-calculation">The order of calculation</h2>
-            <p>Excel does not go from left to right. It follows this order:</p>
+            <p>Excel does not simply go from left to right. It follows this order:</p>
             <ol>
             <li>Brackets <code>( )</code></li>
+            <li>Signs that build a range, such as <code>:</code> in <code>B2:B6</code></li>
+            <li>A minus sign that makes a number negative, as in <code>-5</code></li>
             <li>Percent <code>%</code></li>
             <li>Powers <code>^</code></li>
             <li><code>*</code> and <code>/</code></li>
@@ -177,6 +179,7 @@
             <li><code>&amp;</code>, which joins texts</li>
             <li>Comparisons such as <code>=</code> and <code>&gt;</code></li>
             </ol>
+            <p>Two signs of the same step, such as <code>*</code> and <code>/</code>, go from left to right. You will need steps 4 to 7 most often, and ranges come in <a href="../07-Essential-Functions/index.html">Essential Functions</a>.</p>
             <figure class="xl" data-tools="steps" data-start="B2">
             <figcaption>Brackets change the result</figcaption>
             <div class="scroll">
@@ -374,14 +377,29 @@
 
         <section>
             <h2 id="recap">Recap</h2>
-            <p>A formula begins with <code>=</code> and points to cells. Excel calculates brackets first, then powers, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. Comparisons give <code>TRUE</code> or <code>FALSE</code>, and <code>&amp;</code> joins texts. An error name tells you what to look for.</p>
+            <p>A formula begins with <code>=</code> and points to cells. Excel calculates brackets first, then <code>%</code>, then powers, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. A minus sign that makes a number negative comes even before the powers. Comparisons give <code>TRUE</code> or <code>FALSE</code>, and <code>&amp;</code> joins texts. An error name tells you what to look for.</p>
         </section>
 
         <section>
             <h2 id="in-depth">In depth</h2>
             <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
             <h3 id="a-minus-sign-before-a-power">A minus sign before a power</h3>
-            <p><code>=-3^2</code> gives 9 in Excel, because the sign belongs to the number. In mathematics it is -9. Write <code>=-(3^2)</code> when you mean that.</p>
+            <p><code>=-3^2</code> gives 9 in Excel, because the sign belongs to the number. In mathematics it is -9. Write <code>=-(3^2)</code> when you mean that. The minus between two values is another operator: <code>=10-3^2</code> gives 1, because the power comes first.</p>
+            <h3 id="signs-that-build-a-range">Signs that build a range</h3>
+            <p>Excel reads these before it calculates anything:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Sign</th><th scope="col">Does</th><th scope="col">Example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>:</code></td><td>All cells from one to the other</td><td><code>=SUM(B2:B6)</code></td></tr>
+            <tr><td>Space</td><td>Only the cells that both ranges share</td><td><code>=SUM(B2:D4 C3:E6)</code></td></tr>
+            <tr><td><code>,</code></td><td>Both ranges together</td><td><code>=SUM(B2:B4,D2:D4)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>In a function, a comma normally separates the arguments. For a comma that joins ranges into one argument, add brackets: <code>=RANK.EQ(B2,(B2:B4,D2:D4))</code>.</p>
             <h3 id="tiny-differences">Tiny differences</h3>
             <p>Computers store decimals in a binary form, and some have no exact place there. <code>=(0.1+0.2-0.3)</code> shows <code>5.55E-17</code>, a very small number, instead of 0. Compare rounded values: <code>=ROUND(A1-B1,2)=0</code>.</p>
             <h3 id="dates-in-calculations">Dates in calculations</h3>

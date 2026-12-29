@@ -359,6 +359,10 @@ globalThis.TOPICS = [
     "a-minus-sign-before-a-power"
    ],
    [
+    "Signs that build a range",
+    "signs-that-build-a-range"
+   ],
+   [
     "Tiny differences",
     "tiny-differences"
    ],
@@ -375,7 +379,7 @@ globalThis.TOPICS = [
     "show-all-formulas"
    ]
   ],
-  "recap": "<p>A formula begins with <code>=</code> and points to cells. Excel calculates brackets first, then powers, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. Comparisons give <code>TRUE</code> or <code>FALSE</code>, and <code>&amp;</code> joins texts. An error name tells you what to look for.</p>",
+  "recap": "<p>A formula begins with <code>=</code> and points to cells. Excel calculates brackets first, then <code>%</code>, then powers, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. A minus sign that makes a number negative comes even before the powers. Comparisons give <code>TRUE</code> or <code>FALSE</code>, and <code>&amp;</code> joins texts. An error name tells you what to look for.</p>",
   "words": "TRUE FALSE",
   "quiz": [
    [
