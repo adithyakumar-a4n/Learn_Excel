@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find a topic, or test yourself with questions from the lessons.">
+    <title>Revise | Learn Excel</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/lesson.css">
+    <link rel="stylesheet" href="css/sheet.css">
+    <link rel="stylesheet" href="css/dark-lesson.css">
+    <script src="js/theme.js"></script>
+    <script src="js/revise-data.js" defer></script>
+    <script src="js/revise.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn Excel</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="51-Projects/index.html">Projects</a>
+            <a href="cheat-sheet.html">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html" aria-current="page">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>Revise</h1>
+        <p class="lead">Find a topic quickly, or test yourself.</p>
+        <noscript><p>This page needs JavaScript. The <a href="../index.html#lessons">lessons</a> work without it.</p></noscript>
+        <section>
+            <h2 id="find">Find a topic</h2>
+            <p><label for="search">Search for a function, a word or a task</label></p>
+            <p><input type="search" id="search" placeholder="XLOOKUP, dates, chart" autocomplete="off"></p>
+            <p id="found" class="label" role="status"></p>
+            <div id="results"></div>
+        </section>
+        <section>
+            <h2 id="test">Test yourself</h2>
+            <p class="run"><label for="part">Questions from</label> <select id="part"></select> <button type="button" id="begin">Start 10 questions</button></p>
+            <div id="card" aria-live="polite"></div>
+        </section>
+    </main>
+</body>
+</html>

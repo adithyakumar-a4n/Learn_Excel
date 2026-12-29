@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The formulas, keys and steps of the course on one page.">
+    <title>Cheat sheet | Learn Excel</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/lesson.css">
+    <link rel="stylesheet" href="css/sheet.css">
+    <link rel="stylesheet" href="css/dark-lesson.css">
+    <script src="js/theme.js"></script>
+    <script src="js/progress.js" defer></script>
+    <script src="js/engine.js" defer></script>
+    <script src="js/functions.js" defer></script>
+    <script src="js/help.js" defer></script>
+    <script src="js/sheet.js" defer></script>
+    <script src="js/extras.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/pivot.js" defer></script>
+    <script src="js/query.js" defer></script>
+    <script src="js/code.js" defer></script>
+    <script src="js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn Excel</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="51-Projects/index.html">Projects</a>
+            <a href="cheat-sheet.html" aria-current="page">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>Cheat sheet</h1>
+        <p class="lead">The formulas, keys and steps of the course on one page.</p>
+            <p>Look something up while you work. Each part links to the lesson that explains it.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#keys">Keys</a></li>
+                <li><a href="#references">References</a></li>
+                <li><a href="#calculate-and-count">Calculate and count</a></li>
+                <li><a href="#decide">Decide</a></li>
+                <li><a href="#find">Find</a></li>
+                <li><a href="#text">Text</a></li>
+                <li><a href="#dates-and-times">Dates and times</a></li>
+                <li><a href="#dynamic-arrays">Dynamic arrays</a></li>
+                <li><a href="#statistics">Statistics</a></li>
+                <li><a href="#money">Money</a></li>
+                <li><a href="#errors">Errors</a></li>
+                <li><a href="#which-chart">Which chart?</a></li>
+                <li><a href="#number-formats">Number formats</a></li>
+                <li><a href="#power-query-and-dax">Power Query and DAX</a></li>
+                <li><a href="#vba-and-office-scripts">VBA and Office Scripts</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="keys">Keys</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Keys</th><th scope="col">What they do</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><kbd>F2</kbd></td><td>Edit the cell</td></tr>
+            <tr><td><kbd>F4</kbd></td><td>Switch the <code>$</code> in a formula, or repeat the last step</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Undo and redo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Arrow</kbd></td><td>Jump to the end of the data. Add <kbd>Shift</kbd> to select</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Select the whole table</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>T</kbd></td><td>Make a table</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></td><td>Filter on or off</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd></td><td>Format cells</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Copy down from the cell above</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>;</kbd></td><td>Write today's date</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>=</kbd></td><td>Write a SUM</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>New line inside a cell</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>`</kbd></td><td>Show all formulas</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd> and <kbd>Ctrl</kbd> + <kbd>H</kbd></td><td>Find and replace</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></td><td>Paste only the values</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>PageDown</kbd></td><td>Next sheet</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>On a Mac, most of these use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+        </section>
+
+        <section>
+            <h2 id="references">References</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">You write</th><th scope="col">When you copy the formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>A1</code></td><td>Row and column move</td></tr>
+            <tr><td><code>$A$1</code></td><td>Nothing moves</td></tr>
+            <tr><td><code>$A1</code></td><td>The column stays, the row moves</td></tr>
+            <tr><td><code>A$1</code></td><td>The row stays, the column moves</td></tr>
+            <tr><td><code>Sales!A1</code></td><td>The cell on another sheet</td></tr>
+            <tr><td><code>Sales[Amount]</code></td><td>A whole table column. It grows with the table</td></tr>
+            <tr><td><code>A2#</code></td><td>Everything that spilled from A2</td></tr>
+            <tr><td><code>@A2:A9</code></td><td>Only the value from the same row</td></tr>
+            <tr><td><code>{=A2:A9*2}</code></td><td>A classic array, entered with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="06-Cell-References/index.html">Cell References</a>, <a href="08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a> and <a href="20-Dynamic-Arrays/index.html">Dynamic Arrays</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="calculate-and-count">Calculate and count</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Total, average, largest</td><td><code>=SUM(B2:B9)</code> <code>=AVERAGE(B2:B9)</code> <code>=MAX(B2:B9)</code></td></tr>
+            <tr><td>How many numbers?</td><td><code>=COUNT(B2:B9)</code></td></tr>
+            <tr><td>How many filled cells?</td><td><code>=COUNTA(A2:A9)</code></td></tr>
+            <tr><td>Round to 2 places</td><td><code>=ROUND(B2,2)</code></td></tr>
+            <tr><td>Total for one city</td><td><code>=SUMIFS(C2:C9,A2:A9,&quot;Delhi&quot;)</code></td></tr>
+            <tr><td>Count with two conditions</td><td><code>=COUNTIFS(A2:A9,&quot;Delhi&quot;,C2:C9,&quot;&gt;500&quot;)</code></td></tr>
+            <tr><td>Condition from a cell</td><td><code>=SUMIFS(C2:C9,C2:C9,&quot;&gt;=&quot;&amp;F1)</code></td></tr>
+            <tr><td>Total of the visible rows</td><td><code>=SUBTOTAL(109,C2:C9)</code></td></tr>
+            <tr><td>Percentage change</td><td><code>=(B3-B2)/B2</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="07-Essential-Functions/index.html">Essential Functions</a> and <a href="12-Conditional-Totals/index.html">Conditional Totals</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="decide">Decide</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Two results</td><td><code>=IF(B2&gt;=50,&quot;Pass&quot;,&quot;Again&quot;)</code></td></tr>
+            <tr><td>Several steps</td><td><code>=IFS(B2&gt;=80,&quot;A&quot;,B2&gt;=60,&quot;B&quot;,TRUE,&quot;C&quot;)</code></td></tr>
+            <tr><td>Several fixed values</td><td><code>=SWITCH(A2,&quot;D&quot;,&quot;Delhi&quot;,&quot;P&quot;,&quot;Pune&quot;,&quot;Unknown&quot;)</code></td></tr>
+            <tr><td>All conditions, or one of them</td><td><code>=AND(B2&gt;50,C2&gt;50)</code> <code>=OR(B2&gt;50,C2&gt;50)</code></td></tr>
+            <tr><td>Only if something is missing</td><td><code>=IFNA(XLOOKUP(A2,E:E,F:F),&quot;Not found&quot;)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="11-Making-Decisions/index.html">Making Decisions</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="find">Find</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Find a value</td><td><code>=XLOOKUP(A2,E2:E9,F2:F9,&quot;Not found&quot;)</code></td></tr>
+            <tr><td>In older versions</td><td><code>=INDEX(F2:F9,MATCH(A2,E2:E9,0))</code> or <code>=VLOOKUP(A2,E2:F9,2,FALSE)</code></td></tr>
+            <tr><td>Row and column</td><td><code>=XLOOKUP(A2,E3:E9,XLOOKUP(B2,F2:H2,F3:H9))</code></td></tr>
+            <tr><td>The right step, such as a discount</td><td><code>=XLOOKUP(B2,E2:E5,F2:F5,,-1)</code></td></tr>
+            <tr><td>All rows that fit</td><td><code>=FILTER(A2:C9,A2:A9=&quot;Delhi&quot;,&quot;None&quot;)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="18-Lookups/index.html">Lookups</a> and <a href="19-Flexible-Lookups/index.html">Flexible Lookups</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="text">Text</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Remove extra spaces</td><td><code>=TRIM(A2)</code></td></tr>
+            <tr><td>Capital letters</td><td><code>=UPPER(A2)</code> <code>=LOWER(A2)</code> <code>=PROPER(A2)</code></td></tr>
+            <tr><td>First or last characters</td><td><code>=LEFT(A2,3)</code> <code>=RIGHT(A2,2)</code> <code>=MID(A2,4,2)</code></td></tr>
+            <tr><td>Before or after a character</td><td><code>=TEXTBEFORE(A2,&quot;-&quot;)</code> <code>=TEXTAFTER(A2,&quot;-&quot;)</code></td></tr>
+            <tr><td>A part that you can only describe</td><td><code>=REGEXEXTRACT(A2,&quot;[0-9]{4}&quot;)</code></td></tr>
+            <tr><td>Split into columns</td><td><code>=TEXTSPLIT(A2,&quot;,&quot;)</code></td></tr>
+            <tr><td>Join</td><td><code>=A2&amp;&quot; &quot;&amp;B2</code> <code>=TEXTJOIN(&quot;, &quot;,TRUE,A2:A9)</code></td></tr>
+            <tr><td>Replace</td><td><code>=SUBSTITUTE(A2,&quot;Hyd&quot;,&quot;Hyderabad&quot;)</code></td></tr>
+            <tr><td>Text to number</td><td><code>=VALUE(A2)</code></td></tr>
+            <tr><td>Number to text</td><td><code>=TEXT(B2,&quot;#,##0&quot;)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="14-Text-Functions/index.html">Text Functions</a>, <a href="15-Cleaning-Text/index.html">Cleaning Text</a> and <a href="19-Flexible-Lookups/index.html">Flexible Lookups</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="dates-and-times">Dates and times</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Today</td><td><code>=TODAY()</code></td></tr>
+            <tr><td>Year, month, day</td><td><code>=YEAR(A2)</code> <code>=MONTH(A2)</code> <code>=DAY(A2)</code></td></tr>
+            <tr><td>Name of the month or day</td><td><code>=TEXT(A2,&quot;mmmm&quot;)</code> <code>=TEXT(A2,&quot;dddd&quot;)</code></td></tr>
+            <tr><td>Three months later</td><td><code>=EDATE(A2,3)</code></td></tr>
+            <tr><td>Last day of the month</td><td><code>=EOMONTH(A2,0)</code></td></tr>
+            <tr><td>Working days between two dates</td><td><code>=NETWORKDAYS(A2,B2,holidays)</code></td></tr>
+            <tr><td>Date after 10 working days</td><td><code>=WORKDAY(A2,10,holidays)</code></td></tr>
+            <tr><td>Full years</td><td><code>=DATEDIF(A2,TODAY(),&quot;Y&quot;)</code></td></tr>
+            <tr><td>Hours as a number</td><td><code>=(B2-A2)*24</code></td></tr>
+            <tr><td>Quarter</td><td><code>=ROUNDUP(MONTH(A2)/3,0)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="16-Dates/index.html">Dates</a> and <a href="17-Time-and-Working-Days/index.html">Time and Working Days</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="dynamic-arrays">Dynamic arrays</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Each value once</td><td><code>=UNIQUE(A2:A9)</code></td></tr>
+            <tr><td>Sorted</td><td><code>=SORT(A2:C9,3,-1)</code> <code>=SORTBY(A2:A9,C2:C9,-1)</code></td></tr>
+            <tr><td>The first five</td><td><code>=TAKE(SORT(A2:C9,3,-1),5)</code></td></tr>
+            <tr><td>Two lists below each other</td><td><code>=VSTACK(A2:B9,D2:E9)</code></td></tr>
+            <tr><td>Numbers 1 to 12</td><td><code>=SEQUENCE(12)</code></td></tr>
+            <tr><td>Give a part a name</td><td><code>=LET(total,SUM(B2:B9),B2/total)</code></td></tr>
+            <tr><td>Your own function</td><td><code>=LAMBDA(price,price*1.18)(B2)</code></td></tr>
+            <tr><td>Total for each city</td><td><code>=GROUPBY(A1:A9,C1:C9,SUM,3)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>They need Microsoft 365 or a recent version. More: <a href="20-Dynamic-Arrays/index.html">Dynamic Arrays</a>, <a href="36-LET-and-LAMBDA/index.html">LET and LAMBDA</a> and <a href="37-Advanced-Arrays/index.html">Advanced Arrays</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="statistics">Statistics</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Middle value</td><td><code>=MEDIAN(B2:B9)</code></td></tr>
+            <tr><td>Spread</td><td><code>=STDEV.S(B2:B9)</code></td></tr>
+            <tr><td>A quarter lies below</td><td><code>=QUARTILE.INC(B2:B9,1)</code></td></tr>
+            <tr><td>Third largest</td><td><code>=LARGE(B2:B9,3)</code></td></tr>
+            <tr><td>Rank</td><td><code>=RANK.EQ(B2,B$2:B$9)</code></td></tr>
+            <tr><td>Do two columns move together?</td><td><code>=CORREL(B2:B9,C2:C9)</code></td></tr>
+            <tr><td>Could it be chance?</td><td><code>=T.TEST(B2:B9,C2:C9,2,3)</code></td></tr>
+            <tr><td>A simple forecast</td><td><code>=FORECAST.LINEAR(13,C2:C9,B2:B9)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="28-Describing-Data/index.html">Describing Data</a>, <a href="29-Distributions-and-Relationships/index.html">Distributions and Relationships</a> and <a href="32-Trends-and-Forecasting/index.html">Trends and Forecasting</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="money">Money</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Question</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Margin</td><td><code>=(income-cost)/income</code></td></tr>
+            <tr><td>Growth per year (CAGR)</td><td><code>=(end/start)^(1/years)-1</code></td></tr>
+            <tr><td>Monthly payment of a loan</td><td><code>=PMT(rate/12,months,-loan)</code></td></tr>
+            <tr><td>What savings become</td><td><code>=FV(rate/12,months,-payment)</code></td></tr>
+            <tr><td>Value of a project today</td><td><code>=NPV(rate,B2:B6)+B1</code></td></tr>
+            <tr><td>Break-even quantity</td><td><code>=fixed/(price-cost)</code></td></tr>
+            <tr><td>Project: time and cost</td><td><code>=earned/planned</code> <code>=earned/actual</code>, below 1 is late or too expensive</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="33-Business-Metrics/index.html">Business Metrics</a>, <a href="34-What-If-Analysis/index.html">What-If Analysis</a> and <a href="35-Financial-Functions/index.html">Financial Functions</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="errors">Errors</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Error</th><th scope="col">Meaning</th><th scope="col">First thing to check</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>#N/A</code></td><td>Not found</td><td>Spaces, or text instead of a number</td></tr>
+            <tr><td><code>#VALUE!</code></td><td>The wrong type</td><td>A text in a calculation</td></tr>
+            <tr><td><code>#REF!</code></td><td>The cell is gone</td><td>A deleted row or column. Undo</td></tr>
+            <tr><td><code>#DIV/0!</code></td><td>Division by 0</td><td>An empty cell below the line</td></tr>
+            <tr><td><code>#NAME?</code></td><td>An unknown word</td><td>Spelling, or missing quotes</td></tr>
+            <tr><td><code>#NUM!</code></td><td>An impossible number</td><td>Inputs of the function</td></tr>
+            <tr><td><code>#SPILL!</code></td><td>No room</td><td>Something stands in the way of the result</td></tr>
+            <tr><td><code>#CALC!</code></td><td>An empty result</td><td>Give <code>FILTER</code> a third part</td></tr>
+            <tr><td><code>#####</code></td><td>No error</td><td>The column is too narrow</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="which-chart">Which chart?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">You want to show</th><th scope="col">Chart</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Compare things</td><td>Bar or column</td></tr>
+            <tr><td>Change over time</td><td>Line</td></tr>
+            <tr><td>Parts of a whole</td><td>Stacked column, or a pie with two or three parts</td></tr>
+            <tr><td>Two measures together</td><td>Scatter</td></tr>
+            <tr><td>How values are spread</td><td>Histogram or box plot</td></tr>
+            <tr><td>How a total comes about</td><td>Waterfall</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a> and <a href="31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="number-formats">Number formats</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">1234.5 or a date becomes</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>#,##0</code></td><td>1,235</td></tr>
+            <tr><td><code>0.00</code></td><td>1234.50</td></tr>
+            <tr><td><code>0.0%</code></td><td>For 0.125: 12.5%</td></tr>
+            <tr><td><code>₹#,##0</code></td><td>₹1,235</td></tr>
+            <tr><td><code>d mmm yyyy</code></td><td>15 Jun 2026</td></tr>
+            <tr><td><code>[h]:mm</code></td><td>Hours above 24, such as 26:30</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="04-Number-Formats/index.html">Number Formats</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="power-query-and-dax">Power Query and DAX</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">You want to</th><th scope="col">Do or write</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Get data</td><td>Data → Get Data</td></tr>
+            <tr><td>Update</td><td>Data → Refresh All</td></tr>
+            <tr><td>Rows below each other</td><td>Append</td></tr>
+            <tr><td>Columns from another table</td><td>Merge</td></tr>
+            <tr><td>Months from columns to rows</td><td>Unpivot Columns</td></tr>
+            <tr><td>Total</td><td><code>Income := SUM(Sales[Amount])</code></td></tr>
+            <tr><td>Multiply first, then add</td><td><code>SUMX(Sales, Sales[Quantity] * Sales[Price])</code></td></tr>
+            <tr><td>Change the filter</td><td><code>CALCULATE([Income], Sales[City] = &quot;Delhi&quot;)</code></td></tr>
+            <tr><td>Share of everything</td><td><code>DIVIDE([Income], CALCULATE([Income], ALL(Sales)))</code></td></tr>
+            <tr><td>Since January</td><td><code>TOTALYTD([Income], Dates[Date])</code></td></tr>
+            <tr><td>Last year</td><td><code>CALCULATE([Income], SAMEPERIODLASTYEAR(Dates[Date]))</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="40-Power-Query-Get-Data/index.html">Power Query: Get Data</a> to <a href="46-DAX-Context-and-Time/index.html">DAX Context and Time</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="vba-and-office-scripts">VBA and Office Scripts</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">You want to</th><th scope="col">VBA</th><th scope="col">Office Scripts</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Write into a cell</td><td><code>Range(&quot;A1&quot;).Value = 5</code></td><td><code>sheet.getRange(&quot;A1&quot;).setValue(5);</code></td></tr>
+            <tr><td>Read a cell</td><td><code>x = Cells(2, 1).Value</code></td><td><code>let x = sheet.getCell(1, 0).getValue();</code></td></tr>
+            <tr><td>Find the last row</td><td><code>Cells(Rows.Count, 1).End(xlUp).Row</code></td><td><code>sheet.getUsedRange().getRowCount()</code></td></tr>
+            <tr><td>Repeat</td><td><code>For r = 2 To last … Next r</code></td><td><code>for (let r = 1; r &lt; rows; r++) { … }</code></td></tr>
+            <tr><td>Decide</td><td><code>If x &gt; 5 Then … End If</code></td><td><code>if (x &gt; 5) { … }</code></td></tr>
+            <tr><td>Show a message</td><td><code>MsgBox &quot;Done&quot;</code></td><td><code>console.log(&quot;Done&quot;);</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More: <a href="47-Recording-Macros/index.html">Recording Macros</a>, <a href="48-Writing-VBA/index.html">Writing VBA</a> and <a href="49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a>.</p>
+        </section>
+    </main>
+</body>
+</html>
