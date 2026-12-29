@@ -55,8 +55,8 @@
             <p>A company with 160 people on its list loses good employees. The management asks:</p>
             <ol>
             <li>How many people work in each department, and what do they earn?</li>
-            <li>In which department do most people leave?</li>
-            <li>Do people with low ratings leave more often?</li>
+            <li>Which department loses the largest share of its people?</li>
+            <li>Did a larger share of the people with low ratings leave?</li>
             </ol>
             <p>The analysis is as of <strong>31 December 2026</strong>.</p>
         </section>
@@ -77,7 +77,7 @@
             </tbody>
             </table>
             </div>
-            <p>The <strong>attrition rate</strong> is the share of people who left in a period:</p>
+            <p>The <strong>attrition rate</strong> shows how many people left in a period, compared with the average number of employees. Here it counts everybody who left, for any reason:</p>
             <figure class="xl" data-tools="steps" data-start="B4">
             <figcaption>Attrition rate</figcaption>
             <div class="scroll">
@@ -90,6 +90,20 @@
             </div>
             <script type="application/json">{"actions":[{"label":"Nobody was replaced","set":{"B2":"36"},"select":"B4","note":"Fewer people on average: the same six are now a larger share."}]}</script>
             </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Similar word</th><th scope="col">Why it is not the same</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Employee turnover</td><td>Often the same number. Some companies count everybody who left as turnover, and only the jobs that were not filled again as attrition. Ask which one is meant</td></tr>
+            <tr><td>Churn rate</td><td>The same idea for <strong>customers</strong>, not for employees</td></tr>
+            <tr><td>Retention rate</td><td>The share of people from 1 January who are still there. It is not exactly 100% minus the attrition rate</td></tr>
+            <tr><td>Share of a group who have left</td><td>Counts all years together. The table with the ratings shows this, so it is not a yearly rate</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>More words from this field are in <a href="../../business-terms.html#employees">Business terms</a>.</p>
         </section>
 
         <section>
@@ -114,7 +128,7 @@
             <label>People who left in 2026 <input type="text" autocomplete="off" data-answer="7" data-near="0.6"></label>
             <label>Attrition rate in 2026 <input type="text" autocomplete="off" data-answer="0.054901960784313725" data-near="0.0006"></label>
             <label>One salary is probably a typing mistake. Which employee? <input type="text" autocomplete="off" data-text="E1089"></label>
-            <label>Share of people with a rating of 1 or 2 who have left <input type="text" autocomplete="off" data-answer="0.3235294117647059" data-near="0.0006"></label>
+            <label>Share of people with a rating of 1 or 2 who have left, in all years <input type="text" autocomplete="off" data-answer="0.3235294117647059" data-near="0.0006"></label>
             <details>
             <summary>Show the results</summary>
             <div class="scroll">
@@ -129,7 +143,7 @@
             <tr><td>People who left in 2026</td><td>7</td></tr>
             <tr><td>Attrition rate in 2026</td><td>5.5%</td></tr>
             <tr><td>One salary is probably a typing mistake. Which employee?</td><td>E1089</td></tr>
-            <tr><td>Share of people with a rating of 1 or 2 who have left</td><td>32.4%</td></tr>
+            <tr><td>Share of people with a rating of 1 or 2 who have left, in all years</td><td>32.4%</td></tr>
             </tbody>
             </table>
             </div>

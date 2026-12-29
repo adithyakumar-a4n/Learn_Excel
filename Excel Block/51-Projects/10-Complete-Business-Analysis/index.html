@@ -64,7 +64,8 @@
             <li>Some orders appear twice. Some have no quantity.</li>
             <li><code>Returned</code> = Yes means: the guest got the money back. The Tea House keeps the cost of the goods.</li>
             </ul>
-            <p>So an order that comes back brings an income of 0 and a <strong>loss</strong> as large as its cost:</p>
+            <p>The <strong>return rate</strong> is the share of orders that came back: returned orders ÷ all orders that you can use. It counts orders, not pieces and not money. <strong>Profit</strong> means gross profit here: income minus the cost of the goods. More words are in <a href="../../business-terms.html#stock-delivery-and-quality">Business terms</a>.</p>
+            <p>An order that comes back brings an income of 0 and a <strong>loss</strong> as large as its cost:</p>
             <figure class="xl" data-tools="steps" data-start="E3">
             <figcaption>What a returned order costs</figcaption>
             <div class="scroll">
@@ -99,8 +100,8 @@
             <li>Clean the cities and the items. Mark double orders and orders without a quantity, but don't delete them.</li>
             <li>Calculate income and profit of each order. Remember the returned ones.</li>
             <li>Add up by city, by item and by month. Which numbers are different from the others?</li>
-            <li>Go one level deeper: the share of returned orders for <strong>each item in each city</strong>. Colour the table.</li>
-            <li>How sure are you? Count the orders behind the most important number. With three orders, a share says nothing.</li>
+            <li>Go one level deeper: the return rate of <strong>each item in each city</strong>. Colour the table.</li>
+            <li>How sure are you? Count the orders behind the most important number. With three orders, a rate says nothing.</li>
             <li>Calculate how much income this one problem cost in the year.</li>
             <li>Build a dashboard on one page: four key numbers, two or three charts that lead to your answer, and one sentence with the recommendation.</li>
             <li>Test it with the checks from <a href="../../50-Professional-Workbooks/index.html">Professional Workbooks</a>, and add a sheet <strong>Read me</strong>.</li>
@@ -110,10 +111,10 @@
             <p><strong>Compare your results</strong></p>
             <label>Orders that can be used <input type="text" autocomplete="off" data-answer="410" data-near="0.6"></label>
             <label>Income without returned orders <input type="text" autocomplete="off" data-answer="196220" data-near="0.6"></label>
-            <label>Profit <input type="text" autocomplete="off" data-answer="96652" data-near="0.6"></label>
-            <label>Share of returned orders <input type="text" autocomplete="off" data-answer="0.06829268292682927" data-near="0.0006"></label>
-            <label>Item that is returned most often <input type="text" autocomplete="off" data-text="Sandwich"></label>
-            <label>City where this item comes back most often <input type="text" autocomplete="off" data-text="Delhi"></label>
+            <label>Gross profit <input type="text" autocomplete="off" data-answer="96652" data-near="0.6"></label>
+            <label>Return rate of all orders <input type="text" autocomplete="off" data-answer="0.06829268292682927" data-near="0.0006"></label>
+            <label>Item with the highest return rate <input type="text" autocomplete="off" data-text="Sandwich"></label>
+            <label>City with the highest return rate for this item <input type="text" autocomplete="off" data-text="Delhi"></label>
             <label>Income that was lost through this item in this city <input type="text" autocomplete="off" data-answer="10960" data-near="0.6"></label>
             <details>
             <summary>Show the results</summary>
@@ -125,10 +126,10 @@
             <tbody>
             <tr><td>Orders that can be used</td><td>410</td></tr>
             <tr><td>Income without returned orders</td><td>₹196,220</td></tr>
-            <tr><td>Profit</td><td>₹96,652</td></tr>
-            <tr><td>Share of returned orders</td><td>6.8%</td></tr>
-            <tr><td>Item that is returned most often</td><td>Sandwich</td></tr>
-            <tr><td>City where this item comes back most often</td><td>Delhi</td></tr>
+            <tr><td>Gross profit</td><td>₹96,652</td></tr>
+            <tr><td>Return rate of all orders</td><td>6.8%</td></tr>
+            <tr><td>Item with the highest return rate</td><td>Sandwich</td></tr>
+            <tr><td>City with the highest return rate for this item</td><td>Delhi</td></tr>
             <tr><td>Income that was lost through this item in this city</td><td>₹10,960</td></tr>
             </tbody>
             </table>
@@ -146,6 +147,10 @@
             <details class="quiz">
             <summary>Everything looks normal in my reports.</summary>
             <p>Totals hide problems. Combine two fields, for example item × city.</p>
+            </details>
+            <details class="quiz">
+            <summary>Should I compare the number of returned orders, or the return rate?</summary>
+            <p>The rate, because items don't sell equally often. An item with many orders also gets more of them back, even when nothing is wrong with it. Then look at the number: it tells you how sure you can be.</p>
             </details>
             <details class="quiz">
             <summary>How do I choose <strong>one</strong> recommendation?</summary>
