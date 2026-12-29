@@ -296,12 +296,20 @@ function shell({ title, about, up, here, before = "", main, after = "", scripts 
     <link rel="stylesheet" href="${up}css/sheet.css">
     <link rel="stylesheet" href="${up}css/dark-lesson.css">
     <script src="${up}js/theme.js"></script>
+    <script src="${up}js/search.js" defer></script>
 ${scripts.map((name) => `    <script src="${up}js/${name}.js" defer></script>`).join("\n")}
 </head>
 <body>
     <a class="skip" href="#content">Skip to the content</a>
 
     <header>
+        <div class="tools">
+            <form class="search-bar" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" placeholder="Search" aria-label="Search any topic, term or function" title="Alt + Q" autocomplete="off" spellcheck="false" enterkeyhint="go">
+                <kbd aria-hidden="true">Alt + Q</kbd>
+            </form>
+        </div>
         <nav class="course" aria-label="Course">
 ${LINKS.map(([href, text]) => `            <a href="${up}${href}"${href === here ? ' aria-current="page"' : ""}>${text}</a>`).join("\n")}
         </nav>
@@ -369,6 +377,7 @@ const checkpoints = course.map(({ name, lessons: own }, i) => ({
 }));
 
 const topics = []; // for the revision page
+const passages = []; // every section of the lessons, to find where a function is explained
 const countTasks = (sections) => sections.reduce((sum, { html }) => sum + (html.match(/<figcaption>Task\b/g) ?? []).length, 0);
 const idOf = (lesson) => lesson.folder.replace(/^\d+-/, ""); // progress is saved under this name
 function page(lesson) {
@@ -435,6 +444,7 @@ ${readme(sections.filter(({ title }) => !skip.has(title)).map(({ title }) => pla
 
 **To practise:** ${lesson.tasks} ${lesson.tasks === 1 ? "task that the page checks" : "tasks that the page checks"}${quiz.length ? `, and ${quiz.length} quiz questions with answers` : ""}.
 ${filesOf(lesson.folder)}${footer(lessons[Number(lesson.number) - 1], ["All lessons", "../README.md"], lessons[Number(lesson.number) + 1])}`);
+    passages.push(...sections.map(({ title, id, html }) => ({ lesson, id, title: plain(title), html, own: !skip.has(title) })));
     topics.push({
         lesson: Number(lesson.number), title: lesson.title, part: lesson.part, href: `${lesson.folder}/index.html`,
         sections: sections.flatMap(({ title, id, html }) => [...(skip.has(title) ? [] : [[title.replace(/<[^>]+>/g, ""), id]]), ...[...html.matchAll(/<h3>(.*?)<\/h3>/g)].map(([, text]) => [text.replace(/<[^>]+>/g, ""), slug(text)])]),
@@ -580,14 +590,59 @@ ${projects.filter((project) => project.ready).map((project) => `            <li>
 
 // Cheat sheet, glossary and revision
 current = "";
+const words = []; // the rows of the glossary and the business terms
 for (const [file, title, about] of [["cheat-sheet", "Cheat sheet", "The formulas, keys and steps of the course on one page."], ["glossary", "Glossary", "The words of Excel and data analysis in short sentences."], ["business-terms", "Business terms", "The words that you meet at work: what they mean, how to calculate them, and what they are often mixed up with."]]) {
     if (!fs.existsSync(path.join(content, `${file}.md`))) continue;
     const { intro, sections } = read(`${file}.md`, "");
     if (file === "business-terms") for (const section of sections) section.html = section.html.replace(/<table>(?=(?:(?!<\/tr>).)*(?:Calculation or example|Say instead))/gs, '<table class="terms">');
+    // Every word gets an address of its own, so that the search can lead to it.
+    if (file !== "cheat-sheet") for (const section of sections) section.html = section.html.replace(/<tr>(\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>)/gs, (_, cells, name, meaning) => {
+        const row = `term-${slug(name)}`;
+        if (words.some((word) => word.file === file && word.id === row)) return `<tr>${cells}`; // the second table with the same word
+        words.push({ file, id: row, name: plain(name), meaning: plain(meaning) });
+        return `<tr id="${row}">${cells}`;
+    });
     write(`${file}.html`, shell({ title, about, up: "", here: `${file}.html`, main: `        <h1>${title}</h1>\n        <p class="lead">${about}</p>\n${tidy(intro)}\n\n${file === "business-terms" ? contents(sections).replace("<details", "<details open") : contents(sections)}\n\n${sectionsOf(sections)}` }));
 }
-// The business terms for the search: name, meaning and section
-const terms = read("business-terms.md", "").sections.filter(({ html }) => html.includes("Calculation or example")).flatMap(({ id, html }) => [...html.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>/gs)].map(([, name, meaning]) => [plain(name), plain(meaning), id]));
+const terms = words.filter(({ file }) => file === "business-terms").map(({ name, meaning, id }) => [name, meaning, id]);
+
+// What the search box can find: kind, title, text and address
+const inTerms = new Set(terms.map(([name]) => name.toLowerCase()));
+const deeper = (all, word) => { // the heading above the first mention in a part such as "In depth"
+    const passage = all.find(({ title, html }) => title === "In depth" && html.search(word) >= 0) ?? all.find(({ html }) => html.search(word) >= 0);
+    const heading = [...passage.html.slice(0, passage.html.search(word)).matchAll(/<h3>(.*?)<\/h3>/g)].at(-1);
+    return heading ? { ...passage, id: slug(heading[1]) } : passage;
+};
+const TAUGHT = { PV: 35, XMATCH: 19, VALUE: 15, ROW: 19, ROWS: 19, COUNTBLANK: 7 }; // where counting the mentions finds the wrong lesson
+const explained = (name) => { // the lesson that teaches a function first, and its section about it
+    const word = new RegExp(`(?<![A-Z.])${name.replaceAll(".", "\\.")}(?![A-Z0-9.])`, "g");
+    const count = (text) => text.match(word)?.length ?? 0;
+    const first = (all) => { const most = Math.max(...all.map(([points]) => points)); return most ? all.find(([points]) => points >= most * 0.4)[1] : null; };
+    const lesson = TAUGHT[name] ? ready[TAUGHT[name]] : first(ready.map((one) => [passages.filter((passage) => passage.lesson === one).reduce((sum, { title, html, own }) => sum + Math.min(count(html), 12) + count(title) * 40 + (/^(What you will learn|Recap)$/.test(title) && count(html) ? 25 : 0), 0), one]));
+    return lesson && (first(passages.filter((passage) => passage.lesson === lesson && passage.own).map((passage) => [count(passage.html) + count(passage.title) * 40, passage])) ?? deeper(passages.filter((passage) => passage.lesson === lesson), word));
+};
+const lessonHref = ({ folder }, id) => `${folder}/index.html${id ? `#${id}` : ""}`;
+write("js/search-data.js", `// Made by tools/build.cjs. The search box loads this file.\nglobalThis.SEARCH = ${JSON.stringify([
+    ["Page", "Playground", "An empty practice sheet and sample data", "../index.html#playground"],
+    ["Page", "All lessons", "The list of lessons, your goal and your progress", "../index.html#lessons"],
+    ["Page", "Save my progress", "Back up your progress, or move it to another device", "../index.html#keep"],
+    ["Page", "Projects", "Ten projects that join what you learned", "51-Projects/index.html"],
+    ["Page", "Cheat sheet", "Formulas, keys and steps on one page", "cheat-sheet.html"],
+    ["Page", "Glossary", "The words of Excel and data analysis", "glossary.html"],
+    ["Page", "Business terms", "The words that you meet at work", "business-terms.html"],
+    ["Page", "Revise", "Test yourself with 10 questions", "revise.html"],
+    ...ready.map((lesson) => [`Lesson ${Number(lesson.number)}`, lesson.title, lesson.about, lessonHref(lesson)]),
+    ...projects.filter((project) => project.ready).map((project) => ["Project", project.title, project.about, `51-Projects/${project.folder}/index.html`]),
+    ...checkpoints.map((checkpoint) => ["Practice", checkpoint.title, checkpoint.about, `${checkpoint.folder}/index.html`]),
+    ["Practice", "Interview practice", "Common Excel questions for analysts, solved on the page", `${interview.folder}/index.html`],
+    ...Object.entries(Help.FUNCTIONS).flatMap(([name, about]) => {
+        const place = explained(name);
+        return place ? [["Function", name, `${about}. Lesson ${Number(place.lesson.number)}: ${place.lesson.title}`, lessonHref(place.lesson, place.id)]] : [["Function", name, `${about}. Try it in the playground`, "../index.html#playground"]];
+    }),
+    ...terms.map(([name, meaning, id]) => ["Business term", name, meaning, `business-terms.html#${id}`]),
+    ...words.filter(({ file, name }) => file === "glossary" && !inTerms.has(name.toLowerCase())).map(({ name, meaning, id }) => ["Word", name, meaning, `glossary.html#${id}`]),
+    ...topics.flatMap((topic) => topic.sections.map(([title, id]) => ["Section", plain(title), `Lesson ${topic.lesson}: ${topic.title}`, `${topic.href}#${id}`])),
+]).replaceAll("],[", "],\n[")};\n`);
 write("js/revise-data.js", `// Made by tools/build.cjs from the lessons.\nglobalThis.TOPICS = ${JSON.stringify(topics, null, 1)};\nglobalThis.TERMS = ${JSON.stringify(terms, null, 1)};\n`);
 write("revise.html", shell({
     title: "Revise", about: "Find a topic, or test yourself with questions from the lessons.", up: "", here: "revise.html", scripts: ["revise-data", "revise"],

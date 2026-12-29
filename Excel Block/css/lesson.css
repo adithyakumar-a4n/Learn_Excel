@@ -21,10 +21,14 @@ img, video, iframe { max-width: 100%; }
 
 .course, .pager { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
+/* The search box and the switch for dark mode */
+.tools { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem; }
+@media print { .tools { display: none; } }
+
 /* The menu looks like the tabs of Excel: a line marks the open page, and the tab you point at. */
-.course { gap: 0.25rem; margin-inline: -0.8rem; }
-.course a { position: relative; padding: 0.4rem 0.8rem 0.6rem; font-weight: 600; text-decoration: none; }
-.course a::after { content: ""; position: absolute; inset: auto 0.8rem 0.3rem; height: 3px; background: #107c41; transform: scaleX(0); }
+.course { gap: 0.25rem; margin-inline: -0.7rem; }
+.course a { position: relative; padding: 0.4rem 0.7rem 0.6rem; font-weight: 600; text-decoration: none; }
+.course a::after { content: ""; position: absolute; inset: auto 0.7rem 0.3rem; height: 3px; background: #107c41; transform: scaleX(0); }
 .course a:hover, .course a:focus-visible { background: #e2f3e8; }
 .course a:hover::after, .course a:focus-visible::after, .course [aria-current]::after { transform: none; }
 .course [aria-current] { color: inherit; }
@@ -74,7 +78,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button, summary { touch-action: manipulation; }
 
 @media (max-width: 40rem) {
-    .course { flex-wrap: nowrap; gap: 0; margin: -1rem -1rem 0.5rem; padding-inline: 0.4rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 1px solid #e2e8f0; }
+    .course { flex-wrap: nowrap; gap: 0; margin: 0 -1rem 0.5rem; padding-inline: 0.4rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 1px solid #e2e8f0; }
     .course::-webkit-scrollbar { display: none; }
     .course a { flex: none; padding: 0.7rem 0.6rem; }
     .course a::after { inset-inline: 0.6rem; }
@@ -128,6 +132,7 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1.1rem; border-left: 4px solid #10
 
 /* Business terms: on a phone, the meaning and the calculation stand below the word */
 .terms td:first-child { font-weight: 600; }
+tr:target { background: #d5eedd; scroll-margin-top: 4rem; }
 @media (max-width: 40rem) {
     .terms, .terms tbody, .terms tr, .terms td { display: block; }
     .terms tr:has(th), .terms thead { display: none; }
@@ -135,3 +140,5 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1.1rem; border-left: 4px solid #10
     .terms td { padding: 0.1rem 0; border: 0; }
     .terms td:empty { display: none; }
 }
+
+@media (max-width: 48rem) { .course { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .course a { flex: none; } }

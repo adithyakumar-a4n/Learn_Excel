@@ -38,6 +38,7 @@
 :where([data-theme="dark"]) .cards .good { color: #75bc8a; }
 :where([data-theme="dark"]) .cards .bad { color: #d67063; }
 :where([data-theme="dark"]) blockquote { border-left: 4px solid #45a466; background: #181f1a; }
+:where([data-theme="dark"]) tr:target { background: #172b1f; }
 @media (max-width: 40rem) {
 :where([data-theme="dark"]) .terms tr { border-bottom: 1px solid #2c343d; }
 :where([data-theme="dark"]) .terms td { border: 0; }
@@ -195,6 +196,19 @@
 :where([data-theme="dark"]) select:not(.xl-pick) option::checkmark { color: #45a466; }
 :where([data-theme="dark"]) select:not(.xl-pick) option[data-note]::after { color: #96a99c; }
 }
+:where([data-theme="dark"]) .search-bar > svg { color: #75bc8a; }
+:where([data-theme="dark"]) .search-bar input { color: #cee4d6; background: #131714; border: 1px solid #668071; }
+:where([data-theme="dark"]) .search-bar input::placeholder { color: #8a9c92; }
+:where([data-theme="dark"]) .search-bar input:focus-visible { outline: 3px solid #45a466; }
+:where([data-theme="dark"]) .search-bar > kbd { color: #8a9c92; border: 0; }
+:where([data-theme="dark"]) .find-box { color: #cee4d6; background: #131714; border: 1px solid #203e2d; box-shadow: 0 14px 34px -8px rgb(0 0 0 / 0.4); }
+:where([data-theme="dark"]) .find-box a, :where([data-theme="dark"]) .find-box a:visited { color: #cee4d6; }
+:where([data-theme="dark"]) .find-box a:hover { background: #181d1a; }
+:where([data-theme="dark"]) .find-box a[aria-selected="true"] { background: #18241d; }
+:where([data-theme="dark"]) .find-box strong { color: #cee4d6; }
+:where([data-theme="dark"]) .find-box small { color: #96a99c; }
+:where([data-theme="dark"]) .find-box span { color: #96a99c; }
+:where([data-theme="dark"]) .find-box p { color: #96a99c; }
 
 html[data-theme="dark"] { color-scheme: dark; background: #131714; --ref1: #7fb2f5; --ref2: #ff9a9f; --ref3: #d3a5ee; --ref4: #83cf9f; --ref5: #eab068; --ref6: #6fcadb; --bar: #2d5f44; }
 /* A cell with its own colour keeps it, so its text must be dark. */
@@ -217,8 +231,7 @@ html[data-theme="dark"] { color-scheme: dark; background: #131714; --ref1: #7fb2
 html:not([data-theme="dark"]) .theme-button .moon, [data-theme="dark"] .theme-button .sun { display: none; }
 @media (prefers-reduced-motion: no-preference) { .theme-button .knob { transition: transform 0.2s; } }
 
-.course .theme-button { --track: #e2f3e8; --edge: #0b5c30; --knob: #107c41; --sign: #fff; margin: 0 0.3rem 0 auto; }
-[data-theme="dark"] .course .theme-button { --track: #18241d; --edge: #83cf9f; --knob: #83cf9f; --sign: #13241a; }
+.tools .theme-button { --track: #e2f3e8; --edge: #0b5c30; --knob: #107c41; --sign: #fff; margin: 0 -0.5rem 0 auto; }
+[data-theme="dark"] .tools .theme-button { --track: #18241d; --edge: #83cf9f; --knob: #83cf9f; --sign: #13241a; }
 [data-theme="dark"] main > section > svg, [data-theme="dark"] main svg[viewBox="0 0 720 330"] { filter: brightness(0.88); }
-@media (max-width: 40rem) { .course .theme-button { position: sticky; right: -0.4rem; z-index: 1; margin: 0 -0.4rem 0 auto; background: #fff; } [data-theme="dark"] .course .theme-button { background: #131714; } }
 }

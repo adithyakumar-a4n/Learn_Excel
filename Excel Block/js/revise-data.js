@@ -3549,671 +3549,746 @@ globalThis.TERMS = [
  [
   "Count",
   "How many there are",
-  "before-you-trust-a-number"
+  "term-count"
  ],
  [
   "Amount",
   "How much money it is",
-  "before-you-trust-a-number"
+  "term-amount"
  ],
  [
   "Share",
   "A part of a whole, usually in percent",
-  "before-you-trust-a-number"
+  "term-share"
  ],
  [
   "Rate",
   "How often something happens, compared with how often it could happen",
-  "before-you-trust-a-number"
+  "term-rate"
  ],
  [
   "Ratio",
   "One number compared with another. It doesn't have to be a part of it",
-  "before-you-trust-a-number"
+  "term-ratio"
  ],
  [
   "Growth rate",
   "The change compared with the start",
-  "before-you-trust-a-number"
+  "term-growth-rate"
  ],
  [
   "Percentage point",
   "The plain difference between two percentages",
-  "before-you-trust-a-number"
+  "term-percentage-point"
  ],
  [
   "Index",
   "Every value compared with a start value of 100",
-  "before-you-trust-a-number"
+  "term-index"
  ],
  [
   "Tea",
   "400",
-  "before-you-trust-a-number"
+  "term-tea"
  ],
  [
   "Sandwich",
   "75",
-  "before-you-trust-a-number"
+  "term-sandwich"
  ],
  [
   "Cake",
   "150",
-  "before-you-trust-a-number"
+  "term-cake"
  ],
  [
   "Revenue",
   "The money earned by selling, before any cost. This course calls it income. Tax that you only pass on, such as GST, is not part of it",
-  "sales-and-profit"
+  "term-revenue"
  ],
  [
   "Units sold",
   "The number of pieces, not the money",
-  "sales-and-profit"
+  "term-units-sold"
  ],
  [
   "Orders",
   "The number of purchases. One order can hold many pieces",
-  "sales-and-profit"
+  "term-orders"
  ],
  [
   "Gross sales",
   "All sales before anything is taken off",
-  "sales-and-profit"
+  "term-gross-sales"
  ],
  [
   "Net sales",
   "What is left of the gross sales",
-  "sales-and-profit"
+  "term-net-sales"
  ],
  [
   "Average order value (AOV)",
   "What one order brings",
-  "sales-and-profit"
+  "term-average-order-value-aov"
  ],
  [
   "Cost of goods sold (COGS)",
   "What the sold goods cost you",
-  "sales-and-profit"
+  "term-cost-of-goods-sold-cogs"
  ],
  [
   "Gross profit",
   "What is left after the goods",
-  "sales-and-profit"
+  "term-gross-profit"
  ],
  [
   "Operating expenses",
   "Costs of running the business",
-  "sales-and-profit"
+  "term-operating-expenses"
  ],
  [
   "Operating profit",
   "What the business itself earns",
-  "sales-and-profit"
+  "term-operating-profit"
  ],
  [
   "EBITDA",
   "Profit before interest, tax, depreciation and amortisation",
-  "sales-and-profit"
+  "term-ebitda"
  ],
  [
   "Net profit",
   "What is left after all costs, interest and tax",
-  "sales-and-profit"
+  "term-net-profit"
  ],
  [
   "Gross margin",
   "Gross profit as a share of the revenue",
-  "sales-and-profit"
+  "term-gross-margin"
  ],
  [
   "Net margin",
   "Net profit as a share of the revenue",
-  "sales-and-profit"
+  "term-net-margin"
  ],
  [
   "Markup",
   "Profit compared with the cost, not with the price",
-  "sales-and-profit"
+  "term-markup"
  ],
  [
   "Market share",
   "Your part of all sales in the market",
-  "sales-and-profit"
+  "term-market-share"
  ],
  [
   "YoY and MoM",
   "Year over year, and month over month",
-  "sales-and-profit"
+  "term-yoy-and-mom"
  ],
  [
   "YTD",
   "Year to date: from the first day of the year until today",
-  "sales-and-profit"
+  "term-ytd"
  ],
  [
   "Target, budget, forecast",
   "What you want, what you plan to spend and earn, and what you now expect",
-  "sales-and-profit"
+  "term-target-budget-forecast"
  ],
  [
   "Target reached",
   "How much of the target is done",
-  "sales-and-profit"
+  "term-target-reached"
  ],
  [
   "Impressions",
   "How often an ad was shown. One person can count many times",
-  "customers-and-marketing"
+  "term-impressions"
  ],
  [
   "Reach",
   "How many different people saw it",
-  "customers-and-marketing"
+  "term-reach"
  ],
  [
   "Click rate (CTR)",
   "The share of impressions with a click",
-  "customers-and-marketing"
+  "term-click-rate-ctr"
  ],
  [
   "Conversion rate",
   "The share of clicks or visits that end with the goal, such as an order",
-  "customers-and-marketing"
+  "term-conversion-rate"
  ],
  [
   "Bounce rate",
   "The share of visits that ended without real interest. Google Analytics counts a visit that was shorter than 10 seconds, with only one page and no important action",
-  "customers-and-marketing"
+  "term-bounce-rate"
  ],
  [
   "Cost per click (CPC)",
   "What one click costs",
-  "customers-and-marketing"
+  "term-cost-per-click-cpc"
  ],
  [
   "Cost per order (CPA)",
   "What one order costs in advertising",
-  "customers-and-marketing"
+  "term-cost-per-order-cpa"
  ],
  [
   "Customer acquisition cost (CAC)",
   "What one new customer costs, with all marketing and selling costs",
-  "customers-and-marketing"
+  "term-customer-acquisition-cost-cac"
  ],
  [
   "ROAS",
   "Return on ad spend: the revenue for each rupee of advertising",
-  "customers-and-marketing"
+  "term-roas"
  ],
  [
   "ROI",
   "Return on investment: the profit for each rupee spent",
-  "customers-and-marketing"
+  "term-roi"
  ],
  [
   "Lead",
   "A person who showed interest and could become a customer",
-  "customers-and-marketing"
+  "term-lead"
  ],
  [
   "Cart abandonment rate",
   "The share of started baskets that are never paid",
-  "customers-and-marketing"
+  "term-cart-abandonment-rate"
  ],
  [
   "Customer retention rate",
   "The share of customers from the start who are still there at the end. New ones don't count",
-  "customers-and-marketing"
+  "term-customer-retention-rate"
  ],
  [
   "Churn rate",
   "The share of customers from the start who left",
-  "customers-and-marketing"
+  "term-churn-rate"
  ],
  [
   "Repeat purchase rate",
   "The share of customers who bought more than once",
-  "customers-and-marketing"
+  "term-repeat-purchase-rate"
  ],
  [
   "Average revenue per user (ARPU)",
   "What one customer brings in a period",
-  "customers-and-marketing"
+  "term-average-revenue-per-user-arpu"
  ],
  [
   "Customer lifetime value (CLV)",
   "What a customer brings in the whole time. Careful companies count the profit, not the revenue",
-  "customers-and-marketing"
+  "term-customer-lifetime-value-clv"
  ],
  [
   "MRR and ARR",
   "Revenue from subscriptions that repeats each month, or each year",
-  "customers-and-marketing"
+  "term-mrr-and-arr"
  ],
  [
   "CSAT",
   "The share of satisfied answers in a survey",
-  "customers-and-marketing"
+  "term-csat"
  ],
  [
   "NPS",
   "Would people recommend you, from 0 to 10? The result lies between −100 and 100 and is not a percentage of happy customers",
-  "customers-and-marketing"
+  "term-nps"
  ],
  [
   "Cohort",
   "A group that began at the same time, followed over the months",
-  "customers-and-marketing"
+  "term-cohort"
  ],
  [
   "Headcount",
   "The number of people",
-  "employees"
+  "term-headcount"
  ],
  [
   "FTE",
   "Full-time equivalent: working hours as full-time jobs",
-  "employees"
+  "term-fte"
  ],
  [
   "Attrition rate",
   "The share of employees who left in a period",
-  "employees"
+  "term-attrition-rate"
  ],
  [
   "Employee turnover rate",
   "In many companies the same number as attrition. Others separate them: turnover counts everybody who left, and attrition only the jobs that were not filled again",
-  "employees"
+  "term-employee-turnover-rate"
  ],
  [
   "Voluntary and involuntary",
   "The person decided to leave, or the company decided",
-  "employees"
+  "term-voluntary-and-involuntary"
  ],
  [
   "Employee retention rate",
   "The share of people from the start who are still there",
-  "employees"
+  "term-employee-retention-rate"
  ],
  [
   "Absence rate",
   "The share of planned working days that were missed",
-  "employees"
+  "term-absence-rate"
  ],
  [
   "Attendance rate",
   "The share of planned days that were attended",
-  "employees"
+  "term-attendance-rate"
  ],
  [
   "Vacancy rate",
   "The share of jobs with nobody in them",
-  "employees"
+  "term-vacancy-rate"
  ],
  [
   "Time to fill",
   "From the start of the search for a job until somebody accepts",
-  "employees"
+  "term-time-to-fill"
  ],
  [
   "Time to hire",
   "From the first contact with this person until they accept",
-  "employees"
+  "term-time-to-hire"
  ],
  [
   "Offer acceptance rate",
   "The share of job offers that were accepted",
-  "employees"
+  "term-offer-acceptance-rate"
  ],
  [
   "CTC",
   "Cost to company: everything the employer pays for a person in a year",
-  "employees"
+  "term-ctc"
  ],
  [
   "Gross salary",
   "The salary before tax and other deductions",
-  "employees"
+  "term-gross-salary"
  ],
  [
   "Net salary",
   "What arrives in the bank account, also called take-home pay",
-  "employees"
+  "term-net-salary"
  ],
  [
   "People on 1 January",
   "50",
-  "employees"
+  "term-people-on-1-january"
  ],
  [
   "Left, and were there on 1 January",
   "5",
-  "employees"
+  "term-left-and-were-there-on-1-january"
  ],
  [
   "Left, but joined during the year",
   "2",
-  "employees"
+  "term-left-but-joined-during-the-year"
  ],
  [
   "People on 31 December",
   "53",
-  "employees"
+  "term-people-on-31-december"
  ],
  [
   "",
   "",
-  "employees"
+  "term-"
  ],
  [
   "Stock on hand",
   "What lies in the store now",
-  "stock-delivery-and-quality"
+  "term-stock-on-hand"
  ],
  [
   "Average stock",
   "The usual level in a period",
-  "stock-delivery-and-quality"
+  "term-average-stock"
  ],
  [
   "Stock turnover",
   "How often the stock is sold in a year",
-  "stock-delivery-and-quality"
+  "term-stock-turnover"
  ],
  [
   "Days in stock",
   "How long goods lie there on average",
-  "stock-delivery-and-quality"
+  "term-days-in-stock"
  ],
  [
   "Days left (days of supply)",
   "How long the stock lasts from today",
-  "stock-delivery-and-quality"
+  "term-days-left-days-of-supply"
  ],
  [
   "Lead time",
   "From the order until the goods arrive",
-  "stock-delivery-and-quality"
+  "term-lead-time"
  ],
  [
   "Safety stock",
   "Extra stock for late deliveries and busy days",
-  "stock-delivery-and-quality"
+  "term-safety-stock"
  ],
  [
   "Reorder point",
   "The stock level at which you must order again",
-  "stock-delivery-and-quality"
+  "term-reorder-point"
  ],
  [
   "Stockout",
   "Nothing is left when somebody wants it",
-  "stock-delivery-and-quality"
+  "term-stockout"
  ],
  [
   "Fill rate",
   "The share of what was ordered that you could deliver at once from stock",
-  "stock-delivery-and-quality"
+  "term-fill-rate"
  ],
  [
   "On-time delivery rate",
   "The share of deliveries that came by the promised time",
-  "stock-delivery-and-quality"
+  "term-on-time-delivery-rate"
  ],
  [
   "OTIF",
   "On time and in full",
-  "stock-delivery-and-quality"
+  "term-otif"
  ],
  [
   "Cancellation rate",
   "The share of orders that were stopped before delivery",
-  "stock-delivery-and-quality"
+  "term-cancellation-rate"
  ],
  [
   "Return rate",
   "The share of sold goods that came back",
-  "stock-delivery-and-quality"
+  "term-return-rate"
  ],
  [
   "Refund rate",
   "The share of orders where money was paid back. The goods don't have to come back",
-  "stock-delivery-and-quality"
+  "term-refund-rate"
  ],
  [
   "Defect rate",
   "The share of checked pieces with a fault",
-  "stock-delivery-and-quality"
+  "term-defect-rate"
  ],
  [
   "Shrinkage",
   "Stock that is missing: stolen, broken or never written down",
-  "stock-delivery-and-quality"
+  "term-shrinkage"
  ],
  [
   "Throughput",
   "How much is finished in a period",
-  "stock-delivery-and-quality"
+  "term-throughput"
  ],
  [
   "Capacity use",
   "How much of the possible work is done",
-  "stock-delivery-and-quality"
+  "term-capacity-use"
  ],
  [
   "Backlog",
   "Work that has arrived and isn't finished",
-  "stock-delivery-and-quality"
+  "term-backlog"
  ],
  [
   "Asset",
   "Something the business owns or will receive",
-  "accounting-and-cash"
+  "term-asset"
  ],
  [
   "Liability",
   "Something the business must pay",
-  "accounting-and-cash"
+  "term-liability"
  ],
  [
   "Equity",
   "What would belong to the owners after all debts",
-  "accounting-and-cash"
+  "term-equity"
  ],
  [
   "Invoice",
   "A bill: it asks for money",
-  "accounting-and-cash"
+  "term-invoice"
  ],
  [
   "Receipt",
   "A proof that money was paid",
-  "accounting-and-cash"
+  "term-receipt"
  ],
  [
   "Accounts receivable",
   "Money that customers still owe you",
-  "accounting-and-cash"
+  "term-accounts-receivable"
  ],
  [
   "Accounts payable",
   "Money that you still owe suppliers",
-  "accounting-and-cash"
+  "term-accounts-payable"
  ],
  [
   "Open",
   "Not paid yet. The date for paying may still be in the future",
-  "accounting-and-cash"
+  "term-open"
  ],
  [
   "Overdue",
   "Not paid, and the date for paying has passed",
-  "accounting-and-cash"
+  "term-overdue"
  ],
  [
   "DSO",
   "Days sales outstanding: how long customers take to pay",
-  "accounting-and-cash"
+  "term-dso"
  ],
  [
   "Cash flow",
   "The money that really came in and went out",
-  "accounting-and-cash"
+  "term-cash-flow"
  ],
  [
   "Working capital",
   "The money for daily business",
-  "accounting-and-cash"
+  "term-working-capital"
  ],
  [
   "Current ratio",
   "Can the bills of the next 12 months be paid?",
-  "accounting-and-cash"
+  "term-current-ratio"
  ],
  [
   "Fixed cost",
   "Stays the same when you sell more",
-  "accounting-and-cash"
+  "term-fixed-cost"
  ],
  [
   "Variable cost",
   "Grows with each piece",
-  "accounting-and-cash"
+  "term-variable-cost"
  ],
  [
   "Contribution",
   "What one piece pays towards the fixed costs",
-  "accounting-and-cash"
+  "term-contribution"
  ],
  [
   "Break-even point",
   "The quantity where the profit is 0",
-  "accounting-and-cash"
+  "term-break-even-point"
  ],
  [
   "CapEx",
   "Money for things that last for years",
-  "accounting-and-cash"
+  "term-capex"
  ],
  [
   "OpEx",
   "Money for daily running costs",
-  "accounting-and-cash"
+  "term-opex"
  ],
  [
   "Depreciation",
   "The cost of a lasting thing, spread over the years of its use",
-  "accounting-and-cash"
+  "term-depreciation"
  ],
  [
   "CAGR",
   "The steady yearly growth that leads from the first to the last value",
-  "accounting-and-cash"
+  "term-cagr"
  ],
  [
   "Milestone",
   "An important point in the plan",
-  "projects-and-service"
+  "term-milestone"
  ],
  [
   "Baseline",
   "The first agreed plan, kept to compare with",
-  "projects-and-service"
+  "term-baseline"
  ],
  [
   "Effort",
   "The working time",
-  "projects-and-service"
+  "term-effort"
  ],
  [
   "Duration",
   "The time from start to end",
-  "projects-and-service"
+  "term-duration"
  ],
  [
   "Risk",
   "Something that could go wrong",
-  "projects-and-service"
+  "term-risk"
  ],
  [
   "Issue",
   "Something that has gone wrong",
-  "projects-and-service"
+  "term-issue"
  ],
  [
   "Earned value",
   "What the finished work is worth, according to the budget. See Business Metrics",
-  "projects-and-service"
+  "term-earned-value"
  ],
  [
   "SLA",
   "Service level agreement: the promised service",
-  "projects-and-service"
+  "term-sla"
  ],
  [
   "First response time",
   "From the question to the first answer",
-  "projects-and-service"
+  "term-first-response-time"
  ],
  [
   "Resolution time",
   "From the question to the solution",
-  "projects-and-service"
+  "term-resolution-time"
  ],
  [
   "Uptime",
   "The share of time that a system works",
-  "projects-and-service"
+  "term-uptime"
  ],
  [
   "Average",
   "The total divided by the number of values. One huge value can move it a lot",
-  "averages-and-statistics"
+  "term-average"
  ],
  [
   "Median",
   "The value in the middle of the sorted list",
-  "averages-and-statistics"
+  "term-median"
  ],
  [
   "Weighted average",
   "An average where large groups count more",
-  "averages-and-statistics"
+  "term-weighted-average"
  ],
  [
   "Percentage",
   "A part of 100",
-  "averages-and-statistics"
+  "term-percentage"
  ],
  [
   "Percentile",
   "A place in the sorted list",
-  "averages-and-statistics"
+  "term-percentile"
  ],
  [
   "Budget variance",
   "The difference from the plan",
-  "averages-and-statistics"
+  "term-budget-variance"
  ],
  [
   "Variance in statistics",
   "How far values are spread. It has nothing to do with a budget",
-  "averages-and-statistics"
+  "term-variance-in-statistics"
  ],
  [
   "Outlier",
   "A value far away from the others. It can be a mistake, or the most interesting row",
-  "averages-and-statistics"
+  "term-outlier"
  ],
  [
   "Statistically significant",
   "Chance alone would rarely give such a difference. It doesn't mean “large” or “important”",
-  "averages-and-statistics"
+  "term-statistically-significant"
  ],
  [
   "Correlation",
   "Two things move together. It doesn't prove that one causes the other",
-  "averages-and-statistics"
+  "term-correlation"
+ ],
+ [
+  "Turnover",
+  "Revenue (in British and Indian English), leaving employees, or how fast stock is sold",
+  "term-turnover"
+ ],
+ [
+  "Return",
+  "Goods that come back, or the gain from an investment",
+  "term-return"
+ ],
+ [
+  "Sales",
+  "The money, the pieces or the number of orders",
+  "term-sales"
+ ],
+ [
+  "Income",
+  "Revenue, net profit or a person's salary. In this course: revenue",
+  "term-income"
+ ],
+ [
+  "Margin",
+  "Gross, operating or net margin, or even the profit in rupees",
+  "term-margin"
+ ],
+ [
+  "Variance",
+  "Difference from the budget, or spread of values",
+  "term-variance"
+ ],
+ [
+  "Discount rate",
+  "How much a price is reduced, or the interest rate that turns future money into today's value",
+  "term-discount-rate"
+ ],
+ [
+  "Retention",
+  "Customers or employees who stay",
+  "term-retention"
+ ],
+ [
+  "Active customer",
+  "Logged in, or bought something? In the last 30 days, or in a year?",
+  "term-active-customer"
+ ],
+ [
+  "Year",
+  "The calendar year, or the financial year. In India it runs from April to March",
+  "term-year"
+ ],
+ [
+  "Sandwiches are returned most often",
+  "Sandwiches have the highest return rate: 16 of 75 orders (21.3%)",
+  "term-sandwiches-are-returned-most-often"
+ ],
+ [
+  "Tea is our best item",
+  "Tea sells the most pieces: 1,200 cups in 2026",
+  "term-tea-is-our-best-item"
+ ],
+ [
+  "Delivery loses the most people",
+  "Delivery has the highest attrition rate in 2026",
+  "term-delivery-loses-the-most-people"
+ ],
+ [
+  "Sales are up 20%",
+  "Revenue in 2026 is 20% higher than in 2025",
+  "term-sales-are-up-20"
+ ],
+ [
+  "The rate fell by 2%",
+  "The rate fell by 2 percentage points, from 10% to 8%",
+  "term-the-rate-fell-by-2"
  ]
 ];

@@ -62,10 +62,18 @@ code { font-family: Consolas, Menlo, monospace; }
 .site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.25rem; }
 .site a { color: inherit; }
 
+/* The search box is quiet until somebody uses it. */
+.site .search-bar { flex-basis: 12rem; }
+@media (min-width: 78rem) and (max-width: 112rem) { .site .search-bar > kbd { display: none; } } /* no room beside the menu */
+.site .search-bar:not(:focus-within) :is(svg, input, kbd) { color: var(--on-band); }
+.site .search-bar:not(:focus-within) input { background: var(--dark); border-color: transparent; }
+.site .search-bar:not(:focus-within) input::placeholder { color: var(--on-band); }
+.site .search-bar input:focus-visible { outline-color: var(--on-band); }
+
 /* The menu looks like the tabs of Excel: a line appears below the tab you point at. */
-.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-right: -0.9rem; }
-.site nav a { position: relative; padding: 0.45rem 0.9rem 0.6rem; font-weight: 600; text-decoration: none; }
-.site nav a::after { content: ""; position: absolute; inset: auto 0.9rem 0.3rem; height: 3px; background: currentcolor; transform: scaleX(0); }
+.site nav { display: flex; flex-wrap: wrap; gap: 0.1rem; margin-right: -0.65rem; }
+.site nav a { position: relative; padding: 0.45rem 0.65rem 0.6rem; font-weight: 600; text-decoration: none; }
+.site nav a::after { content: ""; position: absolute; inset: auto 0.65rem 0.3rem; height: 3px; background: currentcolor; transform: scaleX(0); }
 .site nav a:hover, .site nav a:focus-visible { background: var(--dark); }
 .site nav a:hover::after, .site nav a:focus-visible::after { transform: none; }
 .site nav a:focus-visible { outline-offset: 0; }
@@ -439,3 +447,6 @@ button, summary { touch-action: manipulation; }
 #finder button:hover { color: var(--on-band); background: var(--band); }
 #path-about { max-width: 46rem; margin-top: 0.75rem; color: var(--soft-ink); }
 
+
+@media (max-width: 40rem) { .site .search-bar { flex-basis: 0; } .site:has(.search-bar :focus) .brand { display: none; } } /* more room while typing */
+@media (max-width: 48rem) { .site nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .site nav a { flex: none; } }

@@ -119,19 +119,19 @@ html[data-theme="dark"] { --band: #0c5b30; --dark: #07301a; --ink: ${dark("#1324
 [data-theme="dark"] #finder button:not(:hover) { background: ${page}; border-color: #3f7d5a; }
 [data-theme="dark"] input[type="checkbox"] { accent-color: #35a566; }
 .site .theme-button { --track: var(--dark); --edge: #fff; --knob: #fff; --sign: #0b3d22; margin-right: -0.5rem; }
-@media (min-width: 56.01rem) { .site nav { margin-left: auto; margin-right: 0; } }
-@media (max-width: 56rem) {
+@media (min-width: 78.01rem) { .site .theme-button { margin-left: -1.2rem; } }
+@media (max-width: 78rem) {
+    .site { column-gap: 0.75rem; }
     .site .theme-button { order: 1; }
-    .site nav { order: 2; width: 100%; margin-left: -0.9rem; }
-    .site .brand { margin-right: auto; }
+    .site nav { order: 2; width: 100%; margin-left: -0.65rem; }
+    .site .search-bar { max-width: none; }
 }
 @media (max-width: 40rem) { .site nav { width: 100vw; margin-left: -1.25rem; } }`;
 
 const lesson = `
-.course .theme-button { --track: #e2f3e8; --edge: #0b5c30; --knob: #107c41; --sign: #fff; margin: 0 0.3rem 0 auto; }
-[data-theme="dark"] .course .theme-button { --track: ${dark("#e2f3e8")}; --edge: #83cf9f; --knob: #83cf9f; --sign: #13241a; }
-[data-theme="dark"] main > section > svg, [data-theme="dark"] main svg[viewBox="0 0 720 330"] { filter: brightness(0.88); }
-@media (max-width: 40rem) { .course .theme-button { position: sticky; right: -0.4rem; z-index: 1; margin: 0 -0.4rem 0 auto; background: #fff; } [data-theme="dark"] .course .theme-button { background: ${page}; } }`;
+.tools .theme-button { --track: #e2f3e8; --edge: #0b5c30; --knob: #107c41; --sign: #fff; margin: 0 -0.5rem 0 auto; }
+[data-theme="dark"] .tools .theme-button { --track: ${dark("#e2f3e8")}; --edge: #83cf9f; --knob: #83cf9f; --sign: #13241a; }
+[data-theme="dark"] main > section > svg, [data-theme="dark"] main svg[viewBox="0 0 720 330"] { filter: brightness(0.88); }`;
 
 module.exports = () => {
     const read = (file) => fs.readFileSync(path.join(out, file), "utf8").replace(/\r/g, "");

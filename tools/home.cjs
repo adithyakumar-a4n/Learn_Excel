@@ -22,6 +22,7 @@ module.exports = ({ xl, stages, parts, ready, lessons, indent, paths, projects, 
     <link rel="stylesheet" href="css/dark-home.css">
     <noscript><style>#tip, #ideas, #playground figure, .selection { display: none; }</style></noscript>
     <script src="js/theme.js"></script>
+    <script src="js/search.js" defer></script>
     <script src="js/progress.js" defer></script>
     <script src="js/engine.js" defer></script>
     <script src="js/functions.js" defer></script>
@@ -35,6 +36,11 @@ module.exports = ({ xl, stages, parts, ready, lessons, indent, paths, projects, 
     <div class="top">
         <header class="site">
             <a class="brand" href="index.html" aria-current="page">Learn Excel</a>
+            <form class="search-bar" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" placeholder="Search" aria-label="Search any topic, term or function" title="Alt + Q" autocomplete="off" spellcheck="false" enterkeyhint="go">
+                <kbd aria-hidden="true">Alt + Q</kbd>
+            </form>
             <nav aria-label="Main">
                 <a href="#lessons">Lessons</a>
                 <a href="#playground">Playground</a>

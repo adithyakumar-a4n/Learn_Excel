@@ -347,3 +347,24 @@ select:not(.xl-pick):hover { background-color: #e2f3e8; }
     select:not(.xl-pick) option[data-note]::after { content: attr(data-note); margin-left: auto; padding-left: 1.5rem; font-weight: normal; font-size: 0.92em; color: #46574c; }
 }
 @media (pointer: coarse) { select:not(.xl-pick) { min-height: 2.75rem; font-size: 16px; } select:not(.xl-pick) option { min-height: 2.75rem; } }
+
+/* The search box at the top of every page */
+.search-bar { position: relative; z-index: 50; flex: 1; min-width: 0; max-width: 34rem; margin: 0; }
+@media (scripting: none) { .search-bar { display: none; } }
+.search-bar > svg { position: absolute; top: 50%; left: 0.7rem; width: 1.2rem; height: 1.2rem; transform: translateY(-50%); color: #0b5c30; pointer-events: none; }
+.search-bar input { box-sizing: border-box; width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.4rem; font: inherit; line-height: 1.5; color: #13241a; background: #fff; border: 1px solid #6b8576; border-radius: 8px; appearance: none; }
+.search-bar input::placeholder { color: #52635a; opacity: 1; }
+.search-bar input:focus-visible { outline: 3px solid #107c41; outline-offset: 0; }
+.search-bar > kbd { position: absolute; top: 50%; right: 0.7rem; transform: translateY(-50%); padding: 0; font: 0.85rem "Segoe UI", system-ui, sans-serif; color: #52635a; border: 0; pointer-events: none; }
+.search-bar input:is(:focus, :not(:placeholder-shown)) ~ kbd { display: none; }
+@media (hover: none), (max-width: 40rem) { .search-bar > kbd { display: none; } }
+.find-box { position: absolute; top: calc(100% + 6px); left: 0; box-sizing: border-box; width: max(100%, min(30rem, 100vw - 2.5rem)); max-height: min(32rem, 70vh); overflow-y: auto; overscroll-behavior: contain; padding: 0.35rem; font: 1rem/1.45 "Segoe UI", system-ui, sans-serif; color: #13241a; background: #fff; border: 1px solid #b7d9c4; border-radius: 10px; box-shadow: 0 14px 34px -8px rgb(0 0 0 / 0.4); }
+.find-box[hidden] { display: none; }
+.find-box a, .find-box a:visited { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 0.5rem 0.7rem; color: #13241a; text-decoration: none; border-radius: 6px; }
+.find-box a:hover { background: #f0f8f3; }
+.find-box a[aria-selected="true"] { background: #e2f3e8; }
+.find-box strong { font-weight: 600; color: #13241a; }
+.find-box b { font-weight: inherit; text-decoration: underline; text-decoration-color: #107c41; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.find-box small { font-size: 0.85rem; color: #46574c; white-space: nowrap; }
+.find-box span { grid-column: 1 / -1; font-size: 0.92rem; color: #46574c; }
+.find-box p { margin: 0; padding: 0.5rem 0.7rem; font-size: 0.9rem; color: #46574c; }

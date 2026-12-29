@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../css/sheet.css">
     <link rel="stylesheet" href="../../css/dark-lesson.css">
     <script src="../../js/theme.js"></script>
+    <script src="../../js/search.js" defer></script>
     <script src="../../js/progress.js" defer></script>
     <script src="../../js/engine.js" defer></script>
     <script src="../../js/functions.js" defer></script>
@@ -26,6 +27,13 @@
     <a class="skip" href="#content">Skip to the content</a>
 
     <header>
+        <div class="tools">
+            <form class="search-bar" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" placeholder="Search" aria-label="Search any topic, term or function" title="Alt + Q" autocomplete="off" spellcheck="false" enterkeyhint="go">
+                <kbd aria-hidden="true">Alt + Q</kbd>
+            </form>
+        </div>
         <nav class="course" aria-label="Course">
             <a href="../../../index.html">Learn Excel</a>
             <a href="../../../index.html#playground">Playground</a>

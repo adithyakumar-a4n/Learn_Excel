@@ -75,11 +75,12 @@ Scripts are in `Excel Block/js`, styles in `Excel Block/css`. Edit these files d
 | `widgets.js` | Step by step pictures, questions, and checked results in projects |
 | `progress.js` | Saves and checks the progress |
 | `theme.js` | The dark mode switch |
+| `search.js` | The search bar at the top of every page |
 | `welcome.js`, `hub.js`, `style.css` | The home page |
 | `revise.js` | Search and test questions |
 | `lesson.css` | The design of the other pages |
 
-`quotes.js`, `revise-data.js`, `dark-home.css` and `dark-lesson.css` are written by the build.
+`quotes.js`, `revise-data.js`, `search-data.js`, `dark-home.css` and `dark-lesson.css` are written by the build.
 
 ## Format of a lesson
 

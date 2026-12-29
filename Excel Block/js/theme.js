@@ -43,6 +43,6 @@
         addEventListener("storage", (event) => { if (event.key === KEY) again(); });
         addEventListener("pageshow", (event) => { if (event.persisted) again(); });
         label();
-        document.querySelector(".site, .course").append(button);
+        document.querySelector(".site, .tools").append(button);
     });
 })();
