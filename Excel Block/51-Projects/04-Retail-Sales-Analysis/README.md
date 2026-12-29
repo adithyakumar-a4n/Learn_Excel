@@ -4,6 +4,8 @@ Find out where the sales come from, and what changed.
 
 **Level:** Intermediate, after lesson 27
 
+**In your Excel:** The solution uses XLOOKUP. In an older version, use INDEX and MATCH instead.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use

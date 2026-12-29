@@ -4,6 +4,8 @@ Build a data model with measures that answer many questions.
 
 **Level:** Advanced, after lesson 46
 
+**In your Excel:** Data models with Power Pivot need Excel for Windows.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use

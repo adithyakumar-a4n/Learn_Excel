@@ -4,6 +4,8 @@ Go from raw data to a recommendation for a manager.
 
 **Level:** Advanced, after lesson 50
 
+**In your Excel:** The solution uses XLOOKUP. In an older version, use INDEX and MATCH instead.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use

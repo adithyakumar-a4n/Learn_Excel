@@ -281,7 +281,9 @@ const lessonLink = (up) => (number) => {
 const tidy = (html) => indent(html.replace(/<h3>(.*?)<\/h3>/g, (_, text) => `<h3 id="${slug(text)}">${text}</h3>`), 12);
 
 // The frame of every page except the home page
+const known = Object.keys(Engine.parts.FUNCTIONS).length;
 function shell({ title, about, up, here, before = "", main, after = "", scripts = SCRIPTS, id = "", kind = "lesson" }) {
+    const live = /<figure class="xl/.test(main);
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -306,8 +308,10 @@ ${LINKS.map(([href, text]) => `            <a href="${up}${href}"${href === here
 ${before}    </header>
 
     <main id="content"${id && ` data-lesson-id="${id}" data-kind="${kind}"`}>
-${main}
-    </main>
+${live ? `        <noscript><p class="needs"><strong>JavaScript is off.</strong> You can read this page, but the sheets show only their values. Turn JavaScript on to calculate, use the buttons and check your answers.</p></noscript>
+` : ""}${main}
+${live ? `        <p class="limits">The sheets on this page are for practice. They know ${known} functions, not all of Excel.</p>
+` : ""}    </main>
 ${after}</body>
 </html>
 `;
@@ -498,7 +502,8 @@ ${[near[0] && `            <a rel="prev" href="../${near[0].folder}/index.html">
         <h1>${project.title}</h1>
         <p class="lead">${project.about}</p>
         <p><strong>You will use:</strong> ${project.uses.map(lessonLink("../../")).join(", ")}</p>
-${intro ? tidy(intro) : ""}
+${project.needs ? `        <p class="needs"><strong>${project.needs[0]}</strong> ${project.needs[1]}</p>
+` : ""}${intro ? tidy(intro) : ""}
 
 ${sectionsOf(sections)}`,
         after: `\n    <footer>\n${pager("bottom")}\n    </footer>\n`,
@@ -508,7 +513,9 @@ ${sectionsOf(sections)}`,
 ${project.about}
 
 **Level:** ${project.level}, after lesson ${project.after}
-
+${project.needs ? `
+**In your Excel:** ${project.needs[1]}
+` : ""}
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use
@@ -583,7 +590,15 @@ write("revise.html", shell({
     title: "Revise", about: "Find a topic, or test yourself with questions from the lessons.", up: "", here: "revise.html", scripts: ["revise-data", "revise"],
     main: `        <h1>Revise</h1>
         <p class="lead">Find a topic quickly, or test yourself.</p>
-        <noscript><p>This page needs JavaScript. The <a href="../index.html#lessons">lessons</a> work without it.</p></noscript>
+        <noscript>
+            <style>main section { display: none; }</style>
+            <p class="needs"><strong>JavaScript is off.</strong> Searching and test questions need it. Without it, you can revise with these pages:</p>
+            <ul>
+                <li><a href="cheat-sheet.html">Cheat sheet</a>: formulas, keys and steps on one page</li>
+                <li><a href="glossary.html">Glossary</a>: the words in short sentences</li>
+                <li><a href="../index.html#lessons">Lessons</a>: each one ends with a quiz and a recap</li>
+            </ul>
+        </noscript>
         <section>
             <h2 id="find">Find a topic</h2>
             <p><label for="search">Search for a function, a word or a task</label></p>

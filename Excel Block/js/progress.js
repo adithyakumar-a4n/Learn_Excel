@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const line = make("p", { className: "tasks" });
     main.querySelector(".lead").after(line);
+    const home = document.querySelector(".course a").getAttribute("href");
     const text = make("p");
     text.setAttribute("role", "status");
     const button = make("button", { type: "button" });
@@ -107,8 +108,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         text.textContent = [
             done ? `This ${kind} is done.` : open.length ? `You have solved ${tasks.length - open.length} of ${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}.` : tasks.length === 1 ? "You have solved the task." : "You have solved all tasks.",
-            Progress.canSave() ? "" : "Your browser does not allow saving, so this is lost when you close the page.",
+            !Progress.canSave() ? "Your browser does not allow saving, so this is lost when you close the page." : done || tasks.length > open.length ? "It is saved only in this browser." : "",
         ].filter(Boolean).join(" ");
+        if (Progress.canSave() && (done || tasks.length > open.length)) text.append(" ", make("a", { href: `${home}#keep`, textContent: "Back up or move it" }));
         button.textContent = done ? "Mark as not done" : "Mark as done";
         button.classList.toggle("quiet", done);
 

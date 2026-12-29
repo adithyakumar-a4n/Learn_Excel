@@ -255,6 +255,7 @@ button.main { font-weight: bold; color: var(--on-band); background: var(--band);
 .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-weight: bold; }
 .progress button { padding: 0.3rem 0.8rem; font-weight: normal; }
 .progress[hidden] { display: none; }
+.progress p { flex-basis: 100%; font-weight: normal; color: var(--soft-ink); }
 .progress progress { appearance: none; width: 15rem; height: 0.9rem; background: var(--pale); border: 1px solid var(--dark); }
 .progress progress::-webkit-progress-bar { background: var(--pale); }
 .progress progress::-webkit-progress-value { background: var(--band); }
@@ -295,6 +296,7 @@ button.main { font-weight: bold; color: var(--on-band); background: var(--band);
 
 .keep { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; margin-top: 1.5rem; }
 .keep[hidden] { display: none; }
+.keep h3 { flex-basis: 100%; font-size: 1.25rem; scroll-margin-top: 5rem; }
 .keep p { flex: 1 1 24rem; color: var(--soft-ink); }
 .keep #keep-result { flex-basis: 100%; font-weight: bold; color: var(--link); }
 .keep #keep-result:empty { display: none; }

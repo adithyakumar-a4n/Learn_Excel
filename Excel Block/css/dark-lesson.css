@@ -9,6 +9,7 @@
 :where([data-theme="dark"]) .course [aria-current] { color: inherit; }
 :where([data-theme="dark"]) .menu [aria-current] { color: inherit; }
 :where([data-theme="dark"]) .meta, :where([data-theme="dark"]) .label { color: #93a3b9; }
+:where([data-theme="dark"]) .limits { color: #93a3b9; }
 :where([data-theme="dark"]) code, :where([data-theme="dark"]) pre { background: #191e1b; }
 :where([data-theme="dark"]) pre { border-left: 4px solid #45a466; }
 :where([data-theme="dark"]) th, :where([data-theme="dark"]) td { border: 1px solid #2c343d; }

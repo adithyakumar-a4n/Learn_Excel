@@ -4,6 +4,8 @@ Know what to order, when, and from which supplier.
 
 **Level:** Intermediate, after lesson 22
 
+**In your Excel:** The solution uses XLOOKUP. In an older version, use INDEX and MATCH instead.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use

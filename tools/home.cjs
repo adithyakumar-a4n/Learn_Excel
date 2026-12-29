@@ -20,6 +20,7 @@ module.exports = ({ xl, stages, parts, ready, lessons, indent, paths, projects, 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/sheet.css">
     <link rel="stylesheet" href="css/dark-home.css">
+    <noscript><style>#tip, #ideas, #playground figure, .selection { display: none; }</style></noscript>
     <script src="js/theme.js"></script>
     <script src="js/progress.js" defer></script>
     <script src="js/engine.js" defer></script>
@@ -117,6 +118,7 @@ ${paths.map(({ name, about, lessons: numbers, projects: own }) => `             
                     <label for="bar" id="progress-text">0 of ${ready.length} done</label>
                     <progress id="bar" max="${ready.length}" value="0"></progress>
                     <button type="button" id="reset">Clear progress</button>
+                    <p id="saved-where">Saved only in this browser. <a href="#keep">Back up, or move to another device</a></p>
                 </div>
             </div>
             <div id="finder" hidden>
@@ -131,7 +133,8 @@ ${paths.map(({ name, fits }) => `                    <li><button type="button" d
 ${stages}
 
             <div class="keep" id="keep" hidden>
-                <p id="keep-text">Your progress stays in this browser. To move it to another device or keep a copy, save it as a file.</p>
+                <h3>Back up or move your progress</h3>
+                <p id="keep-text">Your progress is only in this browser. Clearing the browser data deletes it, and other devices can't see it. Save it as a file to keep a copy, or load the file on another device.</p>
                 <button type="button" id="save">Save my progress</button>
                 <button type="button" id="load">Load my progress</button>
                 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -172,7 +175,7 @@ ${indent(xl({
         copyRight: true,
         sheets: { Sheet1: { rows: "Item | City | Price | Sold | Income\nTea | Hyderabad | 20 | 40 | =C2*D2\nCoffee | Delhi | 35 | 25 | =C3*D3\nSamosa | Hyderabad | 15 | 60 | =C4*D4\nCake | Delhi | 60 | 12 | =C5*D5\nJuice | Mumbai | 50 | 18 | =C6*D6", formats: { "C2:C6": "₹#,##0", "E2:E6": "₹#,##0" }, size: [14, 8] } },
     }), 12)}
-            <noscript><p>The playground needs JavaScript. You can still read the lessons without it.</p></noscript>
+            <noscript><p>The playground and saved progress need JavaScript. You can still read all lessons, the cheat sheet and the glossary without it.</p></noscript>
             <p>This is a practice sheet, not the complete Excel. It knows ${count} functions. <a href="https://excel.cloud.microsoft/">Excel for the web</a> is free with a Microsoft account.</p>
         </section>
     </main>

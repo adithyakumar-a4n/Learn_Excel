@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="Excel%20Block/css/style.css">
     <link rel="stylesheet" href="Excel%20Block/css/sheet.css">
     <link rel="stylesheet" href="Excel%20Block/css/dark-home.css">
+    <noscript><style>#tip, #ideas, #playground figure, .selection { display: none; }</style></noscript>
     <script src="Excel%20Block/js/theme.js"></script>
     <script src="Excel%20Block/js/progress.js" defer></script>
     <script src="Excel%20Block/js/engine.js" defer></script>
@@ -141,6 +142,7 @@
                     <label for="bar" id="progress-text">0 of 51 done</label>
                     <progress id="bar" max="51" value="0"></progress>
                     <button type="button" id="reset">Clear progress</button>
+                    <p id="saved-where">Saved only in this browser. <a href="#keep">Back up, or move to another device</a></p>
                 </div>
             </div>
             <div id="finder" hidden>
@@ -420,7 +422,8 @@
             </details>
 
             <div class="keep" id="keep" hidden>
-                <p id="keep-text">Your progress stays in this browser. To move it to another device or keep a copy, save it as a file.</p>
+                <h3>Back up or move your progress</h3>
+                <p id="keep-text">Your progress is only in this browser. Clearing the browser data deletes it, and other devices can't see it. Save it as a file to keep a copy, or load the file on another device.</p>
                 <button type="button" id="save">Save my progress</button>
                 <button type="button" id="load">Load my progress</button>
                 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -513,7 +516,7 @@
             </div>
             <script type="application/json">{"copyRight":true}</script>
             </figure>
-            <noscript><p>The playground needs JavaScript. You can still read the lessons without it.</p></noscript>
+            <noscript><p>The playground and saved progress need JavaScript. You can still read all lessons, the cheat sheet and the glossary without it.</p></noscript>
             <p>This is a practice sheet, not the complete Excel. It knows 178 functions. <a href="https://excel.cloud.microsoft/">Excel for the web</a> is free with a Microsoft account.</p>
         </section>
     </main>

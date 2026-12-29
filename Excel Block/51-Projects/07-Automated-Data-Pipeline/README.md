@@ -4,6 +4,8 @@ Join and clean monthly files with queries that you refresh with one click.
 
 **Level:** Advanced, after lesson 43
 
+**In your Excel:** Power Query is complete on Windows. On a Mac, some sources and menus are missing.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use

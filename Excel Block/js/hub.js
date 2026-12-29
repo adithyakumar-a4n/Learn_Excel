@@ -250,6 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const result = document.querySelector("#keep-result");
     const picker = document.querySelector("#file");
     if (!Progress.canSave()) document.querySelector("#keep-text").textContent = "Your browser does not allow saving. Save your progress as a file before you close the page.";
+    if (!Progress.canSave()) document.querySelector("#saved-where").firstChild.textContent = "Your browser does not allow saving. ";
     document.querySelector("#save").addEventListener("click", () => {
         const data = { course: "learn-excel", version: 1, goal: path.value ? path.selectedOptions[0].text : "", lessons: Progress.all() };
         if (Welcome.name()) data.name = Welcome.name();
@@ -310,4 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Open only the part with the next lesson, so that nobody has to search for it.
     openCurrent();
+
+    // The page got shorter while the browser was already on its way to this box, so correct the place.
+    if (location.hash === "#keep") addEventListener("load", () => setTimeout(() => document.querySelector("#keep").scrollIntoView({ behavior: "instant" })));
 });

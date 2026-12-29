@@ -4,6 +4,8 @@ Study a workforce: size, pay, and the people who leave.
 
 **Level:** Intermediate, after lesson 31
 
+**In your Excel:** The solution uses FILTER to find the median of each department. In an older version, sort by department and use MEDIAN on each group.
+
 **Read the project:** open [index.html](index.html) in your browser.
 
 ## Lessons you will use
