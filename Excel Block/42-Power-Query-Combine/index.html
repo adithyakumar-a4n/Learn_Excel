@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join tables and whole folders of files.">
+    <title>Power Query: Combine | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html" aria-current="page">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../41-Power-Query-Transform/index.html">← Previous: Power Query: Transform</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../43-The-M-Language/index.html">Next: The M Language →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Power-Query-Combine" data-kind="lesson">
+        <p class="meta">Lesson 42 of 50 · Professional Excel · Advanced</p>
+        <h1>Power Query: Combine</h1>
+        <p class="lead">Join tables and whole folders of files.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#append-more-rows">Append: more rows</a></li>
+                <li><a href="#merge-more-columns">Merge: more columns</a></li>
+                <li><a href="#a-folder-full-of-files">A folder full of files</a></li>
+                <li><a href="#compare-two-lists">Compare two lists</a></li>
+                <li><a href="#references">References</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Put tables below each other with Append.</li>
+            <li>Add columns from another table with Merge.</li>
+            <li>Read all files of a folder at once.</li>
+            <li>Compare two lists and find every difference.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="append-more-rows">Append: more rows</h2>
+            <p>Two tables have the same columns, and you want one list. This is what <code>VSTACK</code> does with formulas.</p>
+            <figure class="query">
+            <figcaption>April and May</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>ABC</small> City</th><th><small>ABC</small> Item</th><th><small>123</small> Amount</th></tr></thead>
+            <tbody>
+            <tr><td>Delhi</td><td>Tea</td><td class="number">420</td></tr>
+            <tr><td>Pune</td><td>Cake</td><td class="number">1080</td></tr>
+            <tr><td>Delhi</td><td>Dosa</td><td class="number">960</td></tr>
+            <tr><td>Pune</td><td>Tea</td><td class="number">300</td></tr>
+            <tr><td>Mumbai</td><td>Juice</td><td class="number">750</td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 3 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Tea",420],["Pune","Cake",1080]]},"others":{"May":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Dosa",960],["Pune","Tea",300],["Mumbai","Juice",750]]},"June":{"columns":[{"name":"City","type":"text"},{"name":"Product","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Pune","Cake",1200]]}},"steps":[["append","May"]],"add":"append group filter"}</script>
+            </figure>
+            <ol>
+            <li>Append <code>June</code> as well. It has a column <strong>Product</strong> instead of <strong>Item</strong>: now there are two half-empty columns.</li>
+            <li>Columns are matched <strong>by name</strong>. Rename the column in the June query before you append.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="merge-more-columns">Merge: more columns</h2>
+            <p>The orders contain an item, and the category stands in another table. <strong>Merge</strong> works like a lookup for the whole table at once.</p>
+            <figure class="query">
+            <figcaption>Category and cost for each order</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th><th><small>123</small> Quantity</th><th><small>123</small> Price</th><th><small>ABC</small> Category<small class="bad"> 1 empty</small></th><th><small>123</small> Cost<small class="bad"> 1 empty</small></th></tr></thead>
+            <tbody>
+            <tr><td class="number">1001</td><td>Tea</td><td class="number">40</td><td class="number">20</td><td>Drinks</td><td class="number">8</td></tr>
+            <tr><td class="number">1002</td><td>Cake</td><td class="number">12</td><td class="number">60</td><td>Sweets</td><td class="number">31</td></tr>
+            <tr><td class="number">1003</td><td>Tea</td><td class="number">15</td><td class="number">20</td><td>Drinks</td><td class="number">8</td></tr>
+            <tr><td class="number">1004</td><td>Milk</td><td class="number">5</td><td class="number">30</td><td><i>null</i></td><td class="number"><i>null</i></td></tr>
+            </tbody></table>
+            <p class="label">4 rows, 6 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"},{"name":"Price","type":"number"}],"rows":[[1001,"Tea",40,20],[1002,"Cake",12,60],[1003,"Tea",15,20],[1004,"Milk",5,30]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Cost","type":"number"}],"rows":[["Tea","Drinks",8],["Cake","Sweets",31],["Dosa","Snacks",25]]}},"steps":[["merge","Products","Item","left"]],"add":"merge custom group filter"}</script>
+            </figure>
+            <p>In Excel, a merge has two parts: first you get a column with small tables, then you click the double arrow in its heading and choose the columns. Here both happen in one step.</p>
+            <h3 id="which-rows-stay">Which rows stay?</h3>
+            <p>Delete the step, and add <strong>Merge with a query</strong> again with another choice for <strong>Keep</strong>:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Kind</th><th scope="col">Result here</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Left outer</td><td>All 4 orders. Milk has no category: <code>null</code></td></tr>
+            <tr><td>Inner</td><td>3 orders. Milk is gone</td></tr>
+            <tr><td>Left anti</td><td>Only Milk: what has no match?</td></tr>
+            <tr><td>Full outer</td><td>5 rows: also Dosa, which nobody ordered</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <div class="choice">
+            <p>You want a list of all orders whose item is missing in the product list. Which join?</p>
+            <ul>
+            <li>Inner <span class="why">It keeps only the ones that are there.</span></li>
+            <li data-right>Left anti <span class="why">(right) Only the rows of the first table that have no partner.</span></li>
+            <li>Left outer <span class="why">It shows all orders. You could then filter for null, but Left anti is direct.</span></li>
+            </ul>
+            </div>
+            <h3 id="the-trap-with-duplicates">The trap with duplicates</h3>
+            <figure class="query">
+            <figcaption>Why are there more orders now?</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th><th><small>123</small> Amount</th><th><small>ABC</small> Supplier</th></tr></thead>
+            <tbody>
+            <tr><td class="number">1001</td><td>Tea</td><td class="number">800</td><td>S01</td></tr>
+            <tr><td class="number">1001</td><td>Tea</td><td class="number">800</td><td>S04</td></tr>
+            <tr><td class="number">1002</td><td>Cake</td><td class="number">720</td><td>S02</td></tr>
+            </tbody></table>
+            <p class="label">3 rows, 4 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[[1001,"Tea",800],[1002,"Cake",720]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Supplier","type":"text"}],"rows":[["Tea","S01"],["Tea","S04"],["Cake","S02"]]}},"steps":[["merge","Products","Item","left"]],"add":"merge distinct group"}</script>
+            </figure>
+            <p>Tea is in the product list twice, so the order appears twice, and its amount is counted twice. <strong>Count the rows before and after every merge.</strong> The second table should have each key only once.</p>
+        </section>
+
+        <section>
+            <h2 id="a-folder-full-of-files">A folder full of files</h2>
+            <p>Each month brings a new file. Don't import them one by one:</p>
+            <div class="walk">
+            <p>One query for all months</p>
+            <ol class="walk-steps">
+            <li><strong>1. The folder</strong>
+            <div class="walk-state">
+            <p>Put all files with the same columns in one folder. Choose <strong>Data → Get Data → From File → From Folder</strong>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Name</th><th scope="col">Extension</th><th scope="col">Date modified</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>sales-2026-04.csv</td><td>.csv</td><td>1 May 2026</td></tr>
+            <tr><td>sales-2026-05.csv</td><td>.csv</td><td>1 Jun 2026</td></tr>
+            <tr><td>sales-2026-06.csv</td><td>.csv</td><td>1 Jul 2026</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div></li>
+            <li><strong>2. Combine</strong>
+            <div class="walk-state">
+            <p>Click <strong>Combine &amp; Transform Data</strong>. Excel shows the first file as an example.</p>
+            </div></li>
+            <li><strong>3. One recipe</strong>
+            <div class="walk-state">
+            <p>Excel creates a group of helper queries. The one named <strong>Transform Sample File</strong> is the recipe: change it, and every file gets the same steps.</p>
+            </div></li>
+            <li><strong>4. One table</strong>
+            <div class="walk-state">
+            <p>The final query contains all rows, and a column <strong>Source.Name</strong> with the name of the file.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Source.Name</th><th scope="col">Order</th><th scope="col">City</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>sales-2026-04.csv</td><td>4001</td><td>…</td></tr>
+            <tr><td>sales-2026-05.csv</td><td>5001</td><td>…</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div></li>
+            <li><strong>5. Next month</strong>
+            <div class="walk-state">
+            <p>Save <code>sales-2026-07.csv</code> in the folder and click <strong>Refresh All</strong>. That is everything.</p>
+            </div></li>
+            </ol>
+            </div>
+            <p>Filter the file names early, for example “begins with sales-”. Otherwise a forgotten file in the folder breaks the query.</p>
+        </section>
+
+        <section>
+            <h2 id="compare-two-lists">Compare two lists</h2>
+            <p><strong>Reconciliation</strong> means: do two records of the same thing agree? Here: our orders and the payments at the bank.</p>
+            <figure class="query">
+            <figcaption>What does not fit?</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>123</small> Order<small class="bad"> 1 empty</small></th><th><small>123</small> Amount<small class="bad"> 1 empty</small></th><th><small>123</small> Bank.Order<small class="bad"> 1 empty</small></th><th><small>123</small> Paid<small class="bad"> 1 empty</small></th><th><small>123</small> Difference<small class="bad"> 2 empty</small></th></tr></thead>
+            <tbody>
+            <tr><td class="number">4001</td><td class="number">420</td><td class="number">4001</td><td class="number">420</td><td class="number">0</td></tr>
+            <tr><td class="number">4002</td><td class="number">1080</td><td class="number">4002</td><td class="number">980</td><td class="number">-100</td></tr>
+            <tr><td class="number">4003</td><td class="number">960</td><td class="number"><i>null</i></td><td class="number"><i>null</i></td><td class="number"><i>null</i></td></tr>
+            <tr><td class="number">4004</td><td class="number">300</td><td class="number">4004</td><td class="number">300</td><td class="number">0</td></tr>
+            <tr><td class="number"><i>null</i></td><td class="number"><i>null</i></td><td class="number">4099</td><td class="number">450</td><td class="number"><i>null</i></td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 5 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Amount","type":"number"}],"rows":[[4001,420],[4002,1080],[4003,960],[4004,300]]},"others":{"Bank":{"columns":[{"name":"Order","type":"number"},{"name":"Paid","type":"number"}],"rows":[[4001,420],[4002,980],[4004,300],[4099,450]]}},"steps":[["merge","Bank","Order","full"],["custom","Difference","[Paid] - [Amount]"]],"add":"merge custom filter"}</script>
+            </figure>
+            <p>Read the result:</p>
+            <ul>
+            <li><strong>4002:</strong> the customer paid ₹100 less.</li>
+            <li><strong>4003:</strong> no payment yet: the columns of the bank are <code>null</code>.</li>
+            <li><strong>4099:</strong> the bank has a payment that we don't know.</li>
+            </ul>
+            <p>A full join shows all three kinds of problems. Then add a column with a word for each one. You do this in the workbook below.</p>
+        </section>
+
+        <section>
+            <h2 id="references">References</h2>
+            <p>You often need the same clean table twice. Right-click a query:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Choice</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Duplicate</strong></td><td>A copy with all its steps. Later changes don't reach it</td></tr>
+            <tr><td><strong>Reference</strong></td><td>A new query that begins where the first one ends. Changes flow through</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A good structure: one query reads, one cleans, and several reports refer to it. <strong>View → Query Dependencies</strong> draws the picture.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Different types in the key:</strong> the number <code>1001</code> never fits the text <code>&quot;1001&quot;</code>. Set both types first.</li>
+            <li><strong>Capitals and spaces:</strong> <code>tea</code> and <code>Tea </code> are not <code>Tea</code>. Trim and capitalize both sides.</li>
+            <li><strong>Files with other headings:</strong> one renamed column gives <code>null</code> in all its rows.</li>
+            <li><strong>Fuzzy matching without a check:</strong> it finds similar names such as <code>Hydrabad</code>. Look at every pair it makes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <figure class="query">
+            <figcaption>Task 1: Orders without a product</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th></tr></thead>
+            <tbody>
+            <tr><td class="number">1001</td><td>Tea</td></tr>
+            <tr><td class="number">1002</td><td>Lassi</td></tr>
+            <tr><td class="number">1003</td><td>Cake</td></tr>
+            <tr><td class="number">1004</td><td>Tea</td></tr>
+            <tr><td class="number">1005</td><td>Vada</td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 2 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"}],"rows":[[1001,"Tea"],[1002,"Lassi"],[1003,"Cake"],[1004,"Tea"],[1005,"Vada"]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Price","type":"number"}],"rows":[["Tea",20],["Cake",60],["Dosa",60]]}},"steps":[],"add":"merge append filter","task":{"steps":[["merge","Products","Item","anti"]],"done":"Two items are missing in the product list. Now you know what to add.","hints":["Compare the orders with the products. The common column is Item.","Keep only the rows without a match."]}}</script>
+            </figure>
+            <figure class="query">
+            <figcaption>Task 2: Income by category</figcaption>
+            <p>The result needs the columns <strong>Category</strong> and <strong>Income</strong>.</p>
+            <div class="query-table">
+            <table><thead><tr><th><small>ABC</small> Item</th><th><small>123</small> Quantity</th></tr></thead>
+            <tbody>
+            <tr><td>Tea</td><td class="number">40</td></tr>
+            <tr><td>Cake</td><td class="number">12</td></tr>
+            <tr><td>Coffee</td><td class="number">20</td></tr>
+            <tr><td>Dosa</td><td class="number">9</td></tr>
+            <tr><td>Cake</td><td class="number">5</td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 2 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["Tea",40],["Cake",12],["Coffee",20],["Dosa",9],["Cake",5]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Price","type":"number"}],"rows":[["Tea","Drinks",20],["Coffee","Drinks",35],["Cake","Sweets",60],["Dosa","Snacks",60]]}},"steps":[],"add":"merge custom group append","task":{"steps":[["merge","Products","Item","left"],["custom","Amount","[Quantity] * [Price]"],["group","Category","sum","Amount","Income"]],"done":"Merge, calculate, group: this order solves many questions.","hints":["Merge with Products to get price and category.","Add a column Amount: [Quantity] * [Price].","Group by Category with the sum of Amount, named Income."]}}</script>
+            </figure>
+            <figure class="query">
+            <figcaption>Task 3: One list from two shops</figcaption>
+            <p>The other table, <strong>Pune</strong>, has the columns <code>Item</code> and <code>Sold</code>. Make one list with <strong>four rows and two columns</strong>.</p>
+            <div class="query-table">
+            <table><thead><tr><th><small>ABC</small> Product</th><th><small>123</small> Sold</th></tr></thead>
+            <tbody>
+            <tr><td>Tea</td><td class="number">42</td></tr>
+            <tr><td>Cake</td><td class="number">18</td></tr>
+            </tbody></table>
+            <p class="label">2 rows, 2 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Product","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Tea",42],["Cake",18]]},"others":{"Pune":{"columns":[{"name":"Item","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Tea",30],["Juice",25]]}},"steps":[],"add":"rename append custom","task":{"steps":[["rename","Product","Item"],["append","Pune"]],"done":"Columns are matched by name, so the names must be equal first.","hints":["Look at the column names of both tables. The other shop calls it Item.","Rename Product to Item, then append Pune."]}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <div class="workbook">
+            <p class="files"><a href="combine-files-starter.xlsx" download>Download the starter workbook</a> <a href="combine-files-solution.xlsx" download>Download the solution</a> <a href="sales-2026-04.csv" download>sales-2026-04.csv</a> <a href="sales-2026-05.csv" download>sales-2026-05.csv</a> <a href="sales-2026-06.csv" download>sales-2026-06.csv</a> <a href="products.csv" download>products.csv</a> <a href="bank.csv" download>bank.csv</a></p>
+            <ol>
+            <li>Save the five CSV files in one folder of their own.</li>
+            <li>Import the <strong>folder</strong>. Filter the names so that only files beginning with <code>sales-</code> stay, then combine them.</li>
+            <li>Import <code>products.csv</code> as a connection only. Merge it with the sales, and take category and cost.</li>
+            <li>Add the columns <code>Amount</code> and <code>Profit</code>. Load the result.</li>
+            <li>Make a <strong>reference</strong> to this query, and group it by category.</li>
+            <li>Import <code>bank.csv</code>. Merge it with the orders of April (full outer), and add a column <code>Status</code>: Paid, Not paid, Wrong amount or Unknown payment.</li>
+            <li>Compare the values below.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Rows of the three months together</td><td>90</td></tr>
+            <tr><td>Income of the three months</td><td>₹46,005</td></tr>
+            <tr><td>Income of the category Drinks</td><td>₹10,050</td></tr>
+            <tr><td>Profit of the three months</td><td>₹24,855</td></tr>
+            <tr><td>Orders of April that are not paid</td><td>2</td></tr>
+            <tr><td>Payments with a wrong amount</td><td>1</td></tr>
+            <tr><td>Unknown payments</td><td>1</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <details class="quiz">
+            <summary>What is the difference between Append and Merge?</summary>
+            <p>Append adds rows below. Merge adds columns from a table with a common key.</p>
+            </details>
+            <details class="quiz">
+            <summary>After a merge, you have more rows than before. Why?</summary>
+            <p>A key appears more than once in the second table.</p>
+            </details>
+            <details class="quiz">
+            <summary>What does a left anti join keep?</summary>
+            <p>The rows of the first table that have no partner in the second one.</p>
+            </details>
+            <details class="quiz">
+            <summary>What is the difference between Duplicate and Reference?</summary>
+            <p>A duplicate is an independent copy. A reference continues from the other query, so changes flow through.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Append puts tables below each other and matches columns by name. Merge adds columns with a key, and the join decides which rows stay. Count the rows before and after. A folder query reads all files, and a full join finds every difference between two lists.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="keys-from-several-columns">Keys from several columns</h3>
+            <p>In the merge window, hold <kbd>Ctrl</kbd> and click the columns in the same order on both sides, for example City and Month. Small numbers show the order.</p>
+            <h3 id="query-folding">Query folding</h3>
+            <p>With a database, Power Query translates your steps into SQL, and the server does the work. This is called <strong>folding</strong>. Right-click a step: if <strong>View Native Query</strong> is available, it folds. Filter and remove columns first, because some later steps, such as an index column, stop it. Files never fold.</p>
+            <h3 id="faster-queries">Faster queries</h3>
+            <p>Filter early, remove unused columns, and avoid merging very large tables in both directions. During development, keep only the first 1,000 rows, and delete this step at the end.</p>
+            <h3 id="fuzzy-matching">Fuzzy matching</h3>
+            <p>Tick <strong>Use fuzzy matching</strong> in the merge window. The similarity goes from 0 to 1, and 0.8 is the normal limit. A table with the columns From and To can teach it special cases, such as Bombay and Mumbai.</p>
+            <h3 id="data-checks">Data checks</h3>
+            <p>Make a small query for each rule: rows without a match, duplicates in the key, amounts below zero. Load them on a sheet named <code>Checks</code>. When all are empty, the month is clean.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../41-Power-Query-Transform/index.html">← Previous: Power Query: Transform</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../43-The-M-Language/index.html">Next: The M Language →</a>
+        </nav>
+    </footer>
+</body>
+</html>
