@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+
+# Temporary files of Excel
+~$*
+
+# Written by the build, only for the tests
+tools/output/

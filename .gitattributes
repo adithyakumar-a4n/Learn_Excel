@@ -1,0 +1,9 @@
+* text=auto
+
+# Keep these exactly as they are. Excel needs the Windows line endings of a macro file.
+*.bas -text
+*.csv -text
+
+*.xlsx binary
+*.webp binary
+*.jpg binary
