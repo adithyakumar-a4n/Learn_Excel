@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build sheets that other people understand, and print them well.">
+    <title>Clean Workbooks and Printing | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html" aria-current="page">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../09-First-Charts/index.html">← Previous: First Charts</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../11-Making-Decisions/index.html">Next: Making Decisions →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Clean-Workbooks-and-Printing" data-kind="lesson">
+        <p class="meta">Lesson 10 of 50 · Foundations · Beginner</p>
+        <h1>Clean Workbooks and Printing</h1>
+        <p class="lead">Build sheets that other people understand, and print them well.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#inputs-calculations-results">Inputs, calculations, results</a></li>
+                <li><a href="#names-instead-of-addresses">Names instead of addresses</a></li>
+                <li><a href="#explain-your-work">Explain your work</a></li>
+                <li><a href="#print-it-well">Print it well</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Keep inputs, calculations and results apart.</li>
+            <li>Name important cells, and explain your work with notes.</li>
+            <li>Prepare a sheet for printing or PDF.</li>
+            <li>Check a workbook before you share it.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="inputs-calculations-results">Inputs, calculations, results</h2>
+            <p>Somebody will open your workbook in a year. Perhaps it is you. Three rules make it easy to understand:</p>
+            <ol>
+            <li><strong>Inputs</strong> are values that people change. Each one stands in one cell, with a label.</li>
+            <li><strong>Calculations</strong> contain only formulas. They point to the inputs.</li>
+            <li><strong>Results</strong> show the few numbers that matter.</li>
+            </ol>
+            <figure class="xl" data-tools="formulas" data-start="B9">
+            <figcaption>Where is the tax?</figcaption>
+            <div class="scroll">
+            <table data-name="Order">
+            <tr><th>Inputs</th><td></td></tr>
+            <tr><td>Tax</td><td data-format="0%">5%</td></tr>
+            <tr><td>Price</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Cups</td><td>30</td></tr>
+            <tr><th>Calculation</th><td></td></tr>
+            <tr><td>Sum</td><td data-input="=B3*B4" data-format="₹#,##0">₹600</td></tr>
+            <tr><td>Tax amount</td><td data-input="=B6*B2" data-format="₹#,##0.00">₹30.00</td></tr>
+            <tr><td></td><td></td></tr>
+            <tr><th>To pay</th><td data-input="=B6+B7" data-format="₹#,##0.00">₹630.00</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"The tax changes to 12%","set":{"B2":"12%"},"select":"B9","note":"One cell changed, and everything followed."},{"label":"The hidden way","set":{"B7":"=B6*5%","B2":"12%"},"select":"B7","note":"The formula contains 5%. The input changed, but the result did not. Nobody sees the mistake."}]}</script>
+            </figure>
+            <p>A number inside a formula that can change one day, such as a tax or a price, is called <strong>hard-coded</strong>. Give it its own cell.</p>
+            <div class="choice">
+            <p>Which of these numbers may stay inside a formula?</p>
+            <ul>
+            <li>The price of a tea in <code>=B2*20</code> <span class="why">Prices change. Put it in a cell.</span></li>
+            <li data-right>The 12 in <code>=B2/12</code> for months in a year <span class="why">(right) A year will always have 12 months.</span></li>
+            <li>The discount in <code>=B2*90%</code> <span class="why">The next discount will be different.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="names-instead-of-addresses">Names instead of addresses</h2>
+            <p>Select a cell, type a name in the Name Box and press <kbd>Enter</kbd>. This makes a <strong>named range</strong>, and formulas read like sentences.</p>
+            <figure class="xl" data-tools="steps" data-start="B5">
+            <figcaption>Which formula is easier to read?</figcaption>
+            <div class="scroll">
+            <table data-name="Order">
+            <tr><th>What</th><th>Value</th></tr>
+            <tr><td>Price</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Cups</td><td>30</td></tr>
+            <tr><td></td><td></td></tr>
+            <tr><td>With addresses</td><td data-input="=B2*B3" data-format="₹#,##0">₹600</td></tr>
+            <tr><td>With names</td><td data-input="=Price*Cups" data-format="₹#,##0">₹600</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"names":{"Price":"Order!$B$2","Cups":"Order!$B$3"}}</script>
+            </figure>
+            <p>Names cannot contain spaces. Write <code>TaxRate</code> or <code>Tax_Rate</code>. <strong>Formulas → Name Manager</strong> lists all of them.</p>
+        </section>
+
+        <section>
+            <h2 id="explain-your-work">Explain your work</h2>
+            <ul>
+            <li>A first sheet called <strong>Read me</strong>: what the workbook does, where the data comes from, who looks after it, and the date.</li>
+            <li>One colour for input cells, for example light yellow, with a line that says so.</li>
+            <li><strong>Notes</strong> on single cells: right-click and choose <strong>New Note</strong>. <strong>Comments</strong> are for a conversation with other people.</li>
+            <li>Sheet names that say what is inside: <code>Sales 2026</code>, not <code>Sheet3</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="print-it-well">Print it well</h2>
+            <p>A sheet has no pages until you print it. Look at <strong>File → Print</strong> first (<kbd>Ctrl</kbd> + <kbd>P</kbd>).</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">You want</th><th scope="col">Do this</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>All columns on one page</td><td><strong>Page Layout → Width: 1 page</strong>, Height: Automatic</td></tr>
+            <tr><td>Wide tables</td><td><strong>Orientation → Landscape</strong></td></tr>
+            <tr><td>The headings on every page</td><td><strong>Page Layout → Print Titles → Rows to repeat at top</strong></td></tr>
+            <tr><td>Only a part of the sheet</td><td>Select it, then <strong>Print Area → Set Print Area</strong></td></tr>
+            <tr><td>Page numbers</td><td><strong>Insert → Header &amp; Footer</strong></td></tr>
+            <tr><td>Another place for the page break</td><td><strong>View → Page Break Preview</strong>, then drag the blue line</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <div class="walk">
+            <p>A list with 80 rows</p>
+            <ol class="walk-steps">
+            <li><strong>As it is</strong>
+            <div class="walk-state">
+            <p>Page 1 has columns A to F. Page 3 has only column G. From page 2 on, nobody knows what the columns mean.</p>
+            </div></li>
+            <li><strong>Width: 1 page</strong>
+            <div class="walk-state">
+            <p>All seven columns stand together. The list now needs two pages.</p>
+            </div></li>
+            <li><strong>Rows to repeat: $1:$1</strong>
+            <div class="walk-state">
+            <p>Every page begins with the headings.</p>
+            </div></li>
+            <li><strong>Footer: page 1 of 2</strong>
+            <div class="walk-state">
+            <p>A reader can put the pages in order, and sees that none is missing.</p>
+            </div></li>
+            <li><strong>Save as PDF</strong>
+            <div class="walk-state">
+            <p><strong>File → Export → Create PDF</strong>. A PDF looks the same on every device, and nobody changes a number by accident.</p>
+            </div></li>
+            </ol>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Several tables on one sheet:</strong> a filter on one hides rows of the other. Give each table its own sheet.</li>
+            <li><strong>Printing without the preview:</strong> one cell with a space far away can bring 40 empty pages.</li>
+            <li><strong>Yellow without an explanation:</strong> a colour code helps only when its meaning is written down.</li>
+            <li><strong>Hidden sheets in a file for other people:</strong> they can open them. <a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a> shows how to check a file.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <figure class="xl xl-task" data-tools="copy steps" data-start="C2">
+            <figcaption>Task 1: Free the hidden number</figcaption>
+            <div class="scroll">
+            <table data-name="Sale">
+            <tr><th>Item</th><th>Price</th><th>In the sale</th><td></td><th>Discount</th><th data-format="0%">10%</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-input="=B2*90%" data-format="₹#,##0.00">₹18.00</td><td></td><td></td><td></td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-input="=B3*90%" data-format="₹#,##0.00">₹31.50</td><td></td><td></td><td></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-input="=B4*90%" data-format="₹#,##0.00">₹54.00</td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C4","answer":"=B2*(1-$F$1)","tests":[{"F1":"20%"},{"B2":"100"}],"hints":["You pay the price minus the discount: 1 minus F1.","Lock F1 with $ so that all rows use it."],"miss":"The discount must come from F1."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="steps" data-start="B5">
+            <figcaption>Task 2: Use the names</figcaption>
+            <div class="scroll">
+            <table data-name="Plan">
+            <tr><th>What</th><th>Per month</th></tr>
+            <tr><td>Rent</td><td data-input="8000" data-format="₹#,##0">₹8,000</td></tr>
+            <tr><td>Food</td><td data-input="4500" data-format="₹#,##0">₹4,500</td></tr>
+            <tr><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Together</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"names":{"Rent":"Plan!$B$2","Food":"Plan!$B$3"},"task":{"target":"B5","answer":"=Rent+Food","tests":[{"B2":"9000"}],"uses":["RENT","FOOD"],"hints":["The cells B2 and B3 already have the names Rent and Food."]}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <div class="workbook">
+            <p class="files"><a href="expense-calculator-starter.xlsx" download>Download the starter workbook</a> <a href="expense-calculator-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>Read the first sheet. The workbook keeps inputs, calculations and results apart.</li>
+            <li>On the sheet <strong>Expenses</strong>, calculate the difference between plan and real cost, and the totals.</li>
+            <li>On the sheet <strong>Result</strong>, use the names <code>Budget</code> and <code>Reserve</code>: the budget, the reserve in rupees, the expenses, and what is left.</li>
+            <li>Change the reserve to 15% on the sheet <strong>Inputs</strong>. Only the results change.</li>
+            <li>Prepare the sheet <strong>Expenses</strong> for printing: one page wide, a page number at the bottom. Look at <kbd>Ctrl</kbd> + <kbd>P</kbd>.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>D9</code> on the sheet Expenses</td><td>1179</td></tr>
+            <tr><td><code>B3</code> on the sheet Result</td><td>₹2,500</td></tr>
+            <tr><td><code>B5</code> on the sheet Result</td><td>₹3,121</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <details class="quiz">
+            <summary>What does hard-coded mean?</summary>
+            <p>A value stands inside a formula, although it can change. It belongs in its own cell.</p>
+            </details>
+            <details class="quiz">
+            <summary>What belongs on a Read me sheet?</summary>
+            <p>The purpose of the workbook, the source of the data, who looks after it, and the date.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do the headings appear on every printed page?</summary>
+            <p>With <strong>Page Layout → Print Titles → Rows to repeat at top</strong>.</p>
+            </details>
+            <details class="quiz">
+            <summary>Why send a PDF instead of the workbook?</summary>
+            <p>It looks the same everywhere, and nobody can change a number by accident.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Keep inputs, calculations and results apart, and give every input its own cell. Names make formulas readable, and a Read me sheet explains the rest. Before you print, set the width to one page, repeat the headings and look at the preview.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="a-name-for-one-sheet-or-for-all">A name for one sheet or for all</h3>
+            <p>A name normally works in the whole workbook. In the <strong>Name Manager</strong> you can also limit it to one sheet. Then two sheets can use the same name for different cells.</p>
+            <h3 id="codes-in-headers-and-footers">Codes in headers and footers</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">Shows</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>&amp;[Page]</code> of <code>&amp;[Pages]</code></td><td>1 of 4</td></tr>
+            <tr><td><code>&amp;[Date]</code></td><td>The day of printing</td></tr>
+            <tr><td><code>&amp;[File]</code></td><td>The name of the file</td></tr>
+            <tr><td><code>&amp;[Tab]</code></td><td>The name of the sheet</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="remove-unused-rows-at-the-end">Remove unused rows at the end</h3>
+            <p><kbd>Ctrl</kbd> + <kbd>End</kbd> jumps to the last used cell. If it lies far below your data, delete the empty rows between (right-click, <strong>Delete</strong>) and save the file. The file gets smaller, and empty pages disappear.</p>
+            <h3 id="before-you-share-a-file">Before you share a file</h3>
+            <ol>
+            <li>Select <code>A1</code> on every sheet, and end on the first sheet.</li>
+            <li>Search for errors: <kbd>Ctrl</kbd> + <kbd>F</kbd>, type <code>#</code>, and choose <strong>Look in: Values</strong>.</li>
+            <li>Compare one total with a calculator.</li>
+            <li>Run <strong>File → Info → Inspect Document</strong> if other people receive it.</li>
+            </ol>
+            <p>You have finished the foundations. The project below brings them together.</p>
+        </section>
+
+        <p class="needs"><strong>Ready for a project.</strong> You now know enough for <a href="../51-Projects/01-Student-Performance/index.html">Student Performance</a>.</p>
+
+        <p class="needs"><strong>The last lesson of this part.</strong> Test what you can do now in the <a href="../52-Checkpoints/01-Foundations/index.html">checkpoint</a>.</p>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../09-First-Charts/index.html">← Previous: First Charts</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../11-Making-Decisions/index.html">Next: Making Decisions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
