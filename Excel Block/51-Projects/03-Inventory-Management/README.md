@@ -12,6 +12,7 @@ Know what to order, when, and from which supplier.
 - [12. Conditional Totals](../../12-Conditional-Totals/README.md)
 - [18. Lookups](../../18-Lookups/README.md)
 - [21. Data Validation](../../21-Data-Validation/README.md)
+- [22. Errors and Checking Formulas](../../22-Errors-and-Checking-Formulas/README.md)
 
 ## How to work on it
 

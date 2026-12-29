@@ -4,6 +4,8 @@ Search in two directions, and with several conditions.
 
 **Level:** Working with Data, Intermediate
 
+**In your Excel:** XLOOKUP needs Excel 2021 or Microsoft 365. For older versions, this lesson also shows a way that works everywhere.
+
 **Read the lesson:** open [index.html](index.html) in your browser.
 
 ## What you will learn

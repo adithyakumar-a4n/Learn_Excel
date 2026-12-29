@@ -8,6 +8,8 @@ Study a workforce: size, pay, and the people who leave.
 
 ## Lessons you will use
 
+- [12. Conditional Totals](../../12-Conditional-Totals/README.md)
+- [15. Cleaning Text](../../15-Cleaning-Text/README.md)
 - [24. Cleaning a Dataset](../../24-Cleaning-a-Dataset/README.md)
 - [25. PivotTables](../../25-PivotTables/README.md)
 - [28. Describing Data](../../28-Describing-Data/README.md)

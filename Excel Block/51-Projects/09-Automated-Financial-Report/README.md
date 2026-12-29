@@ -8,7 +8,8 @@ Match two records of the same payments, and automate the report.
 
 ## Lessons you will use
 
-- [18. Lookups](../../18-Lookups/README.md)
+- [12. Conditional Totals](../../12-Conditional-Totals/README.md)
+- [15. Cleaning Text](../../15-Cleaning-Text/README.md)
 - [22. Errors and Checking Formulas](../../22-Errors-and-Checking-Formulas/README.md)
 - [47. Recording Macros](../../47-Recording-Macros/README.md)
 - [48. Writing VBA](../../48-Writing-VBA/README.md)

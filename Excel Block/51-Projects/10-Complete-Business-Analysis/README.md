@@ -8,10 +8,13 @@ Go from raw data to a recommendation for a manager.
 
 ## Lessons you will use
 
+- [12. Conditional Totals](../../12-Conditional-Totals/README.md)
+- [18. Lookups](../../18-Lookups/README.md)
 - [23. Asking Good Questions](../../23-Asking-Good-Questions/README.md)
 - [24. Cleaning a Dataset](../../24-Cleaning-a-Dataset/README.md)
-- [25. PivotTables](../../25-PivotTables/README.md)
+- [31. Charts That Tell a Story](../../31-Charts-That-Tell-a-Story/README.md)
 - [39. Building a Dashboard](../../39-Building-a-Dashboard/README.md)
+- [50. Professional Workbooks](../../50-Professional-Workbooks/README.md)
 
 ## How to work on it
 

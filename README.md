@@ -55,13 +55,13 @@ Everybody begins with lessons 0 to 10. After that, a goal shows you only the les
 <!-- build: goals -->
 | Goal | Choose it if | After lesson 10 | Projects |
 |---|---|---|---|
-| **New data analyst** | I want my first job with data. | 11 to 34, 38 to 42 | 4, 5, 10 |
+| **New data analyst** | I want my first job with data. | 11 to 34, 38 to 42, 50 | 4, 5, 10 |
 | **Working data analyst** | I already analyse data, and I want to do it faster. | 20, 25 to 32, 36 to 46 | 7, 8 |
 | **Data engineer** | I move, clean and check data between systems. | 15, 20 to 22, 24, 40 to 44, 50 | 7 |
 | **Business analyst** | I prepare numbers and reports for decisions. | 11 to 13, 18, 23 to 27, 30 to 34, 38, 39 | 4, 6 |
-| **Finance analyst** | I work with budgets, invoices and loans. | 11, 12, 16 to 19, 25, 32 to 35, 47 to 49 | 2, 9 |
-| **Data scientist** | I use statistics or Python, and need Excel beside it. | 20, 23, 24, 28 to 32, 40, 41, 50 | 5 |
-| **Operations analyst** | I plan stock, deliveries or working hours. | 11, 12, 16 to 18, 21, 24, 25, 32, 33, 38, 39, 47 to 49 | 3 |
+| **Finance analyst** | I work with budgets, invoices and loans. | 11 to 19, 22, 25, 32 to 35, 47 to 49 | 2, 9 |
+| **Data scientist** | I use statistics or Python, and need Excel beside it. | 12, 15, 20, 23 to 25, 28 to 32, 40, 41, 50 | 5 |
+| **Operations analyst** | I plan stock, deliveries or working hours. | 11, 12, 16 to 18, 21, 22, 24, 25, 32, 33, 38, 39, 47 to 49 | 3 |
 | **Excel power user** | I use Excel every day, and want everything that saves time. | 11 to 22, 25 to 27, 36 to 50 | 8, 9 |
 <!-- end -->
 

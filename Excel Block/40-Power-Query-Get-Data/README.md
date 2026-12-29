@@ -4,7 +4,7 @@ Bring data in, and refresh it with one click.
 
 **Level:** Professional Excel, Advanced
 
-**In your Excel:** Power Query is complete on Windows. On a Mac, some sources are missing. The steps on the lesson page work everywhere.
+**In your Excel:** Power Query is complete on Windows. On a Mac, some sources and menus are missing. The steps on the lesson page work everywhere.
 
 **Read the lesson:** open [index.html](index.html) in your browser.
 
