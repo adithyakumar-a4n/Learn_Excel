@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Know what to order, when, and from which supplier.">
+    <title>Inventory Management | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../02-Personal-Finance-Manager/index.html">← Previous: Personal Finance Manager</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../04-Retail-Sales-Analysis/index.html">Next: Retail Sales Analysis →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 3 of 10 · Intermediate · After lesson 22</p>
+        <h1>Inventory Management</h1>
+        <p class="lead">Know what to order, when, and from which supplier.</p>
+        <p><strong>You will use:</strong> <a href="../../11-Making-Decisions/index.html">Making Decisions</a>, <a href="../../12-Conditional-Totals/index.html">Conditional Totals</a>, <a href="../../18-Lookups/index.html">Lookups</a>, <a href="../../21-Data-Validation/index.html">Data Validation</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>The Tea House has twelve materials in its store. Some run out, and others lie there for months. Build a workbook that says <strong>what to order today, how much, and from whom</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <ul>
+            <li><strong>Stock:</strong> each material with its supplier, the stock on 1 June and the cost of one unit.</li>
+            <li><strong>Suppliers:</strong> how many days a delivery takes, and the smallest order.</li>
+            <li><strong>Movements:</strong> each delivery (<code>In</code>) and each use (<code>Out</code>) in June.</li>
+            </ul>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Stock now</td><td>Opening stock + everything in − everything out</td></tr>
+            <tr><td>Used per day</td><td>All <code>Out</code> in June ÷ 30</td></tr>
+            <tr><td>Days left</td><td>Stock now ÷ used per day</td></tr>
+            <tr><td>Reorder point</td><td>Used per day × (days to deliver + 3 spare days)</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Order when the stock is <strong>at or below</strong> the reorder point.</p>
+            <figure class="xl" data-tools="steps" data-start="B6">
+            <figcaption>Try the rule with one material</figcaption>
+            <div class="scroll">
+            <table data-name="Coffee">
+            <tr><th>Stock now</th><th>26</th></tr>
+            <tr><td>Used per day</td><td>3</td></tr>
+            <tr><td>Days to deliver</td><td>10</td></tr>
+            <tr><td>Spare days</td><td>3</td></tr>
+            <tr><td>Days left</td><td data-input="=B1/B2" data-format="0.0">8.7</td></tr>
+            <tr><td>Reorder point</td><td data-input="=B2*(B3+B4)" data-format="0.0">39.0</td></tr>
+            <tr><td>Order?</td><td data-input="=IF(B1&lt;=B6,&quot;Order&quot;,&quot;Wait&quot;)">Order</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"A slow supplier","set":{"B3":"14"},"select":"B6","note":"More days on the way: you must order earlier."},{"label":"More guests","set":{"B2":"6"},"select":"B7","note":"The use doubles, and so does the reorder point."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="inventory-starter.xlsx" download>Download the starter workbook</a> <a href="inventory-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>On <strong>Plan</strong>, look up the name and the supplier of each code.</li>
+            <li>Calculate the stock now, the use per day and the days left.</li>
+            <li>Calculate the reorder point with the days of the supplier and the spare days from <strong>Settings</strong>. Round it up.</li>
+            <li>Write <code>Order</code> or <code>Wait</code>, and colour what must be ordered.</li>
+            <li>The quantity to order: the use of 30 days, but at least the smallest order of the supplier. <code>MAX</code> chooses the larger number.</li>
+            <li>Protect the sheet <strong>Movements</strong> against wrong entries: only known codes, only <code>In</code> or <code>Out</code>, whole numbers from 1 to 500.</li>
+            <li>Change the spare days from 3 to 7. How much more must be ordered?</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Coffee beans in stock now <input type="text" autocomplete="off" data-answer="19" data-near="0.6"></label>
+            <label>Reorder point of napkins <input type="text" autocomplete="off" data-answer="20" data-near="0.6"></label>
+            <label>Materials to order <input type="text" autocomplete="off" data-answer="3" data-near="0.6"></label>
+            <label>Cost of all orders <input type="text" autocomplete="off" data-answer="16340" data-near="0.6"></label>
+            <label>Material with the fewest days left <input type="text" autocomplete="off" data-text="Takeaway boxes (100)"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Coffee beans in stock now</td><td>19</td></tr>
+            <tr><td>Reorder point of napkins</td><td>20</td></tr>
+            <tr><td>Materials to order</td><td>3</td></tr>
+            <tr><td>Cost of all orders</td><td>₹16,340</td></tr>
+            <tr><td>Material with the fewest days left</td><td>Takeaway boxes (100)</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>How do I get the days of the supplier into the row of a material?</summary>
+            <p>The supplier stands in column C of the plan. Look it up in <strong>Suppliers</strong>: <code>XLOOKUP(C2, …)</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>What if a material was never used?</summary>
+            <p>Then “days left” divides by 0. Decide on a sensible answer with <code>IFERROR</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>My list in the validation is refused.</summary>
+            <p>It must begin with <code>=</code> and use fixed addresses: <code>=Stock!$A$2:$A$13</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write a short message to the person who orders: what is urgent today, from which supplier, and how much it costs. Name one material whose stock is too high.</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li><strong>Suppliers:</strong> which one costs the most money in this order? Add up the cost for each supplier with <code>SUMIFS</code>.</li>
+            <li><strong>Another field:</strong> a clinic orders gloves and medicine by the same rule. There, too little stock is worse than too much. Which cell do you change?</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../02-Personal-Finance-Manager/index.html">← Previous: Personal Finance Manager</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../04-Retail-Sales-Analysis/index.html">Next: Retail Sales Analysis →</a>
+        </nav>
+    </footer>
+</body>
+</html>
