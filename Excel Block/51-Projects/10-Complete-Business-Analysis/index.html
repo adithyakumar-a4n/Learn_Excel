@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Go from raw data to a recommendation for a manager.">
+    <title>Complete Business Analysis | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../09-Automated-Financial-Report/index.html">← Previous: Automated Financial Report</a>
+            <a href="../index.html">All projects</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 10 of 10 · Advanced · After lesson 50</p>
+        <h1>Complete Business Analysis</h1>
+        <p class="lead">Go from raw data to a recommendation for a manager.</p>
+        <p><strong>You will use:</strong> <a href="../../23-Asking-Good-Questions/index.html">Asking Good Questions</a>, <a href="../../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a>, <a href="../../25-PivotTables/index.html">PivotTables</a>, <a href="../../39-Building-a-Dashboard/index.html">Building a Dashboard</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>This is the whole way, from raw data to a decision. The owner writes to you:</p>
+            <blockquote><p>“The Tea House sold well in 2026, but less profit is left than I expected. I can improve <strong>one thing</strong> next year. What should it be? I have five minutes on Monday.”</p></blockquote>
+            <p>Nobody tells you which steps to take. The data has mistakes, and the answer isn't in the totals.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <p>One year of orders, exported from three systems, and the list of products with their cost.</p>
+            <ul>
+            <li>Cities and items are spelled in several ways.</li>
+            <li>Some orders appear twice. Some have no quantity.</li>
+            <li><code>Returned</code> = Yes means: the guest got the money back. The Tea House keeps the cost of the goods.</li>
+            </ul>
+            <p>So an order that comes back brings an income of 0 and a <strong>loss</strong> as large as its cost:</p>
+            <figure class="xl" data-tools="steps" data-start="E3">
+            <figcaption>What a returned order costs</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Item</th><th>Price</th><th>Cost</th><th>Quantity</th><th>Returned</th><th>Profit</th></tr>
+            <tr><td>Dosa</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="25" data-format="₹#,##0">₹25</td><td>10</td><td>No</td><td data-input="=IF(E2=&quot;Yes&quot;,-C2,B2-C2)*D2" data-format="₹#,##0">₹350</td></tr>
+            <tr><td>Sandwich</td><td data-input="80" data-format="₹#,##0">₹80</td><td data-input="38" data-format="₹#,##0">₹38</td><td>10</td><td>Yes</td><td data-input="=IF(E3=&quot;Yes&quot;,-C3,B3-C3)*D3" data-format="₹#,##0">-₹380</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Nobody returns it","set":{"E3":"No"},"select":"F3","note":"The same order earns money again."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="plan-first">Plan first</h2>
+            <p>Before you open the workbook, write down:</p>
+            <ol>
+            <li><strong>The question</strong>, in your own words.</li>
+            <li><strong>Three ideas</strong> that could explain the low profit. For example: prices, products, cities, returns, channels.</li>
+            <li><strong>The numbers</strong> that would prove or refute each idea.</li>
+            </ol>
+            <p>See <a href="../../23-Asking-Good-Questions/index.html">Asking Good Questions</a> if you need an example.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <p>Prepare the data with formulas or with Power Query. Both lead to the same results. The solution uses formulas.</p>
+            <div class="workbook">
+            <p class="files"><a href="business-analysis-starter.xlsx" download>Download the starter workbook</a> <a href="business-analysis-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>Look at the raw data. List every problem that you find, and decide how to handle each one. Write the decisions on a sheet <strong>Notes</strong>.</li>
+            <li>Clean the cities and the items. Mark double orders and orders without a quantity, but don't delete them.</li>
+            <li>Calculate income and profit of each order. Remember the returned ones.</li>
+            <li>Add up by city, by item and by month. Which numbers are different from the others?</li>
+            <li>Go one level deeper: the share of returned orders for <strong>each item in each city</strong>. Colour the table.</li>
+            <li>How sure are you? Count the orders behind the most important number. With three orders, a share says nothing.</li>
+            <li>Calculate how much income this one problem cost in the year.</li>
+            <li>Build a dashboard on one page: four key numbers, two or three charts that lead to your answer, and one sentence with the recommendation.</li>
+            <li>Test it with the checks from <a href="../../50-Professional-Workbooks/index.html">Professional Workbooks</a>, and add a sheet <strong>Read me</strong>.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Orders that can be used <input type="text" autocomplete="off" data-answer="410" data-near="0.6"></label>
+            <label>Income without returned orders <input type="text" autocomplete="off" data-answer="196220" data-near="0.6"></label>
+            <label>Profit <input type="text" autocomplete="off" data-answer="96652" data-near="0.6"></label>
+            <label>Share of returned orders <input type="text" autocomplete="off" data-answer="0.06829268292682927" data-near="0.0006"></label>
+            <label>Item that is returned most often <input type="text" autocomplete="off" data-text="Sandwich"></label>
+            <label>City where this item comes back most often <input type="text" autocomplete="off" data-text="Delhi"></label>
+            <label>Income that was lost through this item in this city <input type="text" autocomplete="off" data-answer="10960" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Orders that can be used</td><td>410</td></tr>
+            <tr><td>Income without returned orders</td><td>₹196,220</td></tr>
+            <tr><td>Profit</td><td>₹96,652</td></tr>
+            <tr><td>Share of returned orders</td><td>6.8%</td></tr>
+            <tr><td>Item that is returned most often</td><td>Sandwich</td></tr>
+            <tr><td>City where this item comes back most often</td><td>Delhi</td></tr>
+            <tr><td>Income that was lost through this item in this city</td><td>₹10,960</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>My profit is too high.</summary>
+            <p>Returned orders must cost something: their goods are gone. And double orders must not count twice.</p>
+            </details>
+            <details class="quiz">
+            <summary>Everything looks normal in my reports.</summary>
+            <p>Totals hide problems. Combine two fields, for example item × city.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I choose <strong>one</strong> recommendation?</summary>
+            <p>Ask of each finding: how much money is it, can the owner change it, and how sure am I?</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="present-it-in-five-minutes">Present it in five minutes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Minute</th><th scope="col">Say</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>1</td><td>The answer first: “Solve the returned sandwiches in Delhi.”</td></tr>
+            <tr><td>2</td><td>The proof: two numbers and one chart</td></tr>
+            <tr><td>3</td><td>What it costs, and what it could bring</td></tr>
+            <tr><td>4</td><td>What you don't know yet, and how to find out</td></tr>
+            <tr><td>5</td><td>The next step: who does what, and until when</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Then ask somebody without Excel to listen to you. If they can repeat your point afterwards, you are ready.</p>
+        </section>
+
+        <section>
+            <h2 id="put-it-into-your-portfolio">Put it into your portfolio</h2>
+            <ul>
+            <li>Save the dashboard as a picture or PDF, together with half a page of text: question, data, method, result.</li>
+            <li>Show how you worked: the list of data problems and your decisions says more than another chart.</li>
+            <li>Change the numbers or use open data for your own version. Never publish data from a real employer.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="you-finished-the-course">You finished the course</h2>
+            <p>From here, two roads are close: <strong>SQL</strong> for getting data out of databases, and <strong>Power BI</strong> for dashboards that many people use. The way of thinking stays the same: a good question, clean data, one clear answer.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../09-Automated-Financial-Report/index.html">← Previous: Automated Financial Report</a>
+            <a href="../index.html">All projects</a>
+        </nav>
+    </footer>
+</body>
+</html>
