@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Turn the marks of a class into averages, results and a chart.">
+    <title>Student Performance | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../02-Personal-Finance-Manager/index.html">Next: Personal Finance Manager →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 1 of 10 · Beginner · After lesson 10</p>
+        <h1>Student Performance</h1>
+        <p class="lead">Turn the marks of a class into averages, results and a chart.</p>
+        <p><strong>You will use:</strong> <a href="../../06-Cell-References/index.html">Cell References</a>, <a href="../../07-Essential-Functions/index.html">Essential Functions</a>, <a href="../../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a>, <a href="../../09-First-Charts/index.html">First Charts</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>A teacher has the marks of 32 students in two classes. Before the parents' evening, three questions need an answer:</p>
+            <ol>
+            <li>Which subject needs more time?</li>
+            <li>How do the two classes compare?</li>
+            <li>Which students should the teacher talk to first?</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <p>One row for each student, with four marks out of 100 and the attendance. An empty mark means that the student was absent on that day.</p>
+            <figure class="xl" data-tools="none">
+            <figcaption>The first rows</figcaption>
+            <div class="scroll">
+            <table data-name="Marks">
+            <tr><th>Roll number</th><th>Class</th><th>Maths</th><th>Science</th><th>English</th><th>History</th><th>Attendance</th></tr>
+            <tr><td>101</td><td>A</td><td>47</td><td>69</td><td>56</td><td>58</td><td data-format="0%">84%</td></tr>
+            <tr><td>102</td><td>A</td><td>66</td><td>93</td><td>82</td><td>83</td><td data-format="0%">100%</td></tr>
+            <tr><td>103</td><td>A</td><td>34</td><td>41</td><td>61</td><td>43</td><td data-format="0%">94%</td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>Before you begin: should an empty mark count as 0? Decide first, and write your decision on the sheet.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="student-performance-starter.xlsx" download>Download the starter workbook</a> <a href="student-performance-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>Look at the data. Freeze the title row, and find the two empty marks with a filter.</li>
+            <li>On <strong>Marks</strong>, calculate the average of each student, rounded to one decimal place. <code>AVERAGE</code> leaves out empty cells.</li>
+            <li>On <strong>Report</strong>, fill in the average, the highest and the lowest mark of each subject, and count the missing marks. Write each formula once and copy it to the right.</li>
+            <li>Compare the classes. The students are sorted by class, so each class is one range.</li>
+            <li>Make the marks an Excel table. Sort by average, and filter the students below 50.</li>
+            <li>Make a column chart of the four averages. The title says what the reader should see.</li>
+            <li>Prepare the sheet Marks for printing: one page wide, with the titles on each page.</li>
+            <li>Write two or three sentences for the teacher below the chart.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Average mark in Maths <input type="text" autocomplete="off" data-answer="56.6" data-near="0.006"></label>
+            <label>Lowest mark of all <input type="text" autocomplete="off" data-answer="27" data-near="0.6"></label>
+            <label>Average of roll number 107, who missed one test <input type="text" autocomplete="off" data-answer="38.7" data-near="0.006"></label>
+            <label>Average of class A <input type="text" autocomplete="off" data-answer="61.4" data-near="0.006"></label>
+            <label>Average of class B <input type="text" autocomplete="off" data-answer="62.8" data-near="0.006"></label>
+            <label>Students with an average below 50 <input type="text" autocomplete="off" data-answer="6" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Average mark in Maths</td><td>56.6</td></tr>
+            <tr><td>Lowest mark of all</td><td>27</td></tr>
+            <tr><td>Average of roll number 107, who missed one test</td><td>38.7</td></tr>
+            <tr><td>Average of class A</td><td>61.4</td></tr>
+            <tr><td>Average of class B</td><td>62.8</td></tr>
+            <tr><td>Students with an average below 50</td><td>6</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>The averages of the students are different from the solution.</summary>
+            <p>Did you type 0 into the empty cells? Then <code>AVERAGE</code> counts them. Leave them empty.</p>
+            </details>
+            <details class="quiz">
+            <summary>The formula shows <code>#DIV/0!</code> after copying.</summary>
+            <p>The range has moved too far. Click the cell and look at the coloured frame: <a href="../../06-Cell-References/index.html">Cell References</a>.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I count students below 50 without a formula?</summary>
+            <p>Filter the column with <strong>Number Filters → Less Than</strong>, and read the number in the status bar.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Is there a link between attendance and marks? Sort by attendance and compare the first ten students with the last ten. After <a href="../../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a>, measure it.</li>
+            <li>After <a href="../../11-Making-Decisions/index.html">Making Decisions</a>, write <code>Passed</code> or <code>Again</code> beside each student. The rule: 40 or more in every subject.</li>
+            <li>Other uses of the same workbook: test results of machines, ratings of hotels, or scores in sports.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../02-Personal-Finance-Manager/index.html">Next: Personal Finance Manager →</a>
+        </nav>
+    </footer>
+</body>
+</html>
