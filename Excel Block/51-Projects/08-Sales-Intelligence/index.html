@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build a data model with measures that answer many questions.">
+    <title>Sales Intelligence | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../07-Automated-Data-Pipeline/index.html">← Previous: Automated Data Pipeline</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../09-Automated-Financial-Report/index.html">Next: Automated Financial Report →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 8 of 10 · Advanced · After lesson 46</p>
+        <h1>Sales Intelligence</h1>
+        <p class="lead">Build a data model with measures that answer many questions.</p>
+        <p><strong>You will use:</strong> <a href="../../44-Data-Models/index.html">Data Models</a>, <a href="../../45-DAX-Basics/index.html">DAX Basics</a>, <a href="../../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>The management wants one workbook for all questions about sales: by city, region, category, item, month and year, compared with <strong>last year</strong> and with the <strong>target</strong>. Formulas would need hundreds of cells for this. A data model needs one set of measures.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <div class="tables">
+            <div><p><strong>Sales</strong></p>
+            <p>Order</p>
+            <p>Date</p>
+            <p>Shop</p>
+            <p>Code</p>
+            <p>Quantity</p></div>
+            <div><p><strong>Targets</strong></p>
+            <p>Shop</p>
+            <p>Date</p>
+            <p>Target</p></div>
+            <div><p><strong>Products</strong></p>
+            <p>Code</p>
+            <p>Item</p>
+            <p>Category</p>
+            <p>Price</p>
+            <p>Cost</p></div>
+            <div><p><strong>Shops</strong></p>
+            <p>Shop</p>
+            <p>City</p>
+            <p>Region</p>
+            <p>Opened</p></div>
+            <div><p><strong>Dates</strong></p>
+            <p>Date</p>
+            <p>Year</p>
+            <p>Quarter</p>
+            <p>Month</p>
+            <p>Month number</p></div>
+            </div>
+            <p><code>Sales</code> has a row for each order. <code>Targets</code> has a row for each shop and month, dated on the first day of the month. Both are <strong>fact tables</strong>. They are never connected with each other. They share <code>Shops</code> and <code>Dates</code>.</p>
+            <div class="choice">
+            <p>You put <code>Item</code> into the rows and the measure Target into the values. What do you see?</p>
+            <ul>
+            <li>The target of each item <span class="why">There are no targets for items.</span></li>
+            <li data-right>The same total in every row <span class="why">(right) Targets know the shop and the month, but not the item. So the filter doesn't reach them.</span></li>
+            <li>An error <span class="why">The model gives a number, and that is the dangerous part. Say in the report where targets make sense.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="the-measures">The measures</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Income</td><td><code>SUMX(Sales, Sales[Quantity] * RELATED(Products[Price]))</code></td></tr>
+            <tr><td>Cost</td><td><code>SUMX(Sales, Sales[Quantity] * RELATED(Products[Cost]))</code></td></tr>
+            <tr><td>Profit</td><td><code>[Income] - [Cost]</code></td></tr>
+            <tr><td>Margin</td><td><code>DIVIDE([Profit], [Income])</code></td></tr>
+            <tr><td>Target sum</td><td><code>SUM(Targets[Target])</code></td></tr>
+            <tr><td>Reached</td><td><code>DIVIDE([Income], [Target sum])</code></td></tr>
+            <tr><td>Last year</td><td>You know it from <a href="../../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></td></tr>
+            <tr><td>Growth</td><td>Compared with last year</td></tr>
+            <tr><td>Since January</td><td>Added up within the year</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Write the first six in Power Pivot, and find the last three yourself.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="sales-intelligence-starter.xlsx" download>Download the starter workbook</a> <a href="sales-intelligence-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>The five sheets are already Excel tables. Add them to the Data Model.</li>
+            <li>In the Diagram View, draw five relationships. Each one goes from a fact table to a dimension table.</li>
+            <li>Hide the columns that nobody should drag into a report, such as <code>Shop</code> and <code>Date</code> in the fact tables.</li>
+            <li>Write the measures, one after the other. Test each one in a small PivotTable before you write the next.</li>
+            <li>Build three reports: shops against their targets, items by profit and margin, and the months with last year and since January.</li>
+            <li>Put them on one dashboard page with slicers for year, region and category. Connect each slicer with the reports where it makes sense.</li>
+            <li>Compare your results.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Income in 2026 <input type="text" autocomplete="off" data-answer="152095" data-near="0.6"></label>
+            <label>Margin of both years <input type="text" autocomplete="off" data-answer="0.5432344924726069" data-near="0.0006"></label>
+            <label>Target reached in 2026, all shops <input type="text" autocomplete="off" data-answer="0.9944099378881988" data-near="0.0006"></label>
+            <label>Target reached in 2026, Pune <input type="text" autocomplete="off" data-answer="1.0471844660194174" data-near="0.0006"></label>
+            <label>Growth of the region West in 2026 <input type="text" autocomplete="off" data-answer="0.2552210469216165" data-near="0.0006"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Income in 2026</td><td>₹152,095</td></tr>
+            <tr><td>Margin of both years</td><td>54.3%</td></tr>
+            <tr><td>Target reached in 2026, all shops</td><td>99.4%</td></tr>
+            <tr><td>Target reached in 2026, Pune</td><td>104.7%</td></tr>
+            <tr><td>Growth of the region West in 2026</td><td>25.5%</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>Growth is empty for 2025.</summary>
+            <p>There is no year before it in the data. An empty cell is the honest answer.</p>
+            </details>
+            <details class="quiz">
+            <summary>The slicer for the category changes the income, but not the target.</summary>
+            <p>Targets have no category. Don't connect that slicer with the target report, or write a note beside it.</p>
+            </details>
+            <details class="quiz">
+            <summary>The months appear as Apr, Aug, Dec …</summary>
+            <p>Sort the column <code>Month</code> by <code>Month number</code> in Power Pivot: <strong>Sort by Column</strong>.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I check a measure?</summary>
+            <p>Filter the sheet Sales by hand for one shop and one month, and calculate it once with ordinary formulas.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Prepare three minutes for the management: which shop is furthest from its target, whether it still grows, and which category earns its profit. A shop can miss its target <strong>and</strong> grow. Then the target deserves a question too.</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Which income would the year reach if each month grew like the last six? See <a href="../../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a>.</li>
+            <li>Rebuild the same model in Power BI Desktop. The relationships and the measures work without a change.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../07-Automated-Data-Pipeline/index.html">← Previous: Automated Data Pipeline</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../09-Automated-Financial-Report/index.html">Next: Automated Financial Report →</a>
+        </nav>
+    </footer>
+</body>
+</html>
