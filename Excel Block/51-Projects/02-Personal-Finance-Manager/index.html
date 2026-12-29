@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track income and expenses, and compare them with a budget.">
+    <title>Personal Finance Manager | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../01-Student-Performance/index.html">← Previous: Student Performance</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../03-Inventory-Management/index.html">Next: Inventory Management →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 2 of 10 · Beginner to Intermediate · After lesson 17</p>
+        <h1>Personal Finance Manager</h1>
+        <p class="lead">Track income and expenses, and compare them with a budget.</p>
+        <p><strong>You will use:</strong> <a href="../../11-Making-Decisions/index.html">Making Decisions</a>, <a href="../../12-Conditional-Totals/index.html">Conditional Totals</a>, <a href="../../13-Conditional-Formatting/index.html">Conditional Formatting</a>, <a href="../../16-Dates/index.html">Dates</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>Six months of income and expenses lie in one long list. Build a workbook that answers these questions by itself, also next month:</p>
+            <ol>
+            <li>How much is left at the end of each month?</li>
+            <li>Which category goes over its budget?</li>
+            <li>What share of the income is saved?</li>
+            </ol>
+            <p>Afterwards, replace the example with your own numbers. Keep them on your own computer.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <p>Each row is one payment. The category <code>Income</code> is money that comes in. Everything else goes out.</p>
+            <figure class="xl" data-tools="none">
+            <figcaption>The first rows</figcaption>
+            <div class="scroll">
+            <table data-name="Money">
+            <tr><th>Date</th><th>What</th><th>Category</th><th>Amount</th></tr>
+            <tr><td data-input="2026-01-01" data-format="d mmm yyyy">1 Jan 2026</td><td>Salary</td><td>Income</td><td data-input="52000" data-format="₹#,##0">₹52,000</td></tr>
+            <tr><td data-input="2026-01-02" data-format="d mmm yyyy">2 Jan 2026</td><td>Supermarket</td><td>Food</td><td data-input="850" data-format="₹#,##0">₹850</td></tr>
+            <tr><td data-input="2026-01-03" data-format="d mmm yyyy">3 Jan 2026</td><td>Rent</td><td>Home</td><td data-input="15000" data-format="₹#,##0">₹15,000</td></tr>
+            <tr><td data-input="2026-01-05" data-format="d mmm yyyy">5 Jan 2026</td><td>Electricity</td><td>Home</td><td data-input="1600" data-format="₹#,##0">₹1,600</td></tr>
+            </table>
+            </div>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="personal-finance-starter.xlsx" download>Download the starter workbook</a> <a href="personal-finance-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>On <strong>Months</strong>, each date is the first day of a month, shown as <code>mmm yyyy</code>. Add up the income between this day and the first day of the next month. <code>EDATE(A2,1)</code> gives the next one.</li>
+            <li>Do the same for the expenses: everything that is not <code>Income</code>.</li>
+            <li>Calculate what is left and the share that is saved. Make sure that a month without income shows 0 and not an error.</li>
+            <li>On <strong>Budget</strong>, add up what was spent in each category in the six months, and compare it with the budget.</li>
+            <li>In <strong>Status</strong>, write <code>Over budget</code>, <code>Close</code> from 90% of the budget, or <code>Fine</code>.</li>
+            <li>Colour <code>Over budget</code> with conditional formatting, and make a chart of income and expenses.</li>
+            <li>Test your workbook: add a payment in June. Do both sheets change? If not, turn the list into an Excel table and use its name in the formulas.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Left at the end of June <input type="text" autocomplete="off" data-answer="30501" data-near="0.6"></label>
+            <label>Income of all six months <input type="text" autocomplete="off" data-answer="318000" data-near="0.6"></label>
+            <label>Share that is saved in six months <input type="text" autocomplete="off" data-answer="0.5127547169811321" data-near="0.0006"></label>
+            <label>Spent on food <input type="text" autocomplete="off" data-answer="22850" data-near="0.6"></label>
+            <label>Categories over budget <input type="text" autocomplete="off" data-answer="1" data-near="0.6"></label>
+            <label>Payments of more than ₹5,000, without income <input type="text" autocomplete="off" data-answer="8" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Left at the end of June</td><td>₹30,501</td></tr>
+            <tr><td>Income of all six months</td><td>₹318,000</td></tr>
+            <tr><td>Share that is saved in six months</td><td>51.3%</td></tr>
+            <tr><td>Spent on food</td><td>₹22,850</td></tr>
+            <tr><td>Categories over budget</td><td>1</td></tr>
+            <tr><td>Payments of more than ₹5,000, without income</td><td>8</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>How do I write “not income” as a condition?</summary>
+            <p><code>&quot;&lt;&gt;Income&quot;</code>, with the quotes. See <a href="../../12-Conditional-Totals/index.html">Conditional Totals</a>.</p>
+            </details>
+            <details class="quiz">
+            <summary>My sums for the months are 0.</summary>
+            <p>The operator and the date must be joined: <code>&quot;&gt;=&quot;&amp;A2</code>. The text <code>&quot;&gt;=A2&quot;</code> looks for the letters A2.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I count a payment on the last day of a month?</summary>
+            <p>Use “before the first day of the next month” instead of “until the 30th”. Then every month works.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write three sentences as if for a friend: what is going well, what is not, and one change for next month. An example: “Leisure is over its budget, mostly because of one trip.”</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Add a savings goal and calculate how many months are left. After <a href="../../35-Financial-Functions/index.html">Financial Functions</a>, include interest.</li>
+            <li>Project managers use the same sheet: planned cost, real cost and what is left for each task.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../01-Student-Performance/index.html">← Previous: Student Performance</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../03-Inventory-Management/index.html">Next: Inventory Management →</a>
+        </nav>
+    </footer>
+</body>
+</html>
