@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Write one formula, copy it, and control which cells it uses.">
+    <title>Cell References | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html" aria-current="page">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../05-Formulas/index.html">← Previous: Formulas</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../07-Essential-Functions/index.html">Next: Essential Functions →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Cell-References" data-kind="lesson">
+        <p class="meta">Lesson 6 of 50 · Foundations · Beginner</p>
+        <h1>Cell References</h1>
+        <p class="lead">Write one formula, copy it, and control which cells it uses.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#point-to-a-cell">Point to a cell</a></li>
+                <li><a href="#copy-a-formula">Copy a formula</a></li>
+                <li><a href="#lock-a-reference">Lock a reference</a></li>
+                <li><a href="#lock-only-one-part">Lock only one part</a></li>
+                <li><a href="#cells-on-another-sheet">Cells on another sheet</a></li>
+                <li><a href="#give-a-cell-a-name">Give a cell a name</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Use cells in a formula instead of typed numbers.</li>
+            <li>Copy a formula, and predict what happens to its references.</li>
+            <li>Lock a reference with <code>$</code> when it must not move.</li>
+            <li>Use cells from another sheet, and give a cell a name.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="point-to-a-cell">Point to a cell</h2>
+            <p>A <strong>reference</strong> is the address of a cell, such as <code>B2</code>. A formula with a reference reads the cell each time, so the result follows the data.</p>
+            <figure class="xl" data-tools="steps" data-start="D2">
+            <figcaption>One order</figcaption>
+            <div class="scroll">
+            <table data-name="Order" data-rows="4" data-cols="4">
+            <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Order 5 cups","set":{"C2":"5"},"select":"D2","note":"C2 changed, so D2 calculated again. The formula is still =B2*C2."},{"label":"Type the numbers instead","set":{"D2":"=20*3"},"select":"D2","note":"This gives the right total only while the price is 20 and the quantity is 3. Change C2 and nothing happens."}]}</script>
+            </figure>
+            <p>Click a cell and type to change it. Select <code>D2</code> to see its formula: each reference has the colour of its cell.</p>
+        </section>
+
+        <section>
+            <h2 id="copy-a-formula">Copy a formula</h2>
+            <p>You write a formula once, then copy it. Excel does not copy the letters. It copies the <strong>directions</strong>: “multiply the two cells to my left”.</p>
+            <figure class="xl" data-tools="copy formulas" data-start="D2">
+            <figcaption>Copy the total down</figcaption>
+            <div class="scroll">
+            <table data-name="Order">
+            <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>2</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>6</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>1</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>Drag the small green square at the corner of <code>D2</code> down to <code>D5</code>, or press <strong>Copy down</strong>. Then press <strong>Show formulas</strong>. Every row uses its own cells:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Cell</th><th scope="col">Formula</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>D2</code></td><td><code>=B2*C2</code></td></tr>
+            <tr><td><code>D3</code></td><td><code>=B3*C3</code></td></tr>
+            <tr><td><code>D4</code></td><td><code>=B4*C4</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A reference that moves like this is called <strong>relative</strong>. It is the normal kind.</p>
+        </section>
+
+        <section>
+            <h2 id="lock-a-reference">Lock a reference</h2>
+            <p>Sometimes all rows need the same cell. Here, one discount belongs to every item. Copy <code>C2</code> down and look at the result:</p>
+            <figure class="xl" data-tools="copy formulas" data-start="C2">
+            <figcaption>One discount for all</figcaption>
+            <div class="scroll">
+            <table data-name="Menu">
+            <tr><th>Item</th><th>Price</th><th>You save</th><td></td><th>Discount</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*E2" data-format="₹#,##0.00">₹2.00</td><td></td><td data-format="0%">10%</td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Copy without $","set":{"C2":"=B2*E2","C3":"=B3*E3","C4":"=B4*E4","C5":"=B5*E5"},"select":"C3","note":"C3 uses E3, which is empty. The reference to the discount moved down with the formula."},{"label":"Copy with $","set":{"C2":"=B2*$E$2","C3":"=B3*$E$2","C4":"=B4*$E$2","C5":"=B5*$E$2"},"select":"C3","note":"$E$2 stays the same in every row, and B2 still moves."}]}</script>
+            </figure>
+            <p>A <code>$</code> locks the part behind it. <code>$E$2</code> always means column E and row 2. This is an <strong>absolute</strong> reference.</p>
+            <p>You do not have to type the signs. Click <code>C2</code>, then click <code>E2</code> in the formula bar and press <kbd>F4</kbd>. Each press gives the next form. On some laptops you need <kbd>Fn</kbd> + <kbd>F4</kbd>.</p>
+        </section>
+
+        <section>
+            <h2 id="lock-only-one-part">Lock only one part</h2>
+            <p>A table with headings on two sides needs something in between: the price must stay in column A, and the weight must stay in row 1.</p>
+            <figure class="xl" data-tools="copy formulas" data-start="B2">
+            <figcaption>Prices by weight</figcaption>
+            <div class="scroll">
+            <table data-name="Prices">
+            <tr><th>Price per kilo</th><th>1</th><th>2</th><th>5</th></tr>
+            <tr><th data-input="40" data-format="₹#,##0">₹40</th><td data-input="=$A2*B$1" data-format="₹#,##0">₹40</td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th data-input="60" data-format="₹#,##0">₹60</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th data-input="90" data-format="₹#,##0">₹90</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Fill the table","set":{"B2":"=$A2*B$1","C2":"=$A2*C$1","D2":"=$A2*D$1","B3":"=$A3*B$1","C3":"=$A3*C$1","D3":"=$A3*D$1","B4":"=$A4*B$1","C4":"=$A4*C$1","D4":"=$A4*D$1"},"select":"D4","note":"One formula fills the whole table. D4 uses its own row in column A, and its own column in row 1."}],"copyRight":true}</script>
+            </figure>
+            <p>Copy <code>B2</code> to the right, then copy the three cells down. These are <strong>mixed</strong> references. The four forms are:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Reference</th><th scope="col">Column</th><th scope="col">Row</th><th scope="col">Use it for</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>A1</code></td><td>Moves</td><td>Moves</td><td>A value in the same row or column</td></tr>
+            <tr><td><code>$A$1</code></td><td>Stays</td><td>Stays</td><td>One value for the whole sheet, such as a tax rate</td></tr>
+            <tr><td><code>A$1</code></td><td>Moves</td><td>Stays</td><td>Headings in the top row</td></tr>
+            <tr><td><code>$A1</code></td><td>Stays</td><td>Moves</td><td>Headings in the first column</td></tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="cells-on-another-sheet">Cells on another sheet</h2>
+            <p>Write the name of the sheet and an exclamation mark before the address: <code>Prices!B2</code>. In Excel you can also type <code>=</code>, click the other sheet, and click the cell.</p>
+            <figure class="xl" data-tools="steps formulas" data-start="C2">
+            <figcaption>Prices on their own sheet</figcaption>
+            <div class="scroll">
+            <table data-name="Sales">
+            <caption>Sales</caption>
+            <tr><th>Item</th><th>Sold</th><th>Income</th></tr>
+            <tr><td>Tea</td><td>40</td><td data-input="=B2*Prices!B2" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Coffee</td><td>25</td><td data-input="=B3*Prices!B3" data-format="₹#,##0">₹875</td></tr>
+            <tr><td>Samosa</td><td>60</td><td data-input="=B4*Prices!B4" data-format="₹#,##0">₹900</td></tr>
+            </table>
+            </div>
+            <div class="scroll">
+            <table data-name="Prices">
+            <caption>Prices</caption>
+            <tr><th>Item</th><th>Price</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            </table>
+            </div>
+            </figure>
+            <p>Open the sheet <strong>Prices</strong> below the grid, change a price, and go back to <strong>Sales</strong>.</p>
+            <p>A name with a space needs quotation marks: <code>'Price list'!B2</code>. A cell in another workbook also needs the name of the file: <code>='[Prices.xlsx]Sheet1'!$B$2</code>.</p>
+            <p>This formula works only while both sheets have the same order. The lesson <a href="../18-Lookups/index.html">Lookups</a> shows a safer way.</p>
+        </section>
+
+        <section>
+            <h2 id="give-a-cell-a-name">Give a cell a name</h2>
+            <p>A formula is easier to read when an important cell has a name. In Excel, select the cell, type a name into the box to the left of the formula bar, and press <kbd>Enter</kbd>.</p>
+            <figure class="xl" data-tools="steps formulas" data-start="C2">
+            <figcaption>A tax rate with a name</figcaption>
+            <div class="scroll">
+            <table data-name="Order">
+            <tr><th>Item</th><th>Price</th><th>Tax</th><td></td><th>Tax rate</th></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*TaxRate" data-format="₹#,##0.00">₹1.00</td><td></td><td data-format="0%">5%</td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-input="=B3*TaxRate" data-format="₹#,##0.00">₹1.75</td><td></td><td></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="=B4*TaxRate" data-format="₹#,##0.00">₹3.00</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"names":{"TaxRate":"Order!$E$2"}}</script>
+            </figure>
+            <p>Here, <code>TaxRate</code> means <code>$E$2</code>. A name made this way does not move when you copy the formula. It cannot contain spaces.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Typing a number that is already in a cell:</strong> the result does not change with the data. Point to the cell.</li>
+            <li>**Forgetting <code>$</code>:** the first row is right and the others are wrong. Always check the last copied cell too.</li>
+            <li><strong>Locking everything:</strong> with <code>=$B$2*$C$2</code>, every row shows the result of row 2.</li>
+            <li><strong>Using its own cell:</strong> <code>=SUM(D2:D6)</code> in <code>D6</code> is a circular reference. Excel shows a warning.</li>
+            <li><strong>Deleting cells that a formula needs:</strong> the formula shows <code>#REF!</code>. Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> at once.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>Write your formula in the first yellow cell and copy it to the others. The check also tries other numbers, so a typed result does not pass.</p>
+            <figure class="xl xl-task" data-tools="copy" data-start="D2">
+            <figcaption>Task 1: Total for every item</figcaption>
+            <div class="scroll">
+            <table data-name="Order">
+            <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+            <tr><td>Idli</td><td data-input="30" data-format="₹#,##0">₹30</td><td>4</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Dosa</td><td data-input="50" data-format="₹#,##0">₹50</td><td>2</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Vada</td><td data-input="25" data-format="₹#,##0">₹25</td><td>5</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Poori</td><td data-input="45" data-format="₹#,##0">₹45</td><td>3</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2:D5","answer":"=B2*C2","tests":[{"B3":"10"},{"C5":"7"}],"hints":["The total is the price multiplied by the quantity.","Write the formula for row 2 only, then copy it down."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 2: The same delivery cost for every order</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Amount</th><th>To pay</th><td></td><th>Delivery</th></tr>
+            <tr><td>101</td><td data-input="250" data-format="₹#,##0">₹250</td><td data-format="₹#,##0"></td><td></td><td data-input="40" data-format="₹#,##0">₹40</td></tr>
+            <tr><td>102</td><td data-input="180" data-format="₹#,##0">₹180</td><td data-format="₹#,##0"></td><td></td><td></td></tr>
+            <tr><td>103</td><td data-input="420" data-format="₹#,##0">₹420</td><td data-format="₹#,##0"></td><td></td><td></td></tr>
+            <tr><td>104</td><td data-input="90" data-format="₹#,##0">₹90</td><td data-format="₹#,##0"></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C5","answer":"=B2+$E$2","tests":[{"E2":"60"},{"B4":"100"}],"hints":["Add the delivery in E2 to the amount in column B.","All rows need E2, so it must not move. Press F4 on it."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 3: A table with one formula</figcaption>
+            <div class="scroll">
+            <table data-name="Rent">
+            <tr><th>Rent per day</th><th>1</th><th>3</th><th>7</th></tr>
+            <tr><th data-input="200" data-format="₹#,##0">₹200</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th data-input="350" data-format="₹#,##0">₹350</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th data-input="500" data-format="₹#,##0">₹500</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:D4","answer":"=$A2*B$1","tests":[{"A3":"100"},{"C1":"10"}],"hints":["Each cell is the rent on its left multiplied by the days above it.","The rent is always in column A. The days are always in row 1.","Put a $ before the A of A2, and before the 1 of B1."],"done":"One formula works in all nine cells."},"copyRight":true}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 4: Use another sheet</figcaption>
+            <div class="scroll">
+            <table data-name="Sales">
+            <caption>Sales</caption>
+            <tr><th>Item</th><th>Sold</th><th>Income</th></tr>
+            <tr><td>Pen</td><td>120</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Notebook</td><td>45</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Eraser</td><td>80</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <div class="scroll">
+            <table data-name="Prices">
+            <caption>Prices</caption>
+            <tr><th>Item</th><th>Price</th></tr>
+            <tr><td>Pen</td><td data-input="10" data-format="₹#,##0">₹10</td></tr>
+            <tr><td>Notebook</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Eraser</td><td data-input="5" data-format="₹#,##0">₹5</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C4","answer":"=B2*Prices!B2","tests":[{"Prices!B2":"12"},{"B4":"1"}],"hints":["Look at the sheet Prices. The items are in the same order.","The price of a pen is Prices!B2."]}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <p>Now do it in the real program, with a longer table.</p>
+            <div class="workbook">
+            <p class="files"><a href="cell-references-starter.xlsx" download>Download the starter workbook</a> <a href="cell-references-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>On the sheet <strong>Order</strong>, write the formulas in <code>D2</code>, <code>E2</code> and <code>F2</code>. Select all three, then double-click the small square at the corner to copy them down.</li>
+            <li>Change the tax rate in <code>H2</code>, look at the results, and change it back to 5%.</li>
+            <li>On the sheet <strong>Rent</strong>, fill <code>B2:E5</code> with one formula.</li>
+            <li>Press <kbd>Ctrl</kbd> + <kbd>`</kbd> to show all formulas, and press it again to hide them. The key is above <kbd>Tab</kbd> on many keyboards. You can also use <strong>Formulas → Show Formulas</strong>.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>F2</code> on the sheet Order</td><td>₹252.00</td></tr>
+            <tr><td><code>F7</code> on the sheet Order</td><td>₹420.00</td></tr>
+            <tr><td><code>E5</code> on the sheet Rent</td><td>₹6,500</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+            <summary>You copy =A1+B1 from C1 to C5. What is the formula in C5?</summary>
+            <p><code>=A5+B5</code>. Both references move down by four rows.</p>
+            </details>
+            <details class="quiz">
+            <summary>You copy =A1*$D$1 from B1 to B2. What is the formula in B2?</summary>
+            <p><code>=A2*$D$1</code>. Only the reference without <code>$</code> moves.</p>
+            </details>
+            <details class="quiz">
+            <summary>Which form keeps the row but lets the column move?</summary>
+            <p><code>A$1</code>. The <code>$</code> stands before the part that it locks.</p>
+            </details>
+            <details class="quiz">
+            <summary>The first result is right, but all copies show 0. What is the likely reason?</summary>
+            <p>A reference moved to empty cells. Lock it with <code>$</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A formula should point to cells, not repeat their values. When you copy it, references move with it. <code>$</code> locks the column, the row or both, and <kbd>F4</kbd> adds it for you. Write one formula, copy it, and check the last cell.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="copying-is-not-moving">Copying is not moving</h3>
+            <p>Copying changes relative references. <strong>Cutting</strong> and pasting a formula does not: it still points to the same cells. If you cut a cell that other formulas use, those formulas follow it to the new place.</p>
+            <h3 id="inserting-rows-and-columns">Inserting rows and columns</h3>
+            <p>When you insert or delete rows, Excel updates all references, with or without <code>$</code>. <code>$E$2</code> becomes <code>$E$3</code> when a new row appears above it. The <code>$</code> matters only when you copy.</p>
+            <h3 id="distance-not-address">Distance, not address</h3>
+            <p>Excel can also show references as distances. In this <strong>R1C1</strong> style, <code>=B2*C2</code> in <code>D2</code> is <code>=RC[-2]*RC[-1]</code>: the same row, two columns and one column to the left. Every copied cell in the column has exactly the same R1C1 formula. That is why Excel can warn you about the one cell that differs.</p>
+            <h3 id="whole-columns">Whole columns</h3>
+            <p><code>B:B</code> means the whole column B, so <code>=SUM(B:B)</code> includes rows that you add later. Do not put that formula in column B itself. An Excel Table is often the better choice.</p>
+            <h3 id="more-about-names">More about names</h3>
+            <p><strong>Formulas → Name Manager</strong> lists, changes and deletes names. A name can belong to the whole workbook or to one sheet. A name such as <code>TAX2026</code> is not allowed, because it is also the address of a cell.</p>
+            <h3 id="links-to-other-workbooks">Links to other workbooks</h3>
+            <p>Excel stores the last values of the other file, and asks whether it may update them. When somebody moves or renames the file, the link can break. <strong>Data → Edit Links</strong>, called <strong>Workbook Links</strong> in newer versions, shows all of them.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../05-Formulas/index.html">← Previous: Formulas</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../07-Essential-Functions/index.html">Next: Essential Functions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
