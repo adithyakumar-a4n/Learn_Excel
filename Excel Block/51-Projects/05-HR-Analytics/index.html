@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study a workforce: size, pay, and the people who leave.">
+    <title>HR Analytics | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../04-Retail-Sales-Analysis/index.html">← Previous: Retail Sales Analysis</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../06-Marketing-Campaigns/index.html">Next: Marketing Campaigns →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 5 of 10 · Intermediate · After lesson 31</p>
+        <h1>HR Analytics</h1>
+        <p class="lead">Study a workforce: size, pay, and the people who leave.</p>
+        <p><strong>You will use:</strong> <a href="../../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a>, <a href="../../25-PivotTables/index.html">PivotTables</a>, <a href="../../28-Describing-Data/index.html">Describing Data</a>, <a href="../../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>A company with 160 people on its list loses good employees. The management asks:</p>
+            <ol>
+            <li>How many people work in each department, and what do they earn?</li>
+            <li>In which department do most people leave?</li>
+            <li>Do people with low ratings leave more often?</li>
+            </ol>
+            <p>The analysis is as of <strong>31 December 2026</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Column</th><th scope="col">Meaning</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Employee</td><td>A code, and no name: you don't need names for this question</td></tr>
+            <tr><td>Department</td><td>Typed by several people, so the spelling differs</td></tr>
+            <tr><td>Joined, Left</td><td><code>Left</code> is empty for everybody who is still there</td></tr>
+            <tr><td>Salary</td><td>For one month</td></tr>
+            <tr><td>Rating</td><td>1 (low) to 5 (high)</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The <strong>attrition rate</strong> is the share of people who left in a period:</p>
+            <figure class="xl" data-tools="steps" data-start="B4">
+            <figcaption>Attrition rate</figcaption>
+            <div class="scroll">
+            <table data-name="Rate">
+            <tr><th>People on 1 January</th><th>40</th></tr>
+            <tr><td>People on 31 December</td><td>44</td></tr>
+            <tr><td>Left during the year</td><td>6</td></tr>
+            <tr><td>Attrition rate</td><td data-input="=B3/AVERAGE(B1:B2)" data-format="0.0%">14.3%</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Nobody was replaced","set":{"B2":"36"},"select":"B4","note":"Fewer people on average: the same six are now a larger share."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="hr-analytics-starter.xlsx" download>Download the starter workbook</a> <a href="hr-analytics-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>Clean the departments in column G. Five different names must remain. Look out for <code>IT</code>: <code>PROPER</code> makes <code>It</code> of it.</li>
+            <li>Calculate the years in the company in column H: until the day they left, or until the date on <strong>Report</strong>.</li>
+            <li>Fill in the report: people now, average and median salary, people on 1 January, people who left in 2026, and the rate.</li>
+            <li>Compare average and median in each department. Where are they far apart, and why?</li>
+            <li>Look at the ratings: which share of each group has left, in all years?</li>
+            <li>Decide what to do with the strange salary. Don't delete it silently: write a note.</li>
+            <li>Make a bar chart of the attrition rates, with a title that says the result.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>People who work there now <input type="text" autocomplete="off" data-answer="131" data-near="0.6"></label>
+            <label>People in Sales now <input type="text" autocomplete="off" data-answer="28" data-near="0.6"></label>
+            <label>Median salary of the people who work there now <input type="text" autocomplete="off" data-answer="34000" data-near="0.6"></label>
+            <label>People who left in 2026 <input type="text" autocomplete="off" data-answer="7" data-near="0.6"></label>
+            <label>Attrition rate in 2026 <input type="text" autocomplete="off" data-answer="0.054901960784313725" data-near="0.0006"></label>
+            <label>One salary is probably a typing mistake. Which employee? <input type="text" autocomplete="off" data-text="E1089"></label>
+            <label>Share of people with a rating of 1 or 2 who have left <input type="text" autocomplete="off" data-answer="0.3235294117647059" data-near="0.0006"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>People who work there now</td><td>131</td></tr>
+            <tr><td>People in Sales now</td><td>28</td></tr>
+            <tr><td>Median salary of the people who work there now</td><td>₹34,000</td></tr>
+            <tr><td>People who left in 2026</td><td>7</td></tr>
+            <tr><td>Attrition rate in 2026</td><td>5.5%</td></tr>
+            <tr><td>One salary is probably a typing mistake. Which employee?</td><td>E1089</td></tr>
+            <tr><td>Share of people with a rating of 1 or 2 who have left</td><td>32.4%</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary><code>COUNTIFS</code> finds nobody without a leaving date.</summary>
+            <p>The condition for an empty cell is <code>&quot;&quot;</code>. For a filled cell it is <code>&quot;&lt;&gt;&quot;</code>.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I count the people on 1 January?</summary>
+            <p>Everybody who joined before that day, minus everybody who left before that day.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I get a median with a condition?</summary>
+            <p>There is no MEDIANIFS. Filter first: <code>MEDIAN(FILTER(salaries, condition))</code>. See <a href="../../20-Dynamic-Arrays/index.html">Dynamic Arrays</a>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write to the management. Be careful with causes: the data shows <strong>where</strong> people leave, and not <strong>why</strong>. Suggest what to ask next, for example in talks with people who leave.</p>
+            <p>Small groups need care too. If one of four people leaves, the rate is 25%, and it says almost nothing.</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Do people leave early? Make a histogram of the years in the company for everybody who left.</li>
+            <li>In a hospital, the same steps work for appointments: how many patients don't come, on which weekday, and in which department?</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../04-Retail-Sales-Analysis/index.html">← Previous: Retail Sales Analysis</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../06-Marketing-Campaigns/index.html">Next: Marketing Campaigns →</a>
+        </nav>
+    </footer>
+</body>
+</html>
