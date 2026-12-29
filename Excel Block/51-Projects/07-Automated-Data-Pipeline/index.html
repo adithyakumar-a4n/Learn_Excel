@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join and clean monthly files with queries that you refresh with one click.">
+    <title>Automated Data Pipeline | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../06-Marketing-Campaigns/index.html">← Previous: Marketing Campaigns</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../08-Sales-Intelligence/index.html">Next: Sales Intelligence →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 7 of 10 · Advanced · After lesson 43</p>
+        <h1>Automated Data Pipeline</h1>
+        <p class="lead">Join and clean monthly files with queries that you refresh with one click.</p>
+        <p><strong>You will use:</strong> <a href="../../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a>, <a href="../../41-Power-Query-Transform/index.html">Power Query: Transform</a>, <a href="../../42-Power-Query-Combine/index.html">Power Query: Combine</a>, <a href="../../43-The-M-Language/index.html">The M Language</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>Four shops send a file every month, and each shop exports in its own way. Today, somebody copies everything by hand for two hours. Build queries that do it with <strong>one click on Refresh All</strong>, and that report problems instead of hiding them.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">File</th><th scope="col">What is special</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>hyderabad.csv</code></td><td>Clean</td></tr>
+            <tr><td><code>delhi.csv</code></td><td>Some orders appear twice, some items in capital letters</td></tr>
+            <tr><td><code>mumbai.csv</code></td><td>Spaces around names, and missing quantities</td></tr>
+            <tr><td><code>pune.csv</code></td><td>A line with a total at the end</td></tr>
+            <tr><td><code>products.csv</code></td><td>Item, category, price and cost</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The city stands only in the <strong>name of the file</strong>. Your queries must take it from there.</p>
+            <p>Try the cleaning first with a few rows. What must happen, and in which order?</p>
+            <figure class="query">
+            <figcaption>A few rows from the shops</figcaption>
+            <div class="query-table">
+            <table><thead><tr><th><small>ABC</small> Order</th><th><small>Date</small> Date<small class="bad"> 1 empty</small></th><th><small>ABC</small> Item<small class="bad"> 1 empty</small></th><th><small>123</small> Quantity</th></tr></thead>
+            <tbody>
+            <tr><td>D201</td><td>2026-01-12</td><td>Tea</td><td class="number">14</td></tr>
+            <tr><td>D203</td><td>2026-01-18</td><td>TEA</td><td class="number">9</td></tr>
+            <tr><td>D203</td><td>2026-01-18</td><td>tea</td><td class="number">9</td></tr>
+            <tr><td>M205</td><td>2026-02-10</td><td>␣Coffee␣</td><td class="number">6</td></tr>
+            <tr><td>Total</td><td><i>null</i></td><td><i>null</i></td><td class="number">16040</td></tr>
+            </tbody></table>
+            <p class="label">5 rows, 4 columns.</p>
+            </div>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"text"},{"name":"Date","type":"date"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["D201",46034,"Tea",14],["D203",46040,"TEA",9],["D203",46040,"tea",9],["M205",46063," Coffee ",6],["Total",null,null,16040]]},"others":{},"steps":[],"add":"type trim proper distinct filter remove fill","task":{"steps":[["filter","Date","\u003c>",""],["trim","Item"],["proper","Item"],["distinct"]],"done":"Clean the spelling first. Then rows that are the same are found.","hints":["The total has no date. Filter the rows: Date is not empty.","Trim and Proper Case make all names equal. Remove the duplicates after that."]}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="the-plan">The plan</h2>
+            <div class="tables">
+            <div><p><strong>Folder</strong></p>
+            <p>the path from a cell</p></div>
+            <div><p><strong>ReadShop</strong></p>
+            <p>function</p>
+            <p>one file in and one table out</p></div>
+            <div><p><strong>AllFiles</strong></p>
+            <p>every shop file</p>
+            <p>city from the name</p>
+            <p>cleaned</p>
+            <p>no duplicates</p></div>
+            <div><p><strong>Orders</strong></p>
+            <p>complete orders with category</p>
+            <p>amount and profit</p></div>
+            <div><p><strong>Problems</strong></p>
+            <p>what a person must look at</p></div>
+            <div><p><strong>Summary</strong></p>
+            <p>one row for each city</p>
+            <p>one column for each month</p></div>
+            </div>
+            <p>Each query has one job, and the next one builds on it. If something is wrong, you know where to look.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="data-pipeline-starter.xlsx" download>Download the starter workbook</a> <a href="data-pipeline-solution.xlsx" download>Download the solution</a> <a href="hyderabad.csv" download>hyderabad.csv</a> <a href="delhi.csv" download>delhi.csv</a> <a href="mumbai.csv" download>mumbai.csv</a> <a href="pune.csv" download>pune.csv</a> <a href="products.csv" download>products.csv</a></p>
+            <ol>
+            <li>Save the five files in an empty folder. Write its path into the yellow cell of the starter workbook. The cell has the name <code>Folder</code>.</li>
+            <li>Make the query <code>Folder</code>, which reads this cell. See <a href="../../43-The-M-Language/index.html">The M Language</a>.</li>
+            <li>Import <strong>one</strong> shop file and clean it. Turn the steps into the function <code>ReadShop</code>.</li>
+            <li>Make <code>AllFiles</code>: read the folder, keep the CSV files except <code>products.csv</code>, take the city from the file name, and run your function for each file.</li>
+            <li>Clean the items, set the types, and remove duplicate order numbers.</li>
+            <li>Make <code>Orders</code>: only rows with a quantity, joined with the products, with amount and profit.</li>
+            <li>Make <code>Problems</code>: the orders without a quantity, and items that are not in the list of products. Somebody must ask the shop.</li>
+            <li>Make <code>Summary</code>: cities in the rows, months in the columns, and a total.</li>
+            <li>Load the last three to sheets, and compare your results.</li>
+            <li>Now the real test. Copy <code>pune.csv</code>, name it <code>chennai.csv</code>, change the order numbers with Find and Replace from <code>P</code> to <code>C</code>, and choose <strong>Data → Refresh All</strong>. Is Chennai in the summary?</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Orders in the finished table <input type="text" autocomplete="off" data-answer="177" data-near="0.6"></label>
+            <label>Total amount <input type="text" autocomplete="off" data-answer="72675" data-near="0.6"></label>
+            <label>Total profit <input type="text" autocomplete="off" data-answer="39913" data-near="0.6"></label>
+            <label>Amount of Delhi <input type="text" autocomplete="off" data-answer="20345" data-near="0.6"></label>
+            <label>Amount of Pune in March 2026 <input type="text" autocomplete="off" data-answer="4195" data-near="0.6"></label>
+            <label>Rows in the list of problems <input type="text" autocomplete="off" data-answer="3" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Orders in the finished table</td><td>177</td></tr>
+            <tr><td>Total amount</td><td>₹72,675</td></tr>
+            <tr><td>Total profit</td><td>₹39,913</td></tr>
+            <tr><td>Amount of Delhi</td><td>₹20,345</td></tr>
+            <tr><td>Amount of Pune in March 2026</td><td>₹4,195</td></tr>
+            <tr><td>Rows in the list of problems</td><td>3</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>“Formula.Firewall” appears.</summary>
+            <p>Power Query doesn't want to mix sources with different privacy settings. For your own files: <strong>File → Options → Current Workbook → Privacy → Ignore the Privacy Levels</strong>.</p>
+            </details>
+            <details class="quiz">
+            <summary>My totals are too high.</summary>
+            <p>The duplicates of Delhi are still there, or the total of Pune is counted as an order.</p>
+            </details>
+            <details class="quiz">
+            <summary>The new shop doesn't appear.</summary>
+            <p>A list of file names is written into your query. Filter by the ending <code>.csv</code> instead.</p>
+            </details>
+            <details class="quiz">
+            <summary>Dates or numbers become errors.</summary>
+            <p>Set the types with <strong>Using Locale</strong>, so that the query works on every computer.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write a short guide for the person who uses this every month: where the files go, which button to press, what the sheet <code>Problems</code> means, and whom to ask. Half a page is enough.</p>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Add a check: rows in all files = orders + problems + duplicates + totals.</li>
+            <li>Show the time of the last refresh with a query that contains only <code>DateTime.LocalNow()</code>.</li>
+            <li>Hospitals, schools and warehouses have the same task: one file for each department, and one report for all.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../06-Marketing-Campaigns/index.html">← Previous: Marketing Campaigns</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../08-Sales-Intelligence/index.html">Next: Sales Intelligence →</a>
+        </nav>
+    </footer>
+</body>
+</html>
