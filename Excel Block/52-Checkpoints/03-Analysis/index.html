@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mixed tasks that don't tell you which function to use.">
+    <title>Checkpoint: Analysis | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next page, top">
+            <a rel="prev" href="../../34-What-If-Analysis/index.html">← Previous: What-If Analysis</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../35-Financial-Functions/index.html">Next: Financial Functions →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Checkpoint-3" data-kind="checkpoint">
+        <p class="meta">After lesson 34 · Analysis</p>
+        <h1>Checkpoint: Analysis</h1>
+        <p class="lead">10 mixed tasks. They don't tell you which function to use, because nobody will at work.</p>
+        <p>Every way with the right result counts. Use a hint only when you are stuck: the first one helps you think, and the last one names the function.</p>
+
+        <section>
+            <h2 id="the-tasks">The tasks</h2>
+            <figure class="xl xl-task" data-tools="none" data-start="D2">
+            <figcaption>Task 1: What does a normal employee earn?</figcaption>
+            <div class="scroll">
+            <table data-name="Salaries">
+            <tr><th>Employee</th><th>Salary</th><td></td><th>Typical salary</th></tr>
+            <tr><td>E01</td><td data-input="24000" data-format="₹#,##0">₹24,000</td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>E02</td><td data-input="26000" data-format="₹#,##0">₹26,000</td><td></td><td></td></tr>
+            <tr><td>E03</td><td data-input="25000" data-format="₹#,##0">₹25,000</td><td></td><td></td></tr>
+            <tr><td>E04</td><td data-input="310000" data-format="₹#,##0">₹310,000</td><td></td><td></td></tr>
+            <tr><td>E05</td><td data-input="28000" data-format="₹#,##0">₹28,000</td><td></td><td></td></tr>
+            <tr><td>E06</td><td data-input="23000" data-format="₹#,##0">₹23,000</td><td></td><td></td></tr>
+            <tr><td>E07</td><td data-input="27000" data-format="₹#,##0">₹27,000</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=MEDIAN(B2:B8)","tests":[{"B5":"31000"},{"B2":"45000"}],"hints":["Look at the salary of E04. Which measure does not care about one extreme value?","`MEDIAN` takes the value in the middle."],"miss":"One salary is far above the others. It pulls your number up."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C3">
+            <figcaption>Task 2: Growth from month to month</figcaption>
+            <div class="scroll">
+            <table data-name="Months">
+            <tr><th>Month</th><th>Income</th><th>Growth</th></tr>
+            <tr><td>Jan</td><td data-input="50000" data-format="₹#,##0">₹50,000</td><td></td></tr>
+            <tr><td>Feb</td><td data-input="54000" data-format="₹#,##0">₹54,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Mar</td><td data-input="51300" data-format="₹#,##0">₹51,300</td><td data-format="0.0%"></td></tr>
+            <tr><td>Apr</td><td data-input="60000" data-format="₹#,##0">₹60,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>May</td><td data-input="63000" data-format="₹#,##0">₹63,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Jun</td><td data-input="59850" data-format="₹#,##0">₹59,850</td><td data-format="0.0%"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C3:C7","answer":"=(B3-B2)/B2","tests":[{"B2":"40000"},{"B5":"20000"}],"hints":["Compare each month with the month before it.","Divide the change by the **older** value."]}}</script>
+            </figure>
+            <figure class="pivot">
+            <figcaption>Task 3: Where does the money come from?</figcaption>
+            <p>Show the <strong>income</strong> of each <strong>city</strong> (rows) in each <strong>year</strong> (columns).</p>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">Item</th><th scope="col">Sum of Quantity</th></tr></thead><tbody><tr><th scope="row">Cake</th><td data-cell="0,0">103</td></tr><tr><th scope="row">Coffee</th><td data-cell="1,0">48</td></tr><tr><th scope="row">Dosa</th><td data-cell="2,0">46</td></tr><tr><th scope="row">Jalebi</th><td data-cell="3,0">78</td></tr><tr><th scope="row">Juice</th><td data-cell="4,0">126</td></tr><tr><th scope="row">Ladoo</th><td data-cell="5,0">3</td></tr><tr><th scope="row">Samosa</th><td data-cell="6,0">88</td></tr><tr><th scope="row">Sandwich</th><td data-cell="7,0">38</td></tr><tr><th scope="row">Tea</th><td data-cell="8,0">128</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="9,0">658</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["Item"],"values":[{"field":"Quantity","how":"Sum"}]},"free":1,"task":{"setup":{"rows":["City"],"cols":["Year"],"values":[{"field":"Amount","how":"Sum"}]},"done":"One look, and you see which city grows."}}</script>
+            </figure>
+            <figure class="pivot">
+            <figcaption>Task 4: Which part of each quarter?</figcaption>
+            <p>Every <strong>quarter</strong> is one line of 100% of the income. Divide it into <strong>categories</strong>.</p>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">Quarter</th><th scope="col">Sum of Amount</th></tr></thead><tbody><tr><th scope="row">Q1 2025</th><td data-cell="0,0">2,815</td></tr><tr><th scope="row">Q2 2025</th><td data-cell="1,0">4,460</td></tr><tr><th scope="row">Q3 2025</th><td data-cell="2,0">3,775</td></tr><tr><th scope="row">Q4 2025</th><td data-cell="3,0">3,785</td></tr><tr><th scope="row">Q1 2026</th><td data-cell="4,0">3,320</td></tr><tr><th scope="row">Q2 2026</th><td data-cell="5,0">1,195</td></tr><tr><th scope="row">Q3 2026</th><td data-cell="6,0">4,885</td></tr><tr><th scope="row">Q4 2026</th><td data-cell="7,0">2,800</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="8,0">27,035</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["Quarter"],"values":[{"field":"Amount","how":"Sum"}]},"free":1,"task":{"setup":{"rows":["Quarter"],"cols":["Category"],"values":[{"field":"Amount","how":"Sum","show":"row"}]},"done":"Now you can compare quarters, even when one of them was much larger."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="E2">
+            <figcaption>Task 5: The margin of the whole menu</figcaption>
+            <div class="scroll">
+            <table data-name="Menu">
+            <tr><th>Category</th><th>Income</th><th>Cost</th><td></td><th>Margin</th></tr>
+            <tr><td>Drinks</td><td data-input="90000" data-format="₹#,##0">₹90,000</td><td data-input="36000" data-format="₹#,##0">₹36,000</td><td></td><td data-format="0.0%"></td></tr>
+            <tr><td>Snacks</td><td data-input="40000" data-format="₹#,##0">₹40,000</td><td data-input="22000" data-format="₹#,##0">₹22,000</td><td></td><td></td></tr>
+            <tr><td>Sweets</td><td data-input="25000" data-format="₹#,##0">₹25,000</td><td data-input="15000" data-format="₹#,##0">₹15,000</td><td></td><td></td></tr>
+            <tr><td>Meals</td><td data-input="5000" data-format="₹#,##0">₹5,000</td><td data-input="4500" data-format="₹#,##0">₹4,500</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"E2","answer":"=(SUM(B2:B5)-SUM(C2:C5))/SUM(B2:B5)","tests":[{"B2":"10000"},{"C5":"9000"}],"hints":["You need the total profit and the total income.","Subtract the two sums, then divide by the sum of the income."],"miss":"Do not take the average of four margins. A large product counts more than a small one."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="D2">
+            <figcaption>Task 6: Do hot days sell more juice?</figcaption>
+            <div class="scroll">
+            <table data-name="Days">
+            <tr><th>Temperature</th><th>Juices</th><td></td><th>Relationship</th></tr>
+            <tr><td>24</td><td>18</td><td></td><td data-format="0.00"></td></tr>
+            <tr><td>27</td><td>25</td><td></td><td></td></tr>
+            <tr><td>29</td><td>24</td><td></td><td></td></tr>
+            <tr><td>31</td><td>33</td><td></td><td></td></tr>
+            <tr><td>33</td><td>38</td><td></td><td></td></tr>
+            <tr><td>34</td><td>35</td><td></td><td></td></tr>
+            <tr><td>37</td><td>46</td><td></td><td></td></tr>
+            <tr><td>39</td><td>51</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=CORREL(A2:A9,B2:B9)","tests":[{"B9":"5"},{"A2":"40"}],"hints":["One number between -1 and 1 shows how closely two columns move together.","`CORREL` takes both columns."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C4">
+            <figcaption>Task 7: Calm the line</figcaption>
+            <div class="scroll">
+            <table data-name="Weeks">
+            <tr><th>Week</th><th>Income</th><th>Average of 3 weeks</th></tr>
+            <tr><td>1</td><td data-input="9200" data-format="₹#,##0">₹9,200</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>2</td><td data-input="11800" data-format="₹#,##0">₹11,800</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>3</td><td data-input="8900" data-format="₹#,##0">₹8,900</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>4</td><td data-input="12400" data-format="₹#,##0">₹12,400</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>5</td><td data-input="10100" data-format="₹#,##0">₹10,100</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>6</td><td data-input="13000" data-format="₹#,##0">₹13,000</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>7</td><td data-input="11200" data-format="₹#,##0">₹11,200</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>8</td><td data-input="13900" data-format="₹#,##0">₹13,900</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C4:C9","answer":"=AVERAGE(B2:B4)","tests":[{"B4":"9000"},{"B9":"100"}],"hints":["For each week, use this week and the two weeks before it.","Write `=AVERAGE(B2:B4)` in C4 and copy it. Here the range should move."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="B8">
+            <figcaption>Task 8: What comes next?</figcaption>
+            <div class="scroll">
+            <table data-name="Months">
+            <tr><th>Month</th><th>Income</th></tr>
+            <tr><td>1</td><td data-input="41000" data-format="₹#,##0">₹41,000</td></tr>
+            <tr><td>2</td><td data-input="42600" data-format="₹#,##0">₹42,600</td></tr>
+            <tr><td>3</td><td data-input="45100" data-format="₹#,##0">₹45,100</td></tr>
+            <tr><td>4</td><td data-input="46300" data-format="₹#,##0">₹46,300</td></tr>
+            <tr><td>5</td><td data-input="48800" data-format="₹#,##0">₹48,800</td></tr>
+            <tr><td>6</td><td data-input="50200" data-format="₹#,##0">₹50,200</td></tr>
+            <tr><td>7</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B8","answer":"=FORECAST.LINEAR(A8,B2:B7,A2:A7)","tests":[{"B7":"60000"},{"A8":"9"}],"hints":["The income grows almost in a straight line. Continue it to month 7.","`FORECAST.LINEAR` needs the new month, the known incomes and the known months."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="E2">
+            <figcaption>Task 9: Strange orders</figcaption>
+            <p>How many quantities lie <strong>above</strong> the usual limit for outliers? You can use column C and D for small steps.</p>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Quantity</th><td></td><th>Step</th><td></td><th>Outliers above</th></tr>
+            <tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>7</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>9</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>48</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>10</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>11</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>62</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>9</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>7</td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"E2","answer":"=COUNTIF(A2:A13,\">\"&QUARTILE.INC(A2:A13,3)+1.5*(QUARTILE.INC(A2:A13,3)-QUARTILE.INC(A2:A13,1)))","tests":[{"A3":"70"},{"A6":"9"}],"hints":["First find the upper limit of the box chart. Use another cell for each step.","`QUARTILE.INC` gives the quartiles. Then `COUNTIF` counts the values above the limit."],"miss":"The limit is the third quartile plus 1.5 times the width of the box."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 10: Is the order there twice?</figcaption>
+            <p>Write <strong>Again</strong> beside a row when the same order with the same amount stood <strong>above</strong> it already. Leave the other cells empty.</p>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Amount</th><th>Check</th></tr>
+            <tr><td>1001</td><td>450</td><td></td></tr>
+            <tr><td>1002</td><td>300</td><td></td></tr>
+            <tr><td>1003</td><td>450</td><td></td></tr>
+            <tr><td>1001</td><td>450</td><td></td></tr>
+            <tr><td>1004</td><td>120</td><td></td></tr>
+            <tr><td>1002</td><td>300</td><td></td></tr>
+            <tr><td>1005</td><td>990</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C8","answer":"=IF(COUNTIFS($A$2:$A2,A2,$B$2:$B2,B2)>1,\"Again\",\"\")","tests":[{"A4":"1001","B4":"450"},{"B7":"1"}],"hints":["For each row, count how often it appeared **until here**.","`COUNTIFS` with ranges that grow: `$A$2:$A2` and `$B$2:$B2`. More than 1 means “Again”."],"miss":"The first row of a pair is fine. Only the later one is a duplicate."}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-lesson-helps">Which lesson helps?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">If you had trouble with</th><th scope="col">Read</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Task 1</td><td><a href="../../28-Describing-Data/index.html">Describing Data</a></td></tr>
+            <tr><td>Tasks 2, 7 and 8</td><td><a href="../../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></td></tr>
+            <tr><td>Tasks 3 and 4</td><td><a href="../../25-PivotTables/index.html">PivotTables</a> and <a href="../../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></td></tr>
+            <tr><td>Task 5</td><td><a href="../../33-Business-Metrics/index.html">Business Metrics</a></td></tr>
+            <tr><td>Tasks 6 and 9</td><td><a href="../../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></td></tr>
+            <tr><td>Task 10</td><td><a href="../../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>At least 8 tasks without a hint? Then you are ready for the next part: <a href="../../35-Financial-Functions/index.html">Financial Functions</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next page, bottom">
+            <a rel="prev" href="../../34-What-If-Analysis/index.html">← Previous: What-If Analysis</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../35-Financial-Functions/index.html">Next: Financial Functions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
