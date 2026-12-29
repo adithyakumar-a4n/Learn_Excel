@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This page does not exist. Find your way back to the Excel course.">
+    <title>Page not found | Learn Excel</title>
+    <!-- GitHub Pages shows this file for every wrong address, in any folder.
+         So the links start from the folder of the site. Change it if the repository gets another name. -->
+    <base href="/Learn_Excel/">
+    <meta name="theme-color" content="#0e5c33">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.25rem max(1.25rem, 50% - 36rem) 3rem;
+            font: 1.1rem/1.55 "Segoe UI", system-ui, sans-serif;
+            color: #fff;
+            background: #0e5c33;
+        }
+        a { color: inherit; text-underline-offset: 0.2em; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
+        .brand { justify-self: start; font-weight: 600; text-decoration: none; }
+        main { display: grid; grid-template-columns: 1fr minmax(0, 28rem); gap: 2.5rem 4rem; align-items: center; }
+        h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+        .text p { max-width: 32rem; margin: 1.25rem 0; }
+        .button { display: inline-block; padding: 0.7rem 1.3rem; font-weight: 600; text-decoration: none; color: #0b4a29; background: #fff; border-radius: 8px; }
+        .button:hover { text-decoration: underline; }
+        nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+        /* A small sheet. XLOOKUP gives #N/A when it can't find something. */
+        .sheet { overflow: hidden; color: #1f2a24; background: #fff; border-radius: 12px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 55%); }
+        .bar { display: flex; gap: 0.75rem; padding: 0.7rem 1rem; font: 0.95rem/1.5 Consolas, Menlo, monospace; background: #f1f6f3; border-bottom: 1px solid #cfdcd4; }
+        .bar span { color: #52635a; }
+        .bar code { font: inherit; min-width: 0; overflow-wrap: anywhere; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        th { width: 2.75rem; font-weight: 400; color: #52635a; background: #f1f6f3; }
+        thead th { width: auto; }
+        thead th:first-child { width: 2.75rem; }
+        th, td { padding: 0.6rem 0.75rem; border: 1px solid #dbe5df; }
+        tr > :first-child { border-left: 0; }
+        tr > :last-child { border-right: 0; }
+        tbody tr:last-child > * { border-bottom: 0; }
+        td { overflow-wrap: anywhere; }
+        td.result { font-weight: 600; text-align: center; color: #a3151f; outline: 2px solid #107c41; outline-offset: -2px; }
+
+        @media (max-width: 52rem) {
+            main { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 2rem; }
+            .sheet { max-width: 28rem; }
+        }
+    </style>
+</head>
+<body>
+    <a class="brand" href="index.html">Learn Excel</a>
+
+    <main>
+        <div class="text">
+            <h1>This page can't be found</h1>
+            <p>The address may have a typing mistake, or the page may have moved. Check the address, or go back to the course.</p>
+            <p><a class="button" href="index.html">Go to the home page</a></p>
+            <nav aria-label="Course">
+                <a href="index.html#lessons">Lessons</a>
+                <a href="Excel%20Block/51-Projects/index.html">Projects</a>
+                <a href="Excel%20Block/cheat-sheet.html">Cheat sheet</a>
+                <a href="Excel%20Block/revise.html">Revise</a>
+            </nav>
+            <p>Excel shows <code>#N/A</code> when a lookup finds nothing. Read about it in <a href="Excel%20Block/22-Errors-and-Checking-Formulas/index.html">lesson 22</a>.</p>
+        </div>
+
+        <div class="sheet">
+            <div class="bar"><span aria-hidden="true">fx</span> <code>=XLOOKUP(A2, pages, links)</code></div>
+            <table>
+                <thead><tr><th></th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">1</th><td>Address</td><td>Page</td></tr>
+                    <tr><th scope="row">2</th><td id="path">/this-page</td><td class="result">#N/A</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Show the address that was not found.
+        try {
+            document.getElementById("path").textContent = decodeURI(location.pathname);
+        } catch {
+            document.getElementById("path").textContent = location.pathname;
+        }
+    </script>
+</body>
+</html>
