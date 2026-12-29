@@ -2291,6 +2291,10 @@ globalThis.TOPICS = [
     "a-good-kpi"
    ],
    [
+    "Similar words at work",
+    "similar-words-at-work"
+   ],
+   [
     "Numbers for marketing",
     "numbers-for-marketing"
    ],
@@ -3540,4 +3544,676 @@ globalThis.TOPICS = [
    ]
   ]
  }
+];
+globalThis.TERMS = [
+ [
+  "Count",
+  "How many there are",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Amount",
+  "How much money it is",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Share",
+  "A part of a whole, usually in percent",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Rate",
+  "How often something happens, compared with how often it could happen",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Ratio",
+  "One number compared with another. It doesn't have to be a part of it",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Growth rate",
+  "The change compared with the start",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Percentage point",
+  "The plain difference between two percentages",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Index",
+  "Every value compared with a start value of 100",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Tea",
+  "400",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Sandwich",
+  "75",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Cake",
+  "150",
+  "before-you-trust-a-number"
+ ],
+ [
+  "Revenue",
+  "The money earned by selling, before any cost. This course calls it income. Tax that you only pass on, such as GST, is not part of it",
+  "sales-and-profit"
+ ],
+ [
+  "Units sold",
+  "The number of pieces, not the money",
+  "sales-and-profit"
+ ],
+ [
+  "Orders",
+  "The number of purchases. One order can hold many pieces",
+  "sales-and-profit"
+ ],
+ [
+  "Gross sales",
+  "All sales before anything is taken off",
+  "sales-and-profit"
+ ],
+ [
+  "Net sales",
+  "What is left of the gross sales",
+  "sales-and-profit"
+ ],
+ [
+  "Average order value (AOV)",
+  "What one order brings",
+  "sales-and-profit"
+ ],
+ [
+  "Cost of goods sold (COGS)",
+  "What the sold goods cost you",
+  "sales-and-profit"
+ ],
+ [
+  "Gross profit",
+  "What is left after the goods",
+  "sales-and-profit"
+ ],
+ [
+  "Operating expenses",
+  "Costs of running the business",
+  "sales-and-profit"
+ ],
+ [
+  "Operating profit",
+  "What the business itself earns",
+  "sales-and-profit"
+ ],
+ [
+  "EBITDA",
+  "Profit before interest, tax, depreciation and amortisation",
+  "sales-and-profit"
+ ],
+ [
+  "Net profit",
+  "What is left after all costs, interest and tax",
+  "sales-and-profit"
+ ],
+ [
+  "Gross margin",
+  "Gross profit as a share of the revenue",
+  "sales-and-profit"
+ ],
+ [
+  "Net margin",
+  "Net profit as a share of the revenue",
+  "sales-and-profit"
+ ],
+ [
+  "Markup",
+  "Profit compared with the cost, not with the price",
+  "sales-and-profit"
+ ],
+ [
+  "Market share",
+  "Your part of all sales in the market",
+  "sales-and-profit"
+ ],
+ [
+  "YoY and MoM",
+  "Year over year, and month over month",
+  "sales-and-profit"
+ ],
+ [
+  "YTD",
+  "Year to date: from the first day of the year until today",
+  "sales-and-profit"
+ ],
+ [
+  "Target, budget, forecast",
+  "What you want, what you plan to spend and earn, and what you now expect",
+  "sales-and-profit"
+ ],
+ [
+  "Target reached",
+  "How much of the target is done",
+  "sales-and-profit"
+ ],
+ [
+  "Impressions",
+  "How often an ad was shown. One person can count many times",
+  "customers-and-marketing"
+ ],
+ [
+  "Reach",
+  "How many different people saw it",
+  "customers-and-marketing"
+ ],
+ [
+  "Click rate (CTR)",
+  "The share of impressions with a click",
+  "customers-and-marketing"
+ ],
+ [
+  "Conversion rate",
+  "The share of clicks or visits that end with the goal, such as an order",
+  "customers-and-marketing"
+ ],
+ [
+  "Bounce rate",
+  "The share of visits that ended without real interest. Google Analytics counts a visit that was shorter than 10 seconds, with only one page and no important action",
+  "customers-and-marketing"
+ ],
+ [
+  "Cost per click (CPC)",
+  "What one click costs",
+  "customers-and-marketing"
+ ],
+ [
+  "Cost per order (CPA)",
+  "What one order costs in advertising",
+  "customers-and-marketing"
+ ],
+ [
+  "Customer acquisition cost (CAC)",
+  "What one new customer costs, with all marketing and selling costs",
+  "customers-and-marketing"
+ ],
+ [
+  "ROAS",
+  "Return on ad spend: the revenue for each rupee of advertising",
+  "customers-and-marketing"
+ ],
+ [
+  "ROI",
+  "Return on investment: the profit for each rupee spent",
+  "customers-and-marketing"
+ ],
+ [
+  "Lead",
+  "A person who showed interest and could become a customer",
+  "customers-and-marketing"
+ ],
+ [
+  "Cart abandonment rate",
+  "The share of started baskets that are never paid",
+  "customers-and-marketing"
+ ],
+ [
+  "Customer retention rate",
+  "The share of customers from the start who are still there at the end. New ones don't count",
+  "customers-and-marketing"
+ ],
+ [
+  "Churn rate",
+  "The share of customers from the start who left",
+  "customers-and-marketing"
+ ],
+ [
+  "Repeat purchase rate",
+  "The share of customers who bought more than once",
+  "customers-and-marketing"
+ ],
+ [
+  "Average revenue per user (ARPU)",
+  "What one customer brings in a period",
+  "customers-and-marketing"
+ ],
+ [
+  "Customer lifetime value (CLV)",
+  "What a customer brings in the whole time. Careful companies count the profit, not the revenue",
+  "customers-and-marketing"
+ ],
+ [
+  "MRR and ARR",
+  "Revenue from subscriptions that repeats each month, or each year",
+  "customers-and-marketing"
+ ],
+ [
+  "CSAT",
+  "The share of satisfied answers in a survey",
+  "customers-and-marketing"
+ ],
+ [
+  "NPS",
+  "Would people recommend you, from 0 to 10? The result lies between −100 and 100 and is not a percentage of happy customers",
+  "customers-and-marketing"
+ ],
+ [
+  "Cohort",
+  "A group that began at the same time, followed over the months",
+  "customers-and-marketing"
+ ],
+ [
+  "Headcount",
+  "The number of people",
+  "employees"
+ ],
+ [
+  "FTE",
+  "Full-time equivalent: working hours as full-time jobs",
+  "employees"
+ ],
+ [
+  "Attrition rate",
+  "The share of employees who left in a period",
+  "employees"
+ ],
+ [
+  "Employee turnover rate",
+  "In many companies the same number as attrition. Others separate them: turnover counts everybody who left, and attrition only the jobs that were not filled again",
+  "employees"
+ ],
+ [
+  "Voluntary and involuntary",
+  "The person decided to leave, or the company decided",
+  "employees"
+ ],
+ [
+  "Employee retention rate",
+  "The share of people from the start who are still there",
+  "employees"
+ ],
+ [
+  "Absence rate",
+  "The share of planned working days that were missed",
+  "employees"
+ ],
+ [
+  "Attendance rate",
+  "The share of planned days that were attended",
+  "employees"
+ ],
+ [
+  "Vacancy rate",
+  "The share of jobs with nobody in them",
+  "employees"
+ ],
+ [
+  "Time to fill",
+  "From the start of the search for a job until somebody accepts",
+  "employees"
+ ],
+ [
+  "Time to hire",
+  "From the first contact with this person until they accept",
+  "employees"
+ ],
+ [
+  "Offer acceptance rate",
+  "The share of job offers that were accepted",
+  "employees"
+ ],
+ [
+  "CTC",
+  "Cost to company: everything the employer pays for a person in a year",
+  "employees"
+ ],
+ [
+  "Gross salary",
+  "The salary before tax and other deductions",
+  "employees"
+ ],
+ [
+  "Net salary",
+  "What arrives in the bank account, also called take-home pay",
+  "employees"
+ ],
+ [
+  "People on 1 January",
+  "50",
+  "employees"
+ ],
+ [
+  "Left, and were there on 1 January",
+  "5",
+  "employees"
+ ],
+ [
+  "Left, but joined during the year",
+  "2",
+  "employees"
+ ],
+ [
+  "People on 31 December",
+  "53",
+  "employees"
+ ],
+ [
+  "",
+  "",
+  "employees"
+ ],
+ [
+  "Stock on hand",
+  "What lies in the store now",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Average stock",
+  "The usual level in a period",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Stock turnover",
+  "How often the stock is sold in a year",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Days in stock",
+  "How long goods lie there on average",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Days left (days of supply)",
+  "How long the stock lasts from today",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Lead time",
+  "From the order until the goods arrive",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Safety stock",
+  "Extra stock for late deliveries and busy days",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Reorder point",
+  "The stock level at which you must order again",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Stockout",
+  "Nothing is left when somebody wants it",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Fill rate",
+  "The share of what was ordered that you could deliver at once from stock",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "On-time delivery rate",
+  "The share of deliveries that came by the promised time",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "OTIF",
+  "On time and in full",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Cancellation rate",
+  "The share of orders that were stopped before delivery",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Return rate",
+  "The share of sold goods that came back",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Refund rate",
+  "The share of orders where money was paid back. The goods don't have to come back",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Defect rate",
+  "The share of checked pieces with a fault",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Shrinkage",
+  "Stock that is missing: stolen, broken or never written down",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Throughput",
+  "How much is finished in a period",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Capacity use",
+  "How much of the possible work is done",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Backlog",
+  "Work that has arrived and isn't finished",
+  "stock-delivery-and-quality"
+ ],
+ [
+  "Asset",
+  "Something the business owns or will receive",
+  "accounting-and-cash"
+ ],
+ [
+  "Liability",
+  "Something the business must pay",
+  "accounting-and-cash"
+ ],
+ [
+  "Equity",
+  "What would belong to the owners after all debts",
+  "accounting-and-cash"
+ ],
+ [
+  "Invoice",
+  "A bill: it asks for money",
+  "accounting-and-cash"
+ ],
+ [
+  "Receipt",
+  "A proof that money was paid",
+  "accounting-and-cash"
+ ],
+ [
+  "Accounts receivable",
+  "Money that customers still owe you",
+  "accounting-and-cash"
+ ],
+ [
+  "Accounts payable",
+  "Money that you still owe suppliers",
+  "accounting-and-cash"
+ ],
+ [
+  "Open",
+  "Not paid yet. The date for paying may still be in the future",
+  "accounting-and-cash"
+ ],
+ [
+  "Overdue",
+  "Not paid, and the date for paying has passed",
+  "accounting-and-cash"
+ ],
+ [
+  "DSO",
+  "Days sales outstanding: how long customers take to pay",
+  "accounting-and-cash"
+ ],
+ [
+  "Cash flow",
+  "The money that really came in and went out",
+  "accounting-and-cash"
+ ],
+ [
+  "Working capital",
+  "The money for daily business",
+  "accounting-and-cash"
+ ],
+ [
+  "Current ratio",
+  "Can the bills of the next 12 months be paid?",
+  "accounting-and-cash"
+ ],
+ [
+  "Fixed cost",
+  "Stays the same when you sell more",
+  "accounting-and-cash"
+ ],
+ [
+  "Variable cost",
+  "Grows with each piece",
+  "accounting-and-cash"
+ ],
+ [
+  "Contribution",
+  "What one piece pays towards the fixed costs",
+  "accounting-and-cash"
+ ],
+ [
+  "Break-even point",
+  "The quantity where the profit is 0",
+  "accounting-and-cash"
+ ],
+ [
+  "CapEx",
+  "Money for things that last for years",
+  "accounting-and-cash"
+ ],
+ [
+  "OpEx",
+  "Money for daily running costs",
+  "accounting-and-cash"
+ ],
+ [
+  "Depreciation",
+  "The cost of a lasting thing, spread over the years of its use",
+  "accounting-and-cash"
+ ],
+ [
+  "CAGR",
+  "The steady yearly growth that leads from the first to the last value",
+  "accounting-and-cash"
+ ],
+ [
+  "Milestone",
+  "An important point in the plan",
+  "projects-and-service"
+ ],
+ [
+  "Baseline",
+  "The first agreed plan, kept to compare with",
+  "projects-and-service"
+ ],
+ [
+  "Effort",
+  "The working time",
+  "projects-and-service"
+ ],
+ [
+  "Duration",
+  "The time from start to end",
+  "projects-and-service"
+ ],
+ [
+  "Risk",
+  "Something that could go wrong",
+  "projects-and-service"
+ ],
+ [
+  "Issue",
+  "Something that has gone wrong",
+  "projects-and-service"
+ ],
+ [
+  "Earned value",
+  "What the finished work is worth, according to the budget. See Business Metrics",
+  "projects-and-service"
+ ],
+ [
+  "SLA",
+  "Service level agreement: the promised service",
+  "projects-and-service"
+ ],
+ [
+  "First response time",
+  "From the question to the first answer",
+  "projects-and-service"
+ ],
+ [
+  "Resolution time",
+  "From the question to the solution",
+  "projects-and-service"
+ ],
+ [
+  "Uptime",
+  "The share of time that a system works",
+  "projects-and-service"
+ ],
+ [
+  "Average",
+  "The total divided by the number of values. One huge value can move it a lot",
+  "averages-and-statistics"
+ ],
+ [
+  "Median",
+  "The value in the middle of the sorted list",
+  "averages-and-statistics"
+ ],
+ [
+  "Weighted average",
+  "An average where large groups count more",
+  "averages-and-statistics"
+ ],
+ [
+  "Percentage",
+  "A part of 100",
+  "averages-and-statistics"
+ ],
+ [
+  "Percentile",
+  "A place in the sorted list",
+  "averages-and-statistics"
+ ],
+ [
+  "Budget variance",
+  "The difference from the plan",
+  "averages-and-statistics"
+ ],
+ [
+  "Variance in statistics",
+  "How far values are spread. It has nothing to do with a budget",
+  "averages-and-statistics"
+ ],
+ [
+  "Outlier",
+  "A value far away from the others. It can be a mistake, or the most interesting row",
+  "averages-and-statistics"
+ ],
+ [
+  "Statistically significant",
+  "Chance alone would rarely give such a difference. It doesn't mean “large” or “important”",
+  "averages-and-statistics"
+ ],
+ [
+  "Correlation",
+  "Two things move together. It doesn't prove that one causes the other",
+  "averages-and-statistics"
+ ]
 ];

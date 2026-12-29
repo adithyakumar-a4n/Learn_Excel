@@ -321,7 +321,7 @@ Each project has a starter workbook, results to compare and a solution. Try it y
 | 3 | [Inventory Management](Excel%20Block/51-Projects/03-Inventory-Management/README.md) | Know what to order, when, and from which supplier. | Intermediate | 22 |
 | 4 | [Retail Sales Analysis](Excel%20Block/51-Projects/04-Retail-Sales-Analysis/README.md) | Find out where the sales come from, and what changed. | Intermediate | 27 |
 | 5 | [HR Analytics](Excel%20Block/51-Projects/05-HR-Analytics/README.md) | Study a workforce: size, pay, and the people who leave. | Intermediate | 31 |
-| 6 | [Marketing Campaigns](Excel%20Block/51-Projects/06-Marketing-Campaigns/README.md) | Compare campaigns by cost, conversion and return. | Intermediate | 33 |
+| 6 | [Marketing Campaigns](Excel%20Block/51-Projects/06-Marketing-Campaigns/README.md) | Compare campaigns by cost, conversion rate and ROI. | Intermediate | 33 |
 | 7 | [Automated Data Pipeline](Excel%20Block/51-Projects/07-Automated-Data-Pipeline/README.md) | Join and clean monthly files with queries that you refresh with one click. | Advanced | 43 |
 | 8 | [Sales Intelligence](Excel%20Block/51-Projects/08-Sales-Intelligence/README.md) | Build a data model with measures that answer many questions. | Advanced | 46 |
 | 9 | [Automated Financial Report](Excel%20Block/51-Projects/09-Automated-Financial-Report/README.md) | Match two records of the same payments, and automate the report. | Advanced | 49 |
@@ -336,6 +336,7 @@ On the live site, use the menu at the top. In a downloaded copy, open these file
 |---|---|
 | Cheat sheet: formulas, keys and steps on one page | `Excel Block/cheat-sheet.html` |
 | Glossary: the words in short sentences | `Excel Block/glossary.html` |
+| Business terms: the words that you meet at work, such as attrition, churn, margin and ROI | `Excel Block/business-terms.html` |
 | Revise: search every topic, or test yourself | `Excel Block/revise.html` |
 
 ## What is in this repository
@@ -351,6 +352,7 @@ Learn_Excel/
 ├── Excel Block/                the course. Most files here are built from tools/
 │   ├── cheat-sheet.html
 │   ├── glossary.html
+│   ├── business-terms.html     words from work, and how to keep them apart
 │   ├── revise.html             search and test questions
 │   ├── CURRICULUM.md           every topic, and where it is taught
 │   ├── 18-Lookups/             one folder for each lesson

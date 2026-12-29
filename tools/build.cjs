@@ -580,12 +580,15 @@ ${projects.filter((project) => project.ready).map((project) => `            <li>
 
 // Cheat sheet, glossary and revision
 current = "";
-for (const [file, title, about] of [["cheat-sheet", "Cheat sheet", "The formulas, keys and steps of the course on one page."], ["glossary", "Glossary", "The words of Excel and data analysis in short sentences."]]) {
+for (const [file, title, about] of [["cheat-sheet", "Cheat sheet", "The formulas, keys and steps of the course on one page."], ["glossary", "Glossary", "The words of Excel and data analysis in short sentences."], ["business-terms", "Business terms", "The words that you meet at work: what they mean, how to calculate them, and what they are often mixed up with."]]) {
     if (!fs.existsSync(path.join(content, `${file}.md`))) continue;
     const { intro, sections } = read(`${file}.md`, "");
-    write(`${file}.html`, shell({ title, about, up: "", here: `${file}.html`, main: `        <h1>${title}</h1>\n        <p class="lead">${about}</p>\n${tidy(intro)}\n\n${contents(sections)}\n\n${sectionsOf(sections)}` }));
+    if (file === "business-terms") for (const section of sections) section.html = section.html.replace(/<table>(?=(?:(?!<\/tr>).)*(?:Calculation or example|Say instead))/gs, '<table class="terms">');
+    write(`${file}.html`, shell({ title, about, up: "", here: `${file}.html`, main: `        <h1>${title}</h1>\n        <p class="lead">${about}</p>\n${tidy(intro)}\n\n${file === "business-terms" ? contents(sections).replace("<details", "<details open") : contents(sections)}\n\n${sectionsOf(sections)}` }));
 }
-write("js/revise-data.js", `// Made by tools/build.cjs from the lessons.\nglobalThis.TOPICS = ${JSON.stringify(topics, null, 1)};\n`);
+// The business terms for the search: name, meaning and section
+const terms = read("business-terms.md", "").sections.filter(({ html }) => html.includes("Calculation or example")).flatMap(({ id, html }) => [...html.matchAll(/<tr>\s*<td>(.*?)<\/td>\s*<td>(.*?)<\/td>/gs)].map(([, name, meaning]) => [plain(name), plain(meaning), id]));
+write("js/revise-data.js", `// Made by tools/build.cjs from the lessons.\nglobalThis.TOPICS = ${JSON.stringify(topics, null, 1)};\nglobalThis.TERMS = ${JSON.stringify(terms, null, 1)};\n`);
 write("revise.html", shell({
     title: "Revise", about: "Find a topic, or test yourself with questions from the lessons.", up: "", here: "revise.html", scripts: ["revise-data", "revise"],
     main: `        <h1>Revise</h1>
@@ -596,13 +599,14 @@ write("revise.html", shell({
             <ul>
                 <li><a href="cheat-sheet.html">Cheat sheet</a>: formulas, keys and steps on one page</li>
                 <li><a href="glossary.html">Glossary</a>: the words in short sentences</li>
+                <li><a href="business-terms.html">Business terms</a>: rates, profit, customers, stock and other words from work</li>
                 <li><a href="../index.html#lessons">Lessons</a>: each one ends with a quiz and a recap</li>
             </ul>
         </noscript>
         <section>
             <h2 id="find">Find a topic</h2>
             <p><label for="search">Search for a function, a word or a task</label></p>
-            <p><input type="search" id="search" placeholder="XLOOKUP, dates, chart" autocomplete="off"></p>
+            <p><input type="search" id="search" placeholder="XLOOKUP, dates, churn rate" autocomplete="off"></p>
             <p id="found" class="label" role="status"></p>
             <div id="results"></div>
         </section>
@@ -714,6 +718,7 @@ ${checkpoints.map(({ title, folder, tasks, after }) => `- [${title}](${folder}/R
 
 - [Cheat sheet](cheat-sheet.html): formulas, keys and steps on one page
 - [Glossary](glossary.html): the words in short sentences
+- [Business terms](business-terms.html): the words that you meet at work, and how to keep them apart
 - [Revise](revise.html): find a topic, or test yourself
 - [Curriculum](CURRICULUM.md): every topic, and where it is taught
 `);

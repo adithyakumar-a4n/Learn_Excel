@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The words that you meet at work: what they mean, how to calculate them, and what they are often mixed up with.">
+    <title>Business terms | Learn Excel</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/lesson.css">
+    <link rel="stylesheet" href="css/sheet.css">
+    <link rel="stylesheet" href="css/dark-lesson.css">
+    <script src="js/theme.js"></script>
+    <script src="js/progress.js" defer></script>
+    <script src="js/engine.js" defer></script>
+    <script src="js/functions.js" defer></script>
+    <script src="js/help.js" defer></script>
+    <script src="js/sheet.js" defer></script>
+    <script src="js/extras.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/pivot.js" defer></script>
+    <script src="js/query.js" defer></script>
+    <script src="js/code.js" defer></script>
+    <script src="js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn Excel</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="51-Projects/index.html">Projects</a>
+            <a href="cheat-sheet.html">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <noscript><p class="needs"><strong>JavaScript is off.</strong> You can read this page, but the sheets show only their values. Turn JavaScript on to calculate, use the buttons and check your answers.</p></noscript>
+        <h1>Business terms</h1>
+        <p class="lead">The words that you meet at work: what they mean, how to calculate them, and what they are often mixed up with.</p>
+            <p>You don't need to learn this page by heart. Look up a word when you meet it in a project, a report, a job advert or an interview.</p>
+            <p>Companies don't always calculate the same word in the same way. This page gives the usual calculation and says where others are common. At work, always ask: <strong>“How do we calculate this here?”</strong></p>
+
+        <details open class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#before-you-trust-a-number">Before you trust a number</a></li>
+                <li><a href="#sales-and-profit">Sales and profit</a></li>
+                <li><a href="#customers-and-marketing">Customers and marketing</a></li>
+                <li><a href="#employees">Employees</a></li>
+                <li><a href="#stock-delivery-and-quality">Stock, delivery and quality</a></li>
+                <li><a href="#accounting-and-cash">Accounting and cash</a></li>
+                <li><a href="#projects-and-service">Projects and service</a></li>
+                <li><a href="#averages-and-statistics">Averages and statistics</a></li>
+                <li><a href="#one-word-several-meanings">One word, several meanings</a></li>
+                <li><a href="#how-to-write-it-in-a-report">How to write it in a report</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="before-you-trust-a-number">Before you trust a number</h2>
+            <p>Ask four questions about each rate:</p>
+            <ol>
+            <li><strong>What is on top?</strong> For example: returned orders, or returned pieces?</li>
+            <li><strong>What is below?</strong> All orders, or only the delivered ones?</li>
+            <li><strong>Which period?</strong> A month, a year, or since the beginning?</li>
+            <li><strong>What is left out?</strong> For example: cancelled orders and tests.</li>
+            </ol>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Count</td><td>How many there are</td><td>16 returned orders</td></tr>
+            <tr><td>Amount</td><td>How much money it is</td><td>₹4,800 of returned orders</td></tr>
+            <tr><td>Share</td><td>A part of a whole, usually in percent</td><td>snacks ÷ all sales</td></tr>
+            <tr><td>Rate</td><td>How often something happens, compared with how often it could happen</td><td>returned orders ÷ all orders</td></tr>
+            <tr><td>Ratio</td><td>One number compared with another. It doesn't have to be a part of it</td><td>3 guests for each table</td></tr>
+            <tr><td>Growth rate</td><td>The change compared with the start</td><td>(new − old) ÷ old</td></tr>
+            <tr><td>Percentage point</td><td>The plain difference between two percentages</td><td>from 10% to 12% = 2 percentage points</td></tr>
+            <tr><td>Index</td><td>Every value compared with a start value of 100</td><td>value ÷ first value × 100</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="xl" data-tools="steps" data-start="D3">
+            <figcaption>Most often, or the highest rate?</figcaption>
+            <div class="scroll">
+            <table data-name="Returns">
+            <tr><th>Item</th><th>Orders</th><th>Returned</th><th>Return rate</th></tr>
+            <tr><td>Tea</td><td>400</td><td>20</td><td data-input="=C2/B2" data-format="0.0%">5.0%</td></tr>
+            <tr><td>Sandwich</td><td>75</td><td>16</td><td data-input="=C3/B3" data-format="0.0%">21.3%</td></tr>
+            <tr><td>Cake</td><td>150</td><td>6</td><td data-input="=C4/B4" data-format="0.0%">4.0%</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"More tea is sold","set":{"B2":"800","C2":"40"},"select":"D2","note":"Twice as many cups of tea come back, but the rate stays the same."},{"label":"Only 4 orders","set":{"B3":"4","C3":"1"},"select":"D3","note":"One order out of four is 25%. With so few orders, a rate says almost nothing."}]}</script>
+            </figure>
+            <p>Tea has the <strong>most returns</strong>: 20 orders. Sandwiches have the <strong>highest return rate</strong>: 21.3%. Both sentences are true, but they answer different questions.</p>
+            <div class="choice">
+            <p>The return rate rises from 4% to 6%. Which sentence is right?</p>
+            <ul>
+            <li>It rose by 2% <span class="why">That would be from 4% to 4.08%.</span></li>
+            <li data-right>It rose by 2 percentage points <span class="why">(right) You can also say: it rose by 50%, because 2 is half of 4.</span></li>
+            <li>2% more orders came back <span class="why">The rate doesn't tell you how many orders there were.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="sales-and-profit">Sales and profit</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Revenue</td><td>The money earned by selling, before any cost. This course calls it <strong>income</strong>. Tax that you only pass on, such as GST, is not part of it</td><td>price × quantity</td></tr>
+            <tr><td>Units sold</td><td>The number of pieces, not the money</td><td>1,200 cups of tea</td></tr>
+            <tr><td>Orders</td><td>The number of purchases. One order can hold many pieces</td><td>600 orders</td></tr>
+            <tr><td>Gross sales</td><td>All sales before anything is taken off</td><td></td></tr>
+            <tr><td>Net sales</td><td>What is left of the gross sales</td><td>gross sales − returns − discounts</td></tr>
+            <tr><td>Average order value (AOV)</td><td>What one order brings</td><td>revenue ÷ orders</td></tr>
+            <tr><td>Cost of goods sold (COGS)</td><td>What the sold goods cost you</td><td>ingredients of the sold cakes</td></tr>
+            <tr><td>Gross profit</td><td>What is left after the goods</td><td>revenue − cost of goods sold</td></tr>
+            <tr><td>Operating expenses</td><td>Costs of running the business</td><td>rent, wages, advertising</td></tr>
+            <tr><td>Operating profit</td><td>What the business itself earns</td><td>gross profit − operating expenses</td></tr>
+            <tr><td>EBITDA</td><td>Profit before interest, tax, depreciation and amortisation</td><td>operating profit + depreciation + amortisation</td></tr>
+            <tr><td>Net profit</td><td>What is left after all costs, interest and tax</td><td></td></tr>
+            <tr><td>Gross margin</td><td>Gross profit as a share of the revenue</td><td>gross profit ÷ revenue</td></tr>
+            <tr><td>Net margin</td><td>Net profit as a share of the revenue</td><td>net profit ÷ revenue</td></tr>
+            <tr><td>Markup</td><td>Profit compared with the <strong>cost</strong>, not with the price</td><td>(price − cost) ÷ cost</td></tr>
+            <tr><td>Market share</td><td>Your part of all sales in the market</td><td>own sales ÷ sales of the whole market</td></tr>
+            <tr><td>YoY and MoM</td><td>Year over year, and month over month</td><td>May 2026 compared with May 2025, or with April 2026</td></tr>
+            <tr><td>YTD</td><td>Year to date: from the first day of the year until today</td><td></td></tr>
+            <tr><td>Target, budget, forecast</td><td>What you want, what you plan to spend and earn, and what you now expect</td><td></td></tr>
+            <tr><td>Target reached</td><td>How much of the target is done</td><td>actual ÷ target</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="xl" data-tools="steps" data-start="B4">
+            <figcaption>Margin or markup?</figcaption>
+            <div class="scroll">
+            <table data-name="Cake">
+            <tr><th>Measure</th><th>Value</th></tr>
+            <tr><td>Price</td><td data-input="100" data-format="₹#,##0">₹100</td></tr>
+            <tr><td>Cost</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Gross profit</td><td data-input="=B2-B3" data-format="₹#,##0">₹40</td></tr>
+            <tr><td>Margin: profit ÷ price</td><td data-input="=B4/B2" data-format="0.0%">40.0%</td></tr>
+            <tr><td>Markup: profit ÷ cost</td><td data-input="=B4/B3" data-format="0.0%">66.7%</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"The markup is 100%","set":{"B3":"50"},"select":"B5","note":"You doubled the cost, but the margin is only 50%."},{"label":"Sold below cost","set":{"B3":"120"},"select":"B4","note":"Now both are negative."}]}</script>
+            </figure>
+            <p><strong>Easily mixed up</strong></p>
+            <ul>
+            <li><strong>Revenue and profit:</strong> a shop can sell more and still earn less.</li>
+            <li><strong>“Best-selling item”:</strong> by pieces or by money? The cheapest item often wins by pieces, and an expensive one by money. Say which one you mean.</li>
+            <li><strong>“Margin” alone:</strong> ask if it is the gross or the net margin.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="customers-and-marketing">Customers and marketing</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Impressions</td><td>How often an ad was shown. One person can count many times</td><td>50,000</td></tr>
+            <tr><td>Reach</td><td>How many different people saw it</td><td>18,000 people</td></tr>
+            <tr><td>Click rate (CTR)</td><td>The share of impressions with a click</td><td>clicks ÷ impressions</td></tr>
+            <tr><td>Conversion rate</td><td>The share of clicks or visits that end with the goal, such as an order</td><td>orders ÷ clicks, or orders ÷ visits</td></tr>
+            <tr><td>Bounce rate</td><td>The share of visits that ended without real interest. Google Analytics counts a visit that was shorter than 10 seconds, with only one page and no important action</td><td>such visits ÷ all visits</td></tr>
+            <tr><td>Cost per click (CPC)</td><td>What one click costs</td><td>advertising ÷ clicks</td></tr>
+            <tr><td>Cost per order (CPA)</td><td>What one order costs in advertising</td><td>advertising ÷ orders</td></tr>
+            <tr><td>Customer acquisition cost (CAC)</td><td>What one <strong>new</strong> customer costs, with all marketing and selling costs</td><td>marketing and selling costs ÷ new customers</td></tr>
+            <tr><td>ROAS</td><td>Return on ad spend: the <strong>revenue</strong> for each rupee of advertising</td><td>revenue from ads ÷ advertising</td></tr>
+            <tr><td>ROI</td><td>Return on investment: the <strong>profit</strong> for each rupee spent</td><td>(gain − cost) ÷ cost</td></tr>
+            <tr><td>Lead</td><td>A person who showed interest and could become a customer</td><td>left a phone number</td></tr>
+            <tr><td>Cart abandonment rate</td><td>The share of started baskets that are never paid</td><td>unpaid baskets ÷ all baskets</td></tr>
+            <tr><td>Customer retention rate</td><td>The share of customers from the start who are still there at the end. New ones don't count</td><td>customers from the start who stayed ÷ customers at the start</td></tr>
+            <tr><td>Churn rate</td><td>The share of customers from the start who left</td><td>customers from the start who left ÷ customers at the start</td></tr>
+            <tr><td>Repeat purchase rate</td><td>The share of customers who bought more than once</td><td>customers with 2 or more orders ÷ all customers</td></tr>
+            <tr><td>Average revenue per user (ARPU)</td><td>What one customer brings in a period</td><td>revenue ÷ customers</td></tr>
+            <tr><td>Customer lifetime value (CLV)</td><td>What a customer brings in the whole time. Careful companies count the profit, not the revenue</td><td>gross profit per order × orders per year × years</td></tr>
+            <tr><td>MRR and ARR</td><td>Revenue from subscriptions that repeats each month, or each year</td><td>200 customers × ₹500 = MRR of ₹1,00,000</td></tr>
+            <tr><td>CSAT</td><td>The share of satisfied answers in a survey</td><td>answers 4 and 5 ÷ all answers</td></tr>
+            <tr><td>NPS</td><td>Would people recommend you, from 0 to 10? The result lies between −100 and 100 and is <strong>not</strong> a percentage of happy customers</td><td>% with 9 or 10 − % with 0 to 6</td></tr>
+            <tr><td>Cohort</td><td>A group that began at the same time, followed over the months</td><td>everybody who first bought in January</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Easily mixed up</strong></p>
+            <ul>
+            <li><strong>ROAS and ROI:</strong> an ad costs ₹1,000 and brings ₹3,000 of revenue. The ROAS is 3. If the goods cost ₹1,800, only ₹200 is left after goods and advertising, so the ROI is 20%.</li>
+            <li><strong>Cost per order and CAC:</strong> an old customer who orders again counts in the first one, but not in the second.</li>
+            <li><strong>Conversion rate:</strong> per click, per visit and per visitor give three different numbers.</li>
+            <li><strong>Churn and retention:</strong> together they are 100%, if both follow the same customers over the same period.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="employees">Employees</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Headcount</td><td>The number of people</td><td>12 people</td></tr>
+            <tr><td>FTE</td><td>Full-time equivalent: working hours as full-time jobs</td><td>two half-time people = 1 FTE</td></tr>
+            <tr><td>Attrition rate</td><td>The share of employees who left in a period</td><td>people who left ÷ average number of employees</td></tr>
+            <tr><td>Employee turnover rate</td><td>In many companies the same number as attrition. Others separate them: <strong>turnover</strong> counts everybody who left, and <strong>attrition</strong> only the jobs that were not filled again</td><td>people who left ÷ average number of employees</td></tr>
+            <tr><td>Voluntary and involuntary</td><td>The person decided to leave, or the company decided</td><td>a new job, or a dismissal</td></tr>
+            <tr><td>Employee retention rate</td><td>The share of people from the start who are still there</td><td>people from the start who stayed ÷ people at the start</td></tr>
+            <tr><td>Absence rate</td><td>The share of planned working days that were missed</td><td>missed days ÷ planned days</td></tr>
+            <tr><td>Attendance rate</td><td>The share of planned days that were attended</td><td>attended days ÷ planned days</td></tr>
+            <tr><td>Vacancy rate</td><td>The share of jobs with nobody in them</td><td>open jobs ÷ all jobs</td></tr>
+            <tr><td>Time to fill</td><td>From the start of the search for a job until somebody accepts</td><td>45 days</td></tr>
+            <tr><td>Time to hire</td><td>From the first contact with this person until they accept</td><td>20 days</td></tr>
+            <tr><td>Offer acceptance rate</td><td>The share of job offers that were accepted</td><td>accepted offers ÷ offers</td></tr>
+            <tr><td>CTC</td><td>Cost to company: everything the employer pays for a person in a year</td><td>salary, bonus and contributions</td></tr>
+            <tr><td>Gross salary</td><td>The salary before tax and other deductions</td><td></td></tr>
+            <tr><td>Net salary</td><td>What arrives in the bank account, also called take-home pay</td><td>gross salary − deductions</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="xl" data-tools="steps" data-start="B7">
+            <figcaption>Attrition and retention don't add up to 100%</figcaption>
+            <div class="scroll">
+            <table data-name="Team">
+            <tr><th>Measure</th><th>Value</th></tr>
+            <tr><td>People on 1 January</td><td>50</td></tr>
+            <tr><td>Left, and were there on 1 January</td><td>5</td></tr>
+            <tr><td>Left, but joined during the year</td><td>2</td></tr>
+            <tr><td>People on 31 December</td><td>53</td></tr>
+            <tr><td></td><td></td></tr>
+            <tr><td>Attrition rate</td><td data-input="=(B3+B4)/AVERAGE(B2,B5)" data-format="0.0%">13.6%</td></tr>
+            <tr><td>Retention rate</td><td data-input="=(B2-B3)/B2" data-format="0.0%">90.0%</td></tr>
+            <tr><td>Together</td><td data-input="=B7+B8" data-format="0.0%">103.6%</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"No new people left","set":{"B4":"0","B5":"55"},"select":"B7","note":"Even now the sum is not 100%, because the attrition rate divides by the average."}]}</script>
+            </figure>
+            <p><strong>Easily mixed up</strong></p>
+            <ul>
+            <li><strong>Attrition and churn:</strong> employees leave, so it is attrition. Customers leave, so it is churn. Some people use both words for both, so name the group: “customer churn rate”.</li>
+            <li><strong>Attrition rate and share of a group:</strong> “30% of the people with a low rating have left since 2020” is a share over several years. It is not a yearly attrition rate.</li>
+            <li><strong>CTC and take-home pay:</strong> the second one is much lower. Ask which one a salary list shows.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="stock-delivery-and-quality">Stock, delivery and quality</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Stock on hand</td><td>What lies in the store now</td><td>opening stock + in − out</td></tr>
+            <tr><td>Average stock</td><td>The usual level in a period</td><td>(stock at the start + stock at the end) ÷ 2</td></tr>
+            <tr><td>Stock turnover</td><td>How often the stock is sold in a year</td><td>cost of goods sold ÷ average stock</td></tr>
+            <tr><td>Days in stock</td><td>How long goods lie there on average</td><td>365 ÷ stock turnover</td></tr>
+            <tr><td>Days left (days of supply)</td><td>How long the stock lasts from today</td><td>stock now ÷ used per day</td></tr>
+            <tr><td>Lead time</td><td>From the order until the goods arrive</td><td>10 days</td></tr>
+            <tr><td>Safety stock</td><td>Extra stock for late deliveries and busy days</td><td>use of 3 spare days</td></tr>
+            <tr><td>Reorder point</td><td>The stock level at which you must order again</td><td>used per day × lead time + safety stock</td></tr>
+            <tr><td>Stockout</td><td>Nothing is left when somebody wants it</td><td></td></tr>
+            <tr><td>Fill rate</td><td>The share of what was ordered that you could deliver at once from stock</td><td>delivered pieces ÷ ordered pieces</td></tr>
+            <tr><td>On-time delivery rate</td><td>The share of deliveries that came by the promised time</td><td>deliveries on time ÷ all deliveries</td></tr>
+            <tr><td>OTIF</td><td>On time <strong>and</strong> in full</td><td>orders that were both ÷ all orders</td></tr>
+            <tr><td>Cancellation rate</td><td>The share of orders that were stopped before delivery</td><td>cancelled orders ÷ all orders</td></tr>
+            <tr><td>Return rate</td><td>The share of sold goods that came back</td><td>returned orders ÷ all orders, or returned pieces ÷ sold pieces</td></tr>
+            <tr><td>Refund rate</td><td>The share of orders where money was paid back. The goods don't have to come back</td><td>refunded orders ÷ all orders</td></tr>
+            <tr><td>Defect rate</td><td>The share of checked pieces with a fault</td><td>faulty pieces ÷ checked pieces</td></tr>
+            <tr><td>Shrinkage</td><td>Stock that is missing: stolen, broken or never written down</td><td>stock in the books − counted stock</td></tr>
+            <tr><td>Throughput</td><td>How much is finished in a period</td><td>40 orders per hour</td></tr>
+            <tr><td>Capacity use</td><td>How much of the possible work is done</td><td>used hours ÷ possible hours</td></tr>
+            <tr><td>Backlog</td><td>Work that has arrived and isn't finished</td><td>25 open orders</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Easily mixed up</strong></p>
+            <ul>
+            <li><strong>Return, refund and cancellation:</strong> a cancelled order was never delivered. A returned order was delivered and came back. A refund is about the money, and can happen with both.</li>
+            <li><strong>Return rate by orders or by pieces:</strong> somebody orders ten cakes and gives one back. That is one returned order out of one, but only one piece out of ten.</li>
+            <li><strong>Stock turnover and employee turnover:</strong> the first one counts how often goods are sold, the second one how many people leave.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="accounting-and-cash">Accounting and cash</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Asset</td><td>Something the business owns or will receive</td><td>cash, stock, an oven</td></tr>
+            <tr><td>Liability</td><td>Something the business must pay</td><td>a loan, open bills</td></tr>
+            <tr><td>Equity</td><td>What would belong to the owners after all debts</td><td>assets − liabilities</td></tr>
+            <tr><td>Invoice</td><td>A bill: it asks for money</td><td></td></tr>
+            <tr><td>Receipt</td><td>A proof that money was paid</td><td></td></tr>
+            <tr><td>Accounts receivable</td><td>Money that customers still owe you</td><td></td></tr>
+            <tr><td>Accounts payable</td><td>Money that you still owe suppliers</td><td></td></tr>
+            <tr><td>Open</td><td>Not paid yet. The date for paying may still be in the future</td><td></td></tr>
+            <tr><td>Overdue</td><td>Not paid, and the date for paying has passed</td><td>due on 30 June, and today is 5 July</td></tr>
+            <tr><td>DSO</td><td>Days sales outstanding: how long customers take to pay</td><td>receivables ÷ revenue × days in the period</td></tr>
+            <tr><td>Cash flow</td><td>The money that really came in and went out</td><td>money in − money out</td></tr>
+            <tr><td>Working capital</td><td>The money for daily business</td><td>assets of the next 12 months − debts of the next 12 months</td></tr>
+            <tr><td>Current ratio</td><td>Can the bills of the next 12 months be paid?</td><td>the same two numbers, divided</td></tr>
+            <tr><td>Fixed cost</td><td>Stays the same when you sell more</td><td>rent</td></tr>
+            <tr><td>Variable cost</td><td>Grows with each piece</td><td>milk</td></tr>
+            <tr><td>Contribution</td><td>What one piece pays towards the fixed costs</td><td>price − variable cost</td></tr>
+            <tr><td>Break-even point</td><td>The quantity where the profit is 0</td><td>fixed costs ÷ contribution</td></tr>
+            <tr><td>CapEx</td><td>Money for things that last for years</td><td>a new oven</td></tr>
+            <tr><td>OpEx</td><td>Money for daily running costs</td><td>electricity</td></tr>
+            <tr><td>Depreciation</td><td>The cost of a lasting thing, spread over the years of its use</td><td>oven of ₹50,000 for 5 years = ₹10,000 a year</td></tr>
+            <tr><td>CAGR</td><td>The steady yearly growth that leads from the first to the last value</td><td>(last ÷ first)^(1 ÷ years) − 1</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Easily mixed up</strong></p>
+            <ul>
+            <li><strong>Profit and cash:</strong> you sell today, and the customer pays in 60 days. The profit is there now, but the cash is not.</li>
+            <li><strong>Open and overdue:</strong> every overdue invoice is open, but not every open invoice is overdue.</li>
+            <li><strong>CAGR and average growth:</strong> a value rises by 50% and then falls by 50%. The average growth is 0%, but a quarter of the value is gone. The CAGR shows the loss: −13.4% a year.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="projects-and-service">Projects and service</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Milestone</td><td>An important point in the plan</td><td>the kitchen is finished</td></tr>
+            <tr><td>Baseline</td><td>The first agreed plan, kept to compare with</td><td></td></tr>
+            <tr><td>Effort</td><td>The working time</td><td>2 people × 3 days = 6 days of work</td></tr>
+            <tr><td>Duration</td><td>The time from start to end</td><td>3 days</td></tr>
+            <tr><td>Risk</td><td>Something that <strong>could</strong> go wrong</td><td>the oven may arrive late</td></tr>
+            <tr><td>Issue</td><td>Something that <strong>has</strong> gone wrong</td><td>the oven is late</td></tr>
+            <tr><td>Earned value</td><td>What the finished work is worth, according to the budget. See <a href="33-Business-Metrics/index.html">Business Metrics</a></td><td>budget × finished share</td></tr>
+            <tr><td>SLA</td><td>Service level agreement: the promised service</td><td>an answer within 4 hours</td></tr>
+            <tr><td>First response time</td><td>From the question to the first answer</td><td>2 hours</td></tr>
+            <tr><td>Resolution time</td><td>From the question to the solution</td><td>2 days</td></tr>
+            <tr><td>Uptime</td><td>The share of time that a system works</td><td>99.9% = about 43 minutes off in a month</td></tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="averages-and-statistics">Averages and statistics</h2>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Calculation or example</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Average</td><td>The total divided by the number of values. One huge value can move it a lot</td><td><code>AVERAGE</code></td></tr>
+            <tr><td>Median</td><td>The value in the middle of the sorted list</td><td><code>MEDIAN</code></td></tr>
+            <tr><td>Weighted average</td><td>An average where large groups count more</td><td>total profit ÷ total revenue</td></tr>
+            <tr><td>Percentage</td><td>A part of 100</td><td>80% of the answers are right</td></tr>
+            <tr><td>Percentile</td><td>A place in the sorted list</td><td>80th percentile: about 80% of the people have less</td></tr>
+            <tr><td>Budget variance</td><td>The difference from the plan</td><td>actual − budget</td></tr>
+            <tr><td>Variance in statistics</td><td>How far values are spread. It has nothing to do with a budget</td><td><code>VAR.S</code></td></tr>
+            <tr><td>Outlier</td><td>A value far away from the others. It can be a mistake, or the most interesting row</td><td></td></tr>
+            <tr><td>Statistically significant</td><td>Chance alone would rarely give such a difference. It doesn't mean “large” or “important”</td><td>see <a href="29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></td></tr>
+            <tr><td>Correlation</td><td>Two things move together. It doesn't prove that one causes the other</td><td><code>CORREL</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="one-word-several-meanings">One word, several meanings</h2>
+            <p>These words cause the most misunderstandings at work. Say the longer name.</p>
+            <div class="scroll">
+            <table class="terms">
+            <thead>
+            <tr><th scope="col">Word</th><th scope="col">It can mean</th><th scope="col">Say instead</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Turnover</td><td>Revenue (in British and Indian English), leaving employees, or how fast stock is sold</td><td>revenue, employee turnover, stock turnover</td></tr>
+            <tr><td>Return</td><td>Goods that come back, or the gain from an investment</td><td>return rate, ROI</td></tr>
+            <tr><td>Sales</td><td>The money, the pieces or the number of orders</td><td>revenue, units sold, orders</td></tr>
+            <tr><td>Income</td><td>Revenue, net profit or a person's salary. In this course: revenue</td><td>revenue, net profit, salary</td></tr>
+            <tr><td>Margin</td><td>Gross, operating or net margin, or even the profit in rupees</td><td>gross margin in percent</td></tr>
+            <tr><td>Variance</td><td>Difference from the budget, or spread of values</td><td>budget variance, statistical variance</td></tr>
+            <tr><td>Discount rate</td><td>How much a price is reduced, or the interest rate that turns future money into today's value</td><td>price discount, rate for the present value</td></tr>
+            <tr><td>Retention</td><td>Customers or employees who stay</td><td>customer retention, employee retention</td></tr>
+            <tr><td>Active customer</td><td>Logged in, or bought something? In the last 30 days, or in a year?</td><td>customers with an order in the last 30 days</td></tr>
+            <tr><td>Year</td><td>The calendar year, or the financial year. In India it runs from April to March</td><td>FY 2026–27</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <div class="choice">
+            <p>A report says: “Turnover rose by 8%.” What do you do?</p>
+            <ul>
+            <li>Congratulate the sales team <span class="why">Perhaps more employees left.</span></li>
+            <li>Warn the HR department <span class="why">Perhaps the revenue rose.</span></li>
+            <li data-right>Ask which turnover is meant, and how it is calculated <span class="why">(right) One word, three meanings. The question takes ten seconds.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="how-to-write-it-in-a-report">How to write it in a report</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Not so clear</th><th scope="col">Clear</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Sandwiches are returned most often</td><td>Sandwiches have the highest return rate: 16 of 75 orders (21.3%)</td></tr>
+            <tr><td>Tea is our best item</td><td>Tea sells the most pieces: 1,200 cups in 2026</td></tr>
+            <tr><td>Delivery loses the most people</td><td>Delivery has the highest attrition rate in 2026</td></tr>
+            <tr><td>Sales are up 20%</td><td>Revenue in 2026 is 20% higher than in 2025</td></tr>
+            <tr><td>The rate fell by 2%</td><td>The rate fell by 2 percentage points, from 10% to 8%</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A good sentence names the measure, the period and the number behind a rate.</p>
+        </section>
+        <p class="limits">The sheets on this page are for practice. They know 178 functions, not all of Excel.</p>
+    </main>
+</body>
+</html>

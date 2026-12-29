@@ -1,7 +1,7 @@
 // The revision page: search the topics of all lessons, or answer ten questions.
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
-    const TOPICS = globalThis.TOPICS;
+    const { TOPICS, TERMS } = globalThis;
     const make = (tag, props = {}, ...children) => {
         const element = Object.assign(document.createElement(tag), props);
         element.append(...children);
@@ -24,7 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const fits = words.every((word) => all.includes(word) || sections.some(([title]) => title.toLowerCase().includes(word)));
             return { topic, sections, score, fits };
         }).filter(({ fits }) => fits).sort((a, b) => b.score - a.score);
-        found.textContent = list.length ? `${list.length} ${list.length === 1 ? "lesson" : "lessons"}` : "Nothing found. Try a shorter word.";
+        const terms = TERMS.filter(([name]) => words.every((word) => name.toLowerCase().includes(word)));
+        const count = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
+        found.textContent = [terms.length && count(terms.length, "business term"), list.length && count(list.length, "lesson")].filter(Boolean).join(", ") || "Nothing found. Try a shorter word.";
+        if (terms.length) results.append(make("article", { className: "result" },
+            make("h3", {}, make("a", { href: `business-terms.html#${terms[0][2]}`, textContent: "Business terms" })),
+            make("ul", {}, ...terms.slice(0, 6).map(([name, meaning, id]) => make("li", {}, make("a", { href: `business-terms.html#${id}`, textContent: name }), `: ${meaning}`)))));
         for (const { topic, sections } of list) {
             const box = make("article", { className: "result" },
                 make("h3", {}, make("a", { href: topic.href, textContent: `${topic.lesson}. ${topic.title}` })));

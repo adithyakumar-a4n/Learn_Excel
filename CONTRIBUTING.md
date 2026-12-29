@@ -47,7 +47,7 @@ These are especially useful:
 | The text, sheets and tasks of a lesson | `tools/content/lessons/NN.md` |
 | A project | `tools/content/projects/NN.md` |
 | A checkpoint or the interview practice | `tools/content/checkpoints/N.md`, `tools/content/interview.md` |
-| The cheat sheet or the glossary | `tools/content/cheat-sheet.md`, `tools/content/glossary.md` |
+| The cheat sheet, the glossary or the business terms | `tools/content/cheat-sheet.md`, `tools/content/glossary.md`, `tools/content/business-terms.md` |
 | A quote on the home page | `tools/content/quotes.txt`, always with its source |
 | Titles, parts and goals | `tools/course.cjs` |
 | The home page | `tools/home.cjs` |

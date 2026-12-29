@@ -38,6 +38,10 @@
 :where([data-theme="dark"]) .cards .good { color: #75bc8a; }
 :where([data-theme="dark"]) .cards .bad { color: #d67063; }
 :where([data-theme="dark"]) blockquote { border-left: 4px solid #45a466; background: #181f1a; }
+@media (max-width: 40rem) {
+:where([data-theme="dark"]) .terms tr { border-bottom: 1px solid #2c343d; }
+:where([data-theme="dark"]) .terms td { border: 0; }
+}
 :where([data-theme="dark"]) .xl-box { color: #cee4d6; background: #131714; border: 1px solid #74849c; }
 :where([data-theme="dark"]) .xl-bar { border-bottom: 1px solid #2c343d; }
 :where([data-theme="dark"]) .xl-name { color: inherit; background: none; border: 0; border-right: 1px solid #2c343d; }

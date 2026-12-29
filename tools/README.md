@@ -42,7 +42,7 @@ The commands marked with * also need PowerShell 7 and Excel for Windows, signed 
 | `content/projects/NN.md` | A project |
 | `content/checkpoints/N.md` | The checkpoint after a part |
 | `content/interview.md` | The interview practice |
-| `content/cheat-sheet.md`, `content/glossary.md` | The pages with the same names |
+| `content/cheat-sheet.md`, `content/glossary.md`, `content/business-terms.md` | The pages with the same names |
 | `content/quotes.txt` | The quotes on the home page, each with its source |
 | `course.cjs` | Titles, parts, versions, goals and the order of the projects |
 | `data.cjs` | Larger tables that several lessons use |
