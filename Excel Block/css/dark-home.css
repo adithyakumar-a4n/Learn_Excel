@@ -1,0 +1,197 @@
+/* Built by tools/dark.cjs from the light styles. Change those, not this file. */
+@media screen {
+:where([data-theme="dark"]) .xl-box { color: #cee4d6; background: #131714; border: 1px solid #74849c; }
+:where([data-theme="dark"]) .xl-bar { border-bottom: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-name { color: inherit; background: none; border: 0; border-right: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-name:focus-visible { outline: 2px solid #45a466; }
+:where([data-theme="dark"]) .xl-bar .xl-key { color: #cee4d6; background: none; border: 0; }
+:where([data-theme="dark"]) .xl-bar .xl-key:disabled { color: #464f49; }
+:where([data-theme="dark"]) .xl-bar .xl-key:not(:disabled):hover { background: #18241d; }
+:where([data-theme="dark"]) .xl-fx { color: #96a99c; }
+:where([data-theme="dark"]) .xl-editor, :where([data-theme="dark"]) .xl-ink { color: inherit; background: #131714; border: 0; border-left: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-editor.ghost { color: #606a64; }
+:where([data-theme="dark"]) .xl .xl-ink { background: none; }
+:where([data-theme="dark"]) .xl-editor.inked { color: transparent; caret-color: #cee4d6; }
+:where([data-theme="dark"]) .xl-editor.inked::selection { color: transparent; background: #1d3c2b; }
+:where([data-theme="dark"]) .xl-editor:focus-visible { outline: 2px solid #45a466; }
+:where([data-theme="dark"]) .xl .xl-hint { color: #96a99c; background: #181d1a; border-bottom: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-hint strong { color: #75bc8a; }
+:where([data-theme="dark"]) .xl-names, :where([data-theme="dark"]) .xl .xl-tip { color: #cee4d6; background: #131714; border: 1px solid #4d5b6e; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18); }
+:where([data-theme="dark"]) .xl .xl-names li { color: #96a99c; }
+:where([data-theme="dark"]) .xl-names b { color: #cee4d6; }
+:where([data-theme="dark"]) .xl .xl-names li:hover { background: #181d1a; }
+:where([data-theme="dark"]) .xl .xl-names li[aria-selected="true"] { color: #cee4d6; background: #1c2c22; }
+:where([data-theme="dark"]) .xl-tip strong { color: #75bc8a; }
+:where([data-theme="dark"]) .xl-chip { color: var(--ref); border: 1px solid var(--ref); }
+:where([data-theme="dark"]) .xl-grid th, :where([data-theme="dark"]) .xl-grid td { border: solid #2b302c; border-width: 0 1px 1px 0; }
+:where([data-theme="dark"]) .xl-grid th { color: #96a99c; background: #1b201d; }
+:where([data-theme="dark"]) .xl-grid tbody th, :where([data-theme="dark"]) .xl-grid .xl-corner { background: #1b201d; }
+:where([data-theme="dark"]) .xl-grid td.target { background: #211b01; }
+:where([data-theme="dark"]) .xl-grid td.ref { background: color-mix(in srgb, var(--ref) 10%, #131714); }
+:where([data-theme="dark"]) .xl-grid td.selected:not(.active) { box-shadow: inset 0 0 0 60rem rgb(0 0 0 / 0.16); }
+:where([data-theme="dark"]) .xl-grid td:focus { outline: none; }
+:where([data-theme="dark"]) .xl-grid:has(td:focus-visible) + .xl-layer .selection { outline: 1px solid #a2d4b2; }
+:where([data-theme="dark"]) .xl-grid th.on { color: #75bc8a; background: #282d2a; }
+:where([data-theme="dark"]) .xl-grid thead th.on { box-shadow: inset 0 -2px #45a466; }
+:where([data-theme="dark"]) .xl-grid tbody th.on { box-shadow: inset -2px 0 #45a466; }
+:where([data-theme="dark"]) .xl-grid .xl-corner { background: linear-gradient(135deg, transparent 50%, #3e4842 50%) right 4px bottom 4px / 0.7rem 0.7rem no-repeat #1b201d; }
+:where([data-theme="dark"]) .xl-grid td.flag::before { border: 3.5px solid; border-color: #45a466 transparent transparent #45a466; }
+:where([data-theme="dark"]) .xl-frame.selection { border: 2px solid #45a466; }
+:where([data-theme="dark"]) .xl-frame.reference { border: 1px solid var(--ref); }
+:where([data-theme="dark"]) .xl-frame.edit { border-width: 2px; }
+:where([data-theme="dark"]) .xl-frame.edit::before { background: conic-gradient(var(--ref) 0 0) 0 0, conic-gradient(var(--ref) 0 0) 100% 0, conic-gradient(var(--ref) 0 0) 0 100%, conic-gradient(var(--ref) 0 0) 100% 100%; }
+:where([data-theme="dark"]) .xl-frame.spill { border: 1px solid #5f8ede; box-shadow: 0 1px 10px rgb(0 0 0 / 0.2); }
+:where([data-theme="dark"]) .xl-frame.blocked { border: 0; background: repeating-linear-gradient(90deg, #5f8ede 0 9px, transparent 9px 13px) 0 0 / 100% 1px, repeating-linear-gradient(90deg, #5f8ede 0 9px, transparent 9px 13px) 0 100% / 100% 1px, repeating-linear-gradient(#5f8ede 0 9px, transparent 9px 13px) 0 0 / 1px 100%, repeating-linear-gradient(#5f8ede 0 9px, transparent 9px 13px) 100% 0 / 1px 100%; }
+:where([data-theme="dark"]) .xl-typing { background: #131714; box-shadow: inset 0 0 0 2px #45a466; }
+:where([data-theme="dark"]) .xl-grid td.filling { background: #18241d; box-shadow: inset 0 0 0 1px #45a466; }
+:where([data-theme="dark"]) .xl-grid td.walk-seen { color: #839489; background: #1b201d; }
+:where([data-theme="dark"]) .xl-grid td.walk-now { background: #2d2200; box-shadow: inset 0 0 0 2px #cb864c; }
+:where([data-theme="dark"]) .xl-grid td.walk-found { background: #103521; box-shadow: inset 0 0 0 2px #45a466; }
+:where([data-theme="dark"]) .xl-grid td.walk-answer { background: #1f2c40; box-shadow: inset 0 0 0 2px #5d96e3; }
+:where([data-theme="dark"]) .xl-handle { background: #45a466; border: 1px solid #131714; }
+:where([data-theme="dark"]) .xl-tabs { background: #1b201d; border-top: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-tabs button { color: #cee4d6; background: none; border: 0; border-bottom: 3px solid transparent; }
+:where([data-theme="dark"]) .xl-tabs button[aria-pressed="true"] { color: #75bc8a; background: #131714; border-color: #45a466; }
+:where([data-theme="dark"]) .xl .xl-status { color: #96a99c; background: #1b201d; border-top: 1px solid #2c343d; }
+:where([data-theme="dark"]) .run button { color: #cee4d6; background: #131714; border: 1px solid #cee4d6; }
+:where([data-theme="dark"]) .run button:disabled { color: #74849c; border-color: #4d5b6e; }
+:where([data-theme="dark"]) .run button[aria-pressed="true"] { background: #18241d; }
+:where([data-theme="dark"]) .xl-task > .xl-tray > .run:not(.xl-actions) button:first-child, :where([data-theme="dark"]) .xl-walk .run button:first-child:not(:disabled) { color: #fff; background: #107c41; border-color: #107c41; }
+:where([data-theme="dark"]) .run button:focus-visible, :where([data-theme="dark"]) .xl-tabs button:focus-visible { outline: 3px solid #75bc8a; }
+:where([data-theme="dark"]) .xl-message.wrong { color: #e27978; }
+:where([data-theme="dark"]) .xl-message.right { color: #75bc8a; }
+:where([data-theme="dark"]) .xl.solved figcaption::after { color: #75bc8a; }
+:where([data-theme="dark"]) .xl-walk { background: #181d1a; border: 1px solid #203e2d; }
+:where([data-theme="dark"]) .xl-steps li { color: #96a99c; }
+:where([data-theme="dark"]) .xl-steps li.now { color: #cee4d6; background: #131714; }
+:where([data-theme="dark"]) .xl-steps code { background: none; }
+:where([data-theme="dark"]) .xl-steps mark { color: inherit; background: #2d2200; }
+:where([data-theme="dark"]) .xl-grow, :where([data-theme="dark"]) .xl-close { color: #cee4d6; background: #131714; border: 1px solid #cee4d6; }
+:where([data-theme="dark"]) .xl > .xl-grow { color: #75bc8a; border-color: #203e2d; }
+:where([data-theme="dark"]) .xl-grow:hover, :where([data-theme="dark"]) .xl-close:hover { background: #18241d; }
+:where([data-theme="dark"]) .xl-grow::before { background: conic-gradient(from 90deg at 2px 2px, transparent 90deg, currentcolor 0) 0 0 / 60% 60% no-repeat, conic-gradient(from -90deg at calc(100% - 2px) calc(100% - 2px), transparent 90deg, currentcolor 0) 100% 100% / 60% 60% no-repeat; }
+:where([data-theme="dark"]) .xl-full { background: #131714; }
+:where([data-theme="dark"]) .xl-signs button { color: #cee4d6; background: #131714; border: 0; border-right: 1px solid #2c343d; }
+:where([data-theme="dark"]) .xl-signs button:active { background: #18241d; }
+@media (pointer: coarse) {
+:where([data-theme="dark"]) .xl-full:has(.xl-editor:focus) .xl-signs { background: #131714; border-bottom: 1px solid #2c343d; }
+}
+:where([data-theme="dark"]) .xl-grid td.border { border: 1px solid #cee4d6; }
+:where([data-theme="dark"]) .xl-grid td.fill-green { background: #172b1f; }
+:where([data-theme="dark"]) .xl-grid td.fill-yellow { background: #251e00; }
+:where([data-theme="dark"]) .xl-grid td.fill-blue { background: #1c2838; }
+:where([data-theme="dark"]) .xl-grid td.fill-grey { background: #232925; }
+:where([data-theme="dark"]) .xl-grid td.fill-dark { color: #fff; background: #0b5c30; }
+:where([data-theme="dark"]) .xl-grid td.paint-green { color: #75bc8a; background: #0c3118; }
+:where([data-theme="dark"]) .xl-grid td.paint-red { color: #eb8376; background: #4b2129; }
+:where([data-theme="dark"]) .xl-grid td.paint-yellow { color: #c79357; background: #2c2200; }
+:where([data-theme="dark"]) .xl-grid td.paint-blue { color: #85b6ff; background: #1f2c40; }
+:where([data-theme="dark"]) .xl-icon { color: #96a99c; }
+:where([data-theme="dark"]) .xl-open { color: #cee4d6; background: #1b201d; border: 1px solid #4d5b6e; }
+:where([data-theme="dark"]) .xl-pick { border: 1px solid #4d5b6e; background: #1b201d; }
+:where([data-theme="dark"]) .xl-panel { background: #181d1a; border: 1px solid #203e2d; }
+:where([data-theme="dark"]) .xl-form input { color: #cee4d6; background: #131714; border: 1px solid #74849c; }
+:where([data-theme="dark"]) .xl-form > button { color: #cee4d6; background: #131714; border: 1px solid #cee4d6; }
+:where([data-theme="dark"]) .chart { background: #131714; border: 1px solid #2c343d; }
+:where([data-theme="dark"]) .chart text { fill: #96a99c; }
+:where([data-theme="dark"]) .chart text.inside { fill: #cee4d6; }
+:where([data-theme="dark"]) .chart .grid { stroke: #222824; }
+:where([data-theme="dark"]) .chart .axis { stroke: #5a685f; }
+:where([data-theme="dark"]) .chart .chart-title { color: #cee4d6; }
+:where([data-theme="dark"]) .chart .chart-legend { color: #96a99c; }
+:where([data-theme="dark"]) .chart-tip { color: #131714; background: #cee4d6; }
+:where([data-theme="dark"]) .pivot.solved figcaption::after { color: #75bc8a; }
+:where([data-theme="dark"]) .pivot-table { background: #131714; }
+:where([data-theme="dark"]) .pivot-table th, :where([data-theme="dark"]) .pivot-table td { border: 1px solid #2c343d; }
+:where([data-theme="dark"]) .pivot-table thead th, :where([data-theme="dark"]) .pivot-table .total > * { background: #18241d; }
+:where([data-theme="dark"]) .pivot-table td button { color: inherit; background: none; border: 0; }
+:where([data-theme="dark"]) .pivot-table td button[aria-pressed="true"] { outline: 2px solid #45a466; }
+:where([data-theme="dark"]) .slicer button[aria-pressed="true"] { color: #fff; background: #107c41; }
+:where([data-theme="dark"]) .walk { background: #181d1a; border: 1px solid #203e2d; }
+:where([data-theme="dark"]) .walk-code { background: #131714; border: 1px solid #2c343d; }
+:where([data-theme="dark"]) .walk-code span::before { color: #74849c; }
+:where([data-theme="dark"]) .walk-code .now { background: #2d2200; }
+:where([data-theme="dark"]) .walk-steps button { color: #cee4d6; background: #131714; border: 1px solid #4d5b6e; }
+:where([data-theme="dark"]) .walk-steps button[aria-pressed="true"] { color: #fff; background: #107c41; border-color: #107c41; }
+:where([data-theme="dark"]) .walk-state table { background: #131714; }
+:where([data-theme="dark"]) .walk .run button:first-child:not(:disabled) { color: #fff; background: #107c41; border-color: #107c41; }
+:where([data-theme="dark"]) .choice { border: 1px solid #203e2d; }
+:where([data-theme="dark"]) .choice button { color: #cee4d6; background: #131714; border: 1px solid #cee4d6; }
+:where([data-theme="dark"]) .choice .picked button { background: #18241d; }
+:where([data-theme="dark"]) .choice .why { color: #96a99c; }
+:where([data-theme="dark"]) .checkpoints { background: #181d1a; border: 1px solid #203e2d; }
+:where([data-theme="dark"]) .checkpoints label { border-bottom: 1px solid #1e2d24; }
+:where([data-theme="dark"]) .checkpoints input { border: 2px solid #4d5b6e; }
+:where([data-theme="dark"]) .checkpoints input.good { border-color: #45a466; background: #18241d; }
+:where([data-theme="dark"]) .checkpoints input.bad { border-color: #e27978; }
+:where([data-theme="dark"]) .tables > div { background: #131714; border: 1px solid #45a466; border-top-width: 5px; }
+:where([data-theme="dark"]) .query.solved figcaption::after { color: #75bc8a; }
+:where([data-theme="dark"]) .query-table table { background: #131714; }
+:where([data-theme="dark"]) .query-table th small { color: #96a99c; }
+:where([data-theme="dark"]) .query-table i { color: #74849c; }
+:where([data-theme="dark"]) .query-table .bad, :where([data-theme="dark"]) .query-table th small.bad { color: #d67063; }
+:where([data-theme="dark"]) .query-steps button { color: #cee4d6; background: #131714; border: 1px solid #4d5b6e; }
+:where([data-theme="dark"]) .query-steps button + button { border-left: 0; }
+:where([data-theme="dark"]) .query-steps button[aria-pressed="true"] { color: #fff; background: #107c41; border-color: #107c41; }
+:where([data-theme="dark"]) .query-steps .failed button:first-child { color: #d67063; }
+:where([data-theme="dark"]) .query-steps .failed button[aria-pressed="true"] { color: #fff; background: #b3261e; }
+:where([data-theme="dark"]) .query-code { background: #131714; border: 1px solid #2c343d; }
+:where([data-theme="dark"]) .code-text { color: #cee4d6; background: #131714; border: 1px solid #4d5b6e; }
+:where([data-theme="dark"]) .walk-code .wrong { background: #3b1f1e; }
+:where([data-theme="dark"]) .code-watch { background: #201b05; }
+:where([data-theme="dark"]) .code-log { background: #1b201d; border-left: 4px solid #45a466; }
+:where([data-theme="dark"]) select:not(.xl-pick) { color: #cee4d6; border: 1px solid #a2d4b2; background: #131714 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23107c41' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 0.8rem; }
+:where([data-theme="dark"]) select:not(.xl-pick):hover { background-color: #18241d; }
+@supports (appearance: base-select) {
+:where([data-theme="dark"]) select:not(.xl-pick) { background-image: none; }
+:where([data-theme="dark"]) select:not(.xl-pick)::picker-icon { border: solid #45a466; border-width: 0 2px 2px 0; }
+:where([data-theme="dark"]) select:not(.xl-pick)::picker(select) { color: #cee4d6; background: #131714; border: 1px solid #a2d4b2; box-shadow: 0 0.6rem 1.6rem rgb(11 61 34 / 0.22); }
+:where([data-theme="dark"]) select:not(.xl-pick) option { border-bottom: 1px solid #1d2520; }
+:where([data-theme="dark"]) select:not(.xl-pick) option:last-child { border-bottom: 0; }
+:where([data-theme="dark"]) select:not(.xl-pick) option:hover, :where([data-theme="dark"]) select:not(.xl-pick) option:focus-visible { background: #18241d; outline: none; }
+:where([data-theme="dark"]) select:not(.xl-pick) option:checked { box-shadow: inset 4px 0 #45a466; }
+:where([data-theme="dark"]) select:not(.xl-pick) option::checkmark { color: #45a466; }
+:where([data-theme="dark"]) select:not(.xl-pick) option[data-note]::after { color: #96a99c; }
+}
+
+html[data-theme="dark"] { color-scheme: dark; background: #131714; --ref1: #7fb2f5; --ref2: #ff9a9f; --ref3: #d3a5ee; --ref4: #83cf9f; --ref5: #eab068; --ref6: #6fcadb; --bar: #2d5f44; }
+/* A cell with its own colour keeps it, so its text must be dark. */
+[data-theme="dark"] .xl-grid td[style*="background-color"] { color: #13241a; }
+[data-theme="dark"] .xl-grid td.selected:not(.active) { box-shadow: inset 0 0 0 60rem rgb(255 255 255 / 0.14); }
+[data-theme="dark"] .xl-frame.spill { border-color: #6f9fea; box-shadow: 0 1px 12px rgb(0 0 0 / 0.7); }
+[data-theme="dark"] .chart [stroke="#fff"] { stroke: #131714; }
+[data-theme="dark"] .chart [stroke="#0b3d22"], [data-theme="dark"] .chart [stroke="#46574c"] { stroke: #dfe9e3; }
+[data-theme="dark"] .chart [fill="#b9dcc7"] { fill: #2d5f44; }
+[data-theme="dark"] .chart [fill="#107c41"] { fill: #35a566; }
+[data-theme="dark"] .chart [stroke="#107c41"] { stroke: #35a566; }
+[data-theme="dark"] .chart .mark:hover { filter: brightness(1.15); }
+/* The switch: a track with a knob that moves to the right in dark mode */
+.theme-button { flex: none; padding: 0.5rem; color: inherit; background: none; border: 0; cursor: pointer; }
+.theme-button .track { display: block; box-sizing: border-box; width: 3.4rem; height: 1.8rem; padding: 2px; background: var(--track); border: 2px solid var(--edge); border-radius: 1rem; }
+.theme-button .knob { display: grid; place-items: center; width: calc(1.8rem - 8px); height: calc(1.8rem - 8px); color: var(--sign); background: var(--knob); border-radius: 50%; }
+.theme-button svg { width: 72%; height: 72%; }
+.theme-button:hover .track { box-shadow: 0 0 0 3px color-mix(in srgb, var(--edge) 35%, transparent); }
+[data-theme="dark"] .theme-button .knob { transform: translateX(1.6rem); }
+html:not([data-theme="dark"]) .theme-button .moon, [data-theme="dark"] .theme-button .sun { display: none; }
+@media (prefers-reduced-motion: no-preference) { .theme-button .knob { transition: transform 0.2s; } }
+
+html[data-theme="dark"] { --band: #0c5b30; --dark: #07301a; --ink: #cee4d6; --soft-ink: #96a99c; --link: #75bc8a; --pale: #172b1f; --line: #213127; --paper: #131714; }
+[data-theme="dark"] body { background: #131714; }
+[data-theme="dark"] :is(.stage, .paths ul, .project-list ol, .progress progress) { border-color: #3f7d5a; }
+[data-theme="dark"] :is(.paths li, .stage li[data-lesson], .project-list li):hover { background: #191f1b; }
+[data-theme="dark"] .progress progress::-webkit-progress-value { background: #35a566; }
+[data-theme="dark"] .progress progress::-moz-progress-bar { background: #35a566; }
+[data-theme="dark"] :is(.formula-bar, .active-cell:has(.cell:not([hidden]))) { background: #131714; }
+[data-theme="dark"] .start { color: #07301a; background: #d5eedd; }
+[data-theme="dark"] .cell input::placeholder { color: #9db0a5; }
+[data-theme="dark"] #finder button:not(:hover) { background: #131714; border-color: #3f7d5a; }
+[data-theme="dark"] input[type="checkbox"] { accent-color: #35a566; }
+.site .theme-button { --track: var(--dark); --edge: #fff; --knob: #fff; --sign: #0b3d22; margin-right: -0.5rem; }
+@media (min-width: 56.01rem) { .site nav { margin-left: auto; margin-right: 0; } }
+@media (max-width: 56rem) {
+    .site .theme-button { order: 1; }
+    .site nav { order: 2; width: 100%; margin-left: -0.9rem; }
+    .site .brand { margin-right: auto; }
+}
+@media (max-width: 40rem) { .site nav { width: 100vw; margin-left: -1.25rem; } }
+}
