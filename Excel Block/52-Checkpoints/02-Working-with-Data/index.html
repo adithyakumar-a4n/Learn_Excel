@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mixed tasks that don't tell you which function to use.">
+    <title>Checkpoint: Working with Data | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next page, top">
+            <a rel="prev" href="../../22-Errors-and-Checking-Formulas/index.html">← Previous: Errors and Checking Formulas</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../23-Asking-Good-Questions/index.html">Next: Asking Good Questions →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Checkpoint-2" data-kind="checkpoint">
+        <p class="meta">After lesson 22 · Working with Data</p>
+        <h1>Checkpoint: Working with Data</h1>
+        <p class="lead">10 mixed tasks. They don't tell you which function to use, because nobody will at work.</p>
+        <p>Every way with the right result counts. Use a hint only when you are stuck: the first one helps you think, and the last one names the function.</p>
+
+        <section>
+            <h2 id="the-tasks">The tasks</h2>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 1: The delivery fee</figcaption>
+            <p>Delivery costs ₹40. From ₹500 it is <strong>free</strong>.</p>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Amount</th><th>Fee</th></tr>
+            <tr><td>1</td><td data-input="620" data-format="₹#,##0">₹620</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>2</td><td data-input="180" data-format="₹#,##0">₹180</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>3</td><td data-input="500" data-format="₹#,##0">₹500</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>4</td><td data-input="499" data-format="₹#,##0">₹499</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>5</td><td data-input="75" data-format="₹#,##0">₹75</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C6","answer":"=IF(B2>=500,0,40)","tests":[{"B2":"500"},{"B3":"499"}],"hints":["There are two possible answers, and the amount decides.","`IF` with the test `B2>=500`."],"miss":"An order of exactly ₹500 is already free."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="F2">
+            <figcaption>Task 2: Tea in Delhi</figcaption>
+            <div class="scroll">
+            <table data-name="Sales">
+            <tr><th>City</th><th>Item</th><th>Income</th><td></td><td></td><th>Tea in Delhi</th></tr>
+            <tr><td>Hyderabad</td><td>Tea</td><td data-input="400" data-format="₹#,##0">₹400</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Tea</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Coffee</td><td data-input="525" data-format="₹#,##0">₹525</td><td></td><td></td><td></td></tr>
+            <tr><td>Pune</td><td>Tea</td><td data-input="280" data-format="₹#,##0">₹280</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Tea</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td>Coffee</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Cake</td><td data-input="300" data-format="₹#,##0">₹300</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Tea</td><td data-input="260" data-format="₹#,##0">₹260</td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"F2","answer":"=SUMIFS(C2:C9,A2:A9,\"Delhi\",B2:B9,\"Tea\")","tests":[{"A2":"Delhi"},{"C6":"1000"}],"hints":["Add the income only in rows where two conditions are true.","`SUMIFS` takes the numbers first, then each column with its condition."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 3: Bring the prices</figcaption>
+            <p>If the menu does not have an item, write <strong>Not on the menu</strong>.</p>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Item</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
+            <tr><td>Coffee</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Pizza</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Tea</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Cake</td><td data-format="₹#,##0"></td><td></td><td>P50</td><td>Juice</td><td data-input="50" data-format="₹#,##0">₹50</td></tr>
+            <tr><td>Burger</td><td data-format="₹#,##0"></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B6","answer":"=XLOOKUP(A2,$E$2:$E$5,$F$2:$F$5,\"Not on the menu\")","tests":[{"A2":"Juice"},{"F3":"40"}],"hints":["The price stands in another table. Write your own text for items that are not there.","`XLOOKUP` has a fourth part for values that it cannot find. Lock the two ranges."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 4: More order, more discount</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Amount</th><th>Discount</th><td></td><th>From</th><th>Discount</th></tr>
+            <tr><td>1</td><td data-input="1500" data-format="₹#,##0">₹1,500</td><td data-format="0%"></td><td></td><td data-input="0" data-format="₹#,##0">₹0</td><td data-format="0%">0%</td></tr>
+            <tr><td>2</td><td data-input="300" data-format="₹#,##0">₹300</td><td data-format="0%"></td><td></td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%">5%</td></tr>
+            <tr><td>3</td><td data-input="12000" data-format="₹#,##0">₹12,000</td><td data-format="0%"></td><td></td><td data-input="5000" data-format="₹#,##0">₹5,000</td><td data-format="0%">10%</td></tr>
+            <tr><td>4</td><td data-input="4999" data-format="₹#,##0">₹4,999</td><td data-format="0%"></td><td></td><td data-input="10000" data-format="₹#,##0">₹10,000</td><td data-format="0%">15%</td></tr>
+            <tr><td>5</td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%"></td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C6","answer":"=XLOOKUP(B2,$E$2:$E$5,$F$2:$F$5,,-1)","tests":[{"B2":"5000"},{"F4":"12%"}],"hints":["The amounts are not in the table. Look for the next smaller value.","`XLOOKUP` with -1 as the fifth part, or `VLOOKUP` with `TRUE`."],"miss":"₹1,500 lies between two lines of the table. The line below it counts."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 5: The city in the code</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Code</th><th>City</th></tr>
+            <tr><td>DELHI-2026-014</td><td></td></tr>
+            <tr><td>PUNE-2026-007</td><td></td></tr>
+            <tr><td>MUMBAI-2025-233</td><td></td></tr>
+            <tr><td>HYDERABAD-2026-051</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B5","answer":"=TEXTBEFORE(A2,\"-\")","tests":[{"A2":"CHENNAI-2026-9"},{"A5":"GOA-2025-118"}],"hints":["The names have different lengths, but the same sign follows each of them.","`TEXTBEFORE` takes everything before the first hyphen. Before 365: `LEFT` with `FIND`."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 6: Repair the names</figcaption>
+            <div class="scroll">
+            <table data-name="Cities">
+            <tr><th>Typed</th><th>Clean</th></tr>
+            <tr><td>  navi  mumbai</td><td></td></tr>
+            <tr><td>DELHI </td><td></td></tr>
+            <tr><td>pune</td><td></td></tr>
+            <tr><td>new   delhi</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B5","answer":"=PROPER(TRIM(A2))","tests":[{"A2":"·nEw··delhi·"},{"A4":"chennai"}],"hints":["There are two problems: too many spaces, and wrong capital letters.","Put `TRIM` into `PROPER`."],"miss":"Look at the spaces: before, after and between the words."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 7: When must they pay?</figcaption>
+            <p>Every invoice is due on the <strong>last day of the next month</strong>.</p>
+            <div class="scroll">
+            <table data-name="Invoices">
+            <tr><th>Invoice date</th><th>Due date</th></tr>
+            <tr><td data-input="2026-01-15" data-format="d mmm yyyy">15 Jan 2026</td><td data-format="d mmm yyyy"></td></tr>
+            <tr><td data-input="2026-01-31" data-format="d mmm yyyy">31 Jan 2026</td><td data-format="d mmm yyyy"></td></tr>
+            <tr><td data-input="2026-04-02" data-format="d mmm yyyy">2 Apr 2026</td><td data-format="d mmm yyyy"></td></tr>
+            <tr><td data-input="2026-11-28" data-format="d mmm yyyy">28 Nov 2026</td><td data-format="d mmm yyyy"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:B5","answer":"=EOMONTH(A2,1)","tests":[{"A2":"2027-12-31"},{"A3":"2028-01-31"}],"hints":["Go one month forward, to the last day.","`EOMONTH` finds the last day of a month. 1 means: one month later."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 8: How many working days?</figcaption>
+            <div class="scroll">
+            <table data-name="Projects">
+            <tr><th>From</th><th>To</th><th>Working days</th><td></td><th>Holidays</th></tr>
+            <tr><td data-input="2026-03-02" data-format="d mmm yyyy">2 Mar 2026</td><td data-input="2026-03-13" data-format="d mmm yyyy">13 Mar 2026</td><td></td><td></td><td data-input="2026-03-04" data-format="d mmm yyyy">4 Mar 2026</td></tr>
+            <tr><td data-input="2026-03-16" data-format="d mmm yyyy">16 Mar 2026</td><td data-input="2026-04-03" data-format="d mmm yyyy">3 Apr 2026</td><td></td><td></td><td data-input="2026-04-03" data-format="d mmm yyyy">3 Apr 2026</td></tr>
+            <tr><td data-input="2026-04-01" data-format="d mmm yyyy">1 Apr 2026</td><td data-input="2026-04-30" data-format="d mmm yyyy">30 Apr 2026</td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C4","answer":"=NETWORKDAYS(A2,B2,$E$2:$E$3)","tests":[{"E2":"2026-03-10"},{"B2":"2026-03-31"}],"hints":["Saturdays, Sundays and the holidays in column E do not count.","`NETWORKDAYS` needs the first day, the last day and the list of holidays. Lock the list."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="E2">
+            <figcaption>Task 9: Only the open orders</figcaption>
+            <p>Write <strong>one</strong> formula in E2.</p>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Order</th><th>Status</th><th>Amount</th><td></td><th>Order</th><th>Status</th><th>Amount</th></tr>
+            <tr><td>1001</td><td>Open</td><td data-input="1080" data-format="₹#,##0">₹1,080</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1002</td><td>Paid</td><td data-input="245" data-format="₹#,##0">₹245</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1003</td><td>Paid</td><td data-input="285" data-format="₹#,##0">₹285</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1004</td><td>Open</td><td data-input="80" data-format="₹#,##0">₹80</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1005</td><td>Paid</td><td data-input="1200" data-format="₹#,##0">₹1,200</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1006</td><td>Open</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>1007</td><td>Paid</td><td data-input="95" data-format="₹#,##0">₹95</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"E2","answer":"=FILTER(A2:C8,B2:B8=\"Open\")","area":"E2:G8","tests":[{"B3":"Open"},{"B2":"Paid"}],"hints":["The result is a list with several rows. When an order is paid, it must disappear by itself.","`FILTER` needs the whole table and the test `B2:B8=\"Open\"`."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="C2">
+            <figcaption>Task 10: Each city once, from A to Z</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>City</th><td></td><th>Cities</th></tr>
+            <tr><td>Pune</td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td></td><td></td></tr>
+            <tr><td>Pune</td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2","answer":"=SORT(UNIQUE(A2:A9))","area":"C2:C9","tests":[{"A4":"Agra"},{"A9":"Chennai"}],"hints":["First every city once, then in order.","Put `UNIQUE` into `SORT`."]}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-lesson-helps">Which lesson helps?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">If you had trouble with</th><th scope="col">Read</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Task 1</td><td><a href="../../11-Making-Decisions/index.html">Making Decisions</a></td></tr>
+            <tr><td>Task 2</td><td><a href="../../12-Conditional-Totals/index.html">Conditional Totals</a></td></tr>
+            <tr><td>Tasks 3 and 4</td><td><a href="../../18-Lookups/index.html">Lookups</a></td></tr>
+            <tr><td>Tasks 5 and 6</td><td><a href="../../14-Text-Functions/index.html">Text Functions</a> and <a href="../../15-Cleaning-Text/index.html">Cleaning Text</a></td></tr>
+            <tr><td>Task 7</td><td><a href="../../16-Dates/index.html">Dates</a></td></tr>
+            <tr><td>Task 8</td><td><a href="../../17-Time-and-Working-Days/index.html">Time and Working Days</a></td></tr>
+            <tr><td>Tasks 9 and 10</td><td><a href="../../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>At least 8 tasks without a hint? Then you are ready for the next part: <a href="../../23-Asking-Good-Questions/index.html">Asking Good Questions</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next page, bottom">
+            <a rel="prev" href="../../22-Errors-and-Checking-Formulas/index.html">← Previous: Errors and Checking Formulas</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../23-Asking-Good-Questions/index.html">Next: Asking Good Questions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
