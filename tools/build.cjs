@@ -272,7 +272,7 @@ ${Query.toHtml(states.at(-1).table)}
 
 const SCRIPTS = ["progress", "engine", "functions", "help", "sheet", "extras", "charts", "pivot", "query", "code", "widgets"];
 // The home page is index.html in the main folder. All other pages are in "Excel Block".
-const LINKS = [["../index.html", "Learn Excel"], ["../index.html#playground", "Playground"], ["51-Projects/index.html", "Projects"], ["cheat-sheet.html", "Cheat sheet"], ["glossary.html", "Glossary"], ["revise.html", "Revise"]];
+const LINKS = [["../index.html", "Learn Excel"], ["../index.html#playground", "Playground"], ["51-Projects/index.html", "Projects"], ["cheat-sheet.html", "Cheat sheet"], ["glossary.html", "Glossary"], ["business-terms.html", "Business terms"], ["revise.html", "Revise"]];
 const lessonLink = (up) => (number) => {
     const lesson = lessons[Number(number)];
     if (!lesson) throw new Error(`No lesson ${number}`);

@@ -47,6 +47,7 @@ module.exports = ({ xl, stages, parts, ready, lessons, indent, paths, projects, 
                 <a href="51-Projects/index.html">Projects</a>
                 <a href="cheat-sheet.html">Cheat sheet</a>
                 <a href="glossary.html">Glossary</a>
+                <a href="business-terms.html">Business terms</a>
                 <a href="revise.html">Revise</a>
             </nav>
         </header>
