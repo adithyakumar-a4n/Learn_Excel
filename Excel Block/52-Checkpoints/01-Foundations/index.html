@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mixed tasks that don't tell you which function to use.">
+    <title>Checkpoint: Foundations | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next page, top">
+            <a rel="prev" href="../../10-Clean-Workbooks-and-Printing/index.html">← Previous: Clean Workbooks and Printing</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../11-Making-Decisions/index.html">Next: Making Decisions →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="Checkpoint-1" data-kind="checkpoint">
+        <p class="meta">After lesson 10 · Foundations</p>
+        <h1>Checkpoint: Foundations</h1>
+        <p class="lead">10 mixed tasks. They don't tell you which function to use, because nobody will at work.</p>
+        <p>Every way with the right result counts. Use a hint only when you are stuck: the first one helps you think, and the last one names the function.</p>
+
+        <section>
+            <h2 id="the-tasks">The tasks</h2>
+            <figure class="xl xl-task" data-tools="copy" data-start="D2">
+            <figcaption>Task 1: What does each order cost?</figcaption>
+            <div class="scroll">
+            <table data-name="Orders">
+            <tr><th>Item</th><th>Quantity</th><th>Price</th><th>Amount</th></tr>
+            <tr><td>Tea</td><td>4</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Coffee</td><td>3</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Cake</td><td>2</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Juice</td><td>5</td><td data-input="50" data-format="₹#,##0">₹50</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Samosa</td><td>8</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2:D6","answer":"=B2*C2","tests":[{"B2":"10"},{"C6":"80"}],"hints":["Every order has a quantity and a price.","Multiply the two cells: `=B2*C2`. Then copy the formula down."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="D2">
+            <figcaption>Task 2: The best and the worst day</figcaption>
+            <p>How many rupees lie <strong>between</strong> the best day and the worst day?</p>
+            <div class="scroll">
+            <table data-name="Week">
+            <tr><th>Day</th><th>Income</th><td></td><th>Difference</th></tr>
+            <tr><td>Mon</td><td data-input="4200" data-format="₹#,##0">₹4,200</td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Tue</td><td data-input="3900" data-format="₹#,##0">₹3,900</td><td></td><td></td></tr>
+            <tr><td>Wed</td><td data-input="4450" data-format="₹#,##0">₹4,450</td><td></td><td></td></tr>
+            <tr><td>Thu</td><td data-input="5100" data-format="₹#,##0">₹5,100</td><td></td><td></td></tr>
+            <tr><td>Fri</td><td data-input="6800" data-format="₹#,##0">₹6,800</td><td></td><td></td></tr>
+            <tr><td>Sat</td><td data-input="7900" data-format="₹#,##0">₹7,900</td><td></td><td></td></tr>
+            <tr><td>Sun</td><td data-input="7350" data-format="₹#,##0">₹7,350</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=MAX(B2:B8)-MIN(B2:B8)","tests":[{"B4":"2100"},{"B7":"9900"}],"hints":["You need the largest value and the smallest value of the column.","Subtract `MIN` from `MAX`."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="D2">
+            <figcaption>Task 3: How many customers gave a rating?</figcaption>
+            <div class="scroll">
+            <table data-name="Ratings">
+            <tr><th>Table</th><th>Rating</th><td></td><th>Ratings</th></tr>
+            <tr><td>1</td><td>5</td><td></td><td></td></tr>
+            <tr><td>2</td><td>no answer</td><td></td><td></td></tr>
+            <tr><td>3</td><td>4</td><td></td><td></td></tr>
+            <tr><td>4</td><td>3</td><td></td><td></td></tr>
+            <tr><td>5</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td>5</td><td></td><td></td></tr>
+            <tr><td>7</td><td>no answer</td><td></td><td></td></tr>
+            <tr><td>8</td><td>4</td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=COUNT(B2:B9)","tests":[{"B3":"4"},{"B2":"none"}],"hints":["Some customers answered with a word. Only the numbers are ratings.","`COUNT` counts numbers. `COUNTA` would also count the words."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C4">
+            <figcaption>Task 4: Add the service charge</figcaption>
+            <p>The manager changes the rate now and then. All prices must follow.</p>
+            <div class="scroll">
+            <table data-name="Prices">
+            <tr><th>Service charge</th><th data-format="0%">5%</th><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td>Item</td><td>Price</td><td>With service</td></tr>
+            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Dosa</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C4:C7","answer":"=B4*(1+$B$1)","tests":[{"B1":"10%"},{"B6":"1000"}],"hints":["The new price is the old price plus a part of it. The rate stands in B1.","Lock the rate with dollar signs: `$B$1`."],"miss":"The rate stands only in B1. It must not move when you copy the formula."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 5: Which part of the income?</figcaption>
+            <div class="scroll">
+            <table data-name="Shops">
+            <tr><th>City</th><th>Income</th><th>Share</th></tr>
+            <tr><td>Hyderabad</td><td data-input="62000" data-format="₹#,##0">₹62,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Delhi</td><td data-input="41000" data-format="₹#,##0">₹41,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Mumbai</td><td data-input="53000" data-format="₹#,##0">₹53,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Pune</td><td data-input="28000" data-format="₹#,##0">₹28,000</td><td data-format="0.0%"></td></tr>
+            <tr><td>Chennai</td><td data-input="36000" data-format="₹#,##0">₹36,000</td><td data-format="0.0%"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C6","answer":"=B2/SUM($B$2:$B$6)","tests":[{"B3":"90000"},{"B6":"1000"}],"hints":["Divide each shop by the total of all shops.","The total is `SUM(B2:B6)`. Lock this range before you copy."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="B2">
+            <figcaption>Task 6: One formula for the whole table</figcaption>
+            <p>The top row shows quantities, and column A shows prices. Write <strong>one</strong> formula, then copy it down and to the right.</p>
+            <div class="scroll">
+            <table data-name="Table">
+            <tr><th>Price</th><th>5</th><th>10</th><th>25</th></tr>
+            <tr><th>20</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th>35</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th>50</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><th>60</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B2:D5","answer":"=$A2*B$1","tests":[{"A3":"36"},{"C1":"12"}],"hints":["Each cell needs the price on its left and the quantity above it.","Lock the column of the price and the row of the quantity: `$A2` and `B$1`."],"miss":"The price always comes from column A, and the quantity from row 1."},"copyRight":true}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="copy" data-start="C2">
+            <figcaption>Task 7: How many boxes?</figcaption>
+            <div class="scroll">
+            <table data-name="Delivery">
+            <tr><th>City</th><th>Cups</th><th>Boxes</th></tr>
+            <tr><td>Hyderabad</td><td>100</td><td></td></tr>
+            <tr><td>Delhi</td><td>36</td><td></td></tr>
+            <tr><td>Mumbai</td><td>77</td><td></td></tr>
+            <tr><td>Pune</td><td>8</td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"C2:C5","answer":"=ROUNDUP(B2/12,0)","tests":[{"B2":"13"},{"B4":"48"}],"hints":["A box holds 12 cups. What happens to the last cups, when the box is not full?","Divide by 12, then round up to a whole number with `ROUNDUP`."],"miss":"5 cups that do not fit still need a box."}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="B5">
+            <figcaption>Task 8: Find the mistake</figcaption>
+            <p>The customer should pay ₹900, but the sheet says ₹980. Repair the formula.</p>
+            <div class="scroll">
+            <table data-name="Bill">
+            <tr><th>Line</th><th>Amount</th></tr>
+            <tr><td>Food</td><td data-input="800" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Drinks</td><td data-input="200" data-format="₹#,##0">₹200</td></tr>
+            <tr><td>Discount</td><td data-input="10%" data-format="₹#,##0">₹0</td></tr>
+            <tr><td>To pay</td><td data-input="=B2+B3*(1-B4)" data-format="₹#,##0">₹980</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B5","answer":"=(B2+B3)*(1-B4)","tests":[{"B2":"1000"},{"B4":"50%"}],"hints":["The discount belongs to the whole bill. Which part does Excel calculate first?","Put the sum into brackets."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="D2">
+            <figcaption>Task 9: What is missing?</figcaption>
+            <div class="scroll">
+            <table data-name="Suppliers">
+            <tr><th>Supplier</th><th>Phone</th><td></td><th>Missing</th></tr>
+            <tr><td>V1</td><td>9000000001</td><td></td><td></td></tr>
+            <tr><td>V2</td><td></td><td></td><td></td></tr>
+            <tr><td>V3</td><td>9000000003</td><td></td><td></td></tr>
+            <tr><td>V4</td><td></td><td></td><td></td></tr>
+            <tr><td>V5</td><td>9000000005</td><td></td><td></td></tr>
+            <tr><td>V6</td><td>9000000006</td><td></td><td></td></tr>
+            <tr><td>V7</td><td></td><td></td><td></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"D2","answer":"=COUNTBLANK(B2:B8)","tests":[{"B4":"9000000007"},{"B2":""}],"hints":["Count the cells that contain nothing.","`COUNTBLANK` does exactly this."]}}</script>
+            </figure>
+            <figure class="xl xl-task" data-tools="none" data-start="B4">
+            <figcaption>Task 10: Divide the bill</figcaption>
+            <p>The value itself must have <strong>two decimals</strong>, not only the way it looks.</p>
+            <div class="scroll">
+            <table data-name="Bill">
+            <tr><th>Line</th><th>Value</th></tr>
+            <tr><td>Bill</td><td data-input="1000" data-format="₹#,##0.00">₹1,000.00</td></tr>
+            <tr><td>People</td><td>3</td></tr>
+            <tr><td>Each pays</td><td data-format="₹#,##0.00"></td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"task":{"target":"B4","answer":"=ROUND(B2/B3,2)","tests":[{"B2":"500","B3":"6"},{"B3":"4"}],"hints":["Nobody can pay ₹333.33333. The result needs exactly two decimals.","Put the division into `ROUND`, with 2 as the second part."],"miss":"The cell shows two decimals, but the value has more. Round the value itself."}}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-lesson-helps">Which lesson helps?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">If you had trouble with</th><th scope="col">Read</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Tasks 1 and 8</td><td><a href="../../05-Formulas/index.html">Formulas</a></td></tr>
+            <tr><td>Tasks 4, 5 and 6</td><td><a href="../../06-Cell-References/index.html">Cell References</a></td></tr>
+            <tr><td>Tasks 2, 3, 7, 9 and 10</td><td><a href="../../07-Essential-Functions/index.html">Essential Functions</a></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>At least 8 tasks without a hint? Then you are ready for the next part: <a href="../../11-Making-Decisions/index.html">Making Decisions</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next page, bottom">
+            <a rel="prev" href="../../10-Clean-Workbooks-and-Printing/index.html">← Previous: Clean Workbooks and Printing</a>
+            <a href="../../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../11-Making-Decisions/index.html">Next: Making Decisions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
