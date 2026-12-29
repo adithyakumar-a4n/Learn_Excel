@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find out where the sales come from, and what changed.">
+    <title>Retail Sales Analysis | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../03-Inventory-Management/index.html">← Previous: Inventory Management</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../05-HR-Analytics/index.html">Next: HR Analytics →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 4 of 10 · Intermediate · After lesson 27</p>
+        <h1>Retail Sales Analysis</h1>
+        <p class="lead">Find out where the sales come from, and what changed.</p>
+        <p><strong>You will use:</strong> <a href="../../18-Lookups/index.html">Lookups</a>, <a href="../../25-PivotTables/index.html">PivotTables</a>, <a href="../../26-PivotTable-Calculations/index.html">PivotTable Calculations</a>, <a href="../../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>The owner of the Tea House asks: <strong>“How were the last two years, and what should we look at more closely?”</strong> You have 600 orders and one hour. PivotTables give you the answers without a single <code>SUMIFS</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <figure class="pivot">
+            <figcaption>A preview: 60 of the orders</figcaption>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">City</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Delhi</th><td data-cell="0,0">4,470</td><td data-cell="0,1">3,580</td><td data-cell="0,2">8,050</td></tr><tr><th scope="row">Hyderabad</th><td data-cell="1,0">5,510</td><td data-cell="1,1">1,400</td><td data-cell="1,2">6,910</td></tr><tr><th scope="row">Mumbai</th><td data-cell="2,0">3,105</td><td data-cell="2,1">4,820</td><td data-cell="2,2">7,925</td></tr><tr><th scope="row">Pune</th><td data-cell="3,0">1,750</td><td data-cell="3,1">2,400</td><td data-cell="3,2">4,150</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="4,0">14,835</td><td data-cell="4,1">12,200</td><td data-cell="4,2">27,035</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["City"],"cols":["Year"],"values":[{"field":"Amount","how":"Sum"}]},"free":1}</script>
+            </figure>
+            <p>Try a few questions here first. In the workbook, there are ten times as many orders, plus a list with the cost of each item.</p>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="retail-sales-starter.xlsx" download>Download the starter workbook</a> <a href="retail-sales-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>Add the profit of each order in column I: (price − cost) × quantity. The cost stands on the sheet <strong>Products</strong>.</li>
+            <li>Turn the orders into a table, and build a PivotTable with the cities in the rows and the years in the columns. Sort by sales.</li>
+            <li>Build a second one with categories and items: sales, profit and share of the total.</li>
+            <li>Build a third one by month and year, with a line chart.</li>
+            <li>Add slicers for city and category, and connect them with all three PivotTables.</li>
+            <li>Click through the slicers. Does every city grow in every category? Which months of 2026 are weaker than the same month of 2025?</li>
+            <li>Double-click one surprising number and read the orders behind it.</li>
+            <li>Enter your results below.</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Sales in both years <input type="text" autocomplete="off" data-answer="273335" data-near="0.6"></label>
+            <label>Sales in 2026 <input type="text" autocomplete="off" data-answer="152095" data-near="0.6"></label>
+            <label>City with the most sales <input type="text" autocomplete="off" data-text="Hyderabad"></label>
+            <label>Item with the most sales <input type="text" autocomplete="off" data-text="Cake"></label>
+            <label>Profit of all orders <input type="text" autocomplete="off" data-answer="148485" data-near="0.6"></label>
+            <label>Share of snacks in the sales <input type="text" autocomplete="off" data-answer="0.3702416448680191" data-near="0.0006"></label>
+            <label>Growth from 2025 to 2026 <input type="text" autocomplete="off" data-answer="0.2544952161002969" data-near="0.0006"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Sales in both years</td><td>₹273,335</td></tr>
+            <tr><td>Sales in 2026</td><td>₹152,095</td></tr>
+            <tr><td>City with the most sales</td><td>Hyderabad</td></tr>
+            <tr><td>Item with the most sales</td><td>Cake</td></tr>
+            <tr><td>Profit of all orders</td><td>₹148,485</td></tr>
+            <tr><td>Share of snacks in the sales</td><td>37.0%</td></tr>
+            <tr><td>Growth from 2025 to 2026</td><td>25.4%</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>The dates don't group into months.</summary>
+            <p>At least one date is a text. In the starter they are all real dates. Did you paste something in?</p>
+            </details>
+            <details class="quiz">
+            <summary>The PivotTable doesn't show my new column.</summary>
+            <p>Choose <strong>Refresh</strong>. If it is still missing, the source range ends too early: <strong>PivotTable Analyze → Change Data Source</strong>.</p>
+            </details>
+            <details class="quiz">
+            <summary>How do I see the growth in percent?</summary>
+            <p><strong>Show Values As → % Difference From</strong>, with the previous year. See <a href="../../26-PivotTable-Calculations/index.html">PivotTable Calculations</a>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write for the owner, on one page:</p>
+            <ol>
+            <li><strong>One sentence</strong> with the most important result.</li>
+            <li><strong>Three observations</strong>, each with a number.</li>
+            <li><strong>One question</strong> that this data can't answer. For example: were there fewer guests, or did each one buy less?</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Which ten orders bring the most profit? Use a Top 10 filter.</li>
+            <li>Does a large order always bring a large profit? Compare the margin of the items: profit ÷ sales.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../03-Inventory-Management/index.html">← Previous: Inventory Management</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../05-HR-Analytics/index.html">Next: HR Analytics →</a>
+        </nav>
+    </footer>
+</body>
+</html>
