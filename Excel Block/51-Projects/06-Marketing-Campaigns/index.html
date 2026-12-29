@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare campaigns by cost, conversion and return.">
+    <title>Marketing Campaigns | Learn Excel</title>
+    <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/lesson.css">
+    <link rel="stylesheet" href="../../css/sheet.css">
+    <link rel="stylesheet" href="../../css/dark-lesson.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/engine.js" defer></script>
+    <script src="../../js/functions.js" defer></script>
+    <script src="../../js/help.js" defer></script>
+    <script src="../../js/sheet.js" defer></script>
+    <script src="../../js/extras.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../js/pivot.js" defer></script>
+    <script src="../../js/query.js" defer></script>
+    <script src="../../js/code.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../../index.html">Learn Excel</a>
+            <a href="../../../index.html#playground">Playground</a>
+            <a href="../../51-Projects/index.html">Projects</a>
+            <a href="../../cheat-sheet.html">Cheat sheet</a>
+            <a href="../../glossary.html">Glossary</a>
+            <a href="../../revise.html">Revise</a>
+        </nav>
+        <nav class="pager" aria-label="Previous and next project, top">
+            <a rel="prev" href="../05-HR-Analytics/index.html">← Previous: HR Analytics</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../07-Automated-Data-Pipeline/index.html">Next: Automated Data Pipeline →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Project 6 of 10 · Intermediate · After lesson 33</p>
+        <h1>Marketing Campaigns</h1>
+        <p class="lead">Compare campaigns by cost, conversion and return.</p>
+        <p><strong>You will use:</strong> <a href="../../12-Conditional-Totals/index.html">Conditional Totals</a>, <a href="../../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a>, <a href="../../33-Business-Metrics/index.html">Business Metrics</a></p>
+
+
+        <section>
+            <h2 id="the-goal">The goal</h2>
+            <p>The Tea House advertised for six months in four channels: search, social media, email and video. The budget for the next half year is the same. The owner asks: <strong>where should the money go?</strong></p>
+        </section>
+
+        <section>
+            <h2 id="the-data">The data</h2>
+            <p>Each row is one campaign: how often it was shown, the clicks, the orders, the cost and the income from these orders.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Formula</th><th scope="col">It answers</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Click rate</td><td>clicks ÷ shown</td><td>Is the ad interesting?</td></tr>
+            <tr><td>Conversion rate</td><td>orders ÷ clicks</td><td>Does the page convince people?</td></tr>
+            <tr><td>Cost per order</td><td>cost ÷ orders</td><td>What does one order cost us?</td></tr>
+            <tr><td>Profit</td><td>income × margin − cost</td><td>Did we earn anything?</td></tr>
+            <tr><td>Return (ROI)</td><td>profit ÷ cost</td><td>What does ₹1 bring back on top?</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The <strong>margin</strong> is what stays of the income after the goods are paid. Here it is 35%.</p>
+            <figure class="xl" data-tools="steps" data-start="B9">
+            <figcaption>One campaign, step by step</figcaption>
+            <div class="scroll">
+            <table data-name="Campaign">
+            <tr><th>Shown</th><th>50000</th></tr>
+            <tr><td>Clicks</td><td>1000</td></tr>
+            <tr><td>Orders</td><td>16</td></tr>
+            <tr><td>Cost</td><td data-input="3000" data-format="₹#,##0">₹3,000</td></tr>
+            <tr><td>Income</td><td data-input="9800" data-format="₹#,##0">₹9,800</td></tr>
+            <tr><td>Margin</td><td data-format="0%">35%</td></tr>
+            <tr><td>Click rate</td><td data-input="=B2/B1" data-format="0.0%">2.0%</td></tr>
+            <tr><td>Conversion rate</td><td data-input="=B3/B2" data-format="0.0%">1.6%</td></tr>
+            <tr><td>Profit</td><td data-input="=B5*B6-B4" data-format="₹#,##0">₹430</td></tr>
+            <tr><td>Return</td><td data-input="=B9/B4" data-format="0%">14%</td></tr>
+            </table>
+            </div>
+            <script type="application/json">{"actions":[{"label":"Half the orders","set":{"B3":"8","B5":"4900"},"select":"B10","note":"The campaign now loses money. Many clicks alone don't pay for it."},{"label":"A better margin","set":{"B6":"50%"},"select":"B10","note":"The same campaign looks better when the goods cost less."}]}</script>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="your-work">Your work</h2>
+            <div class="workbook">
+            <p class="files"><a href="marketing-campaigns-starter.xlsx" download>Download the starter workbook</a> <a href="marketing-campaigns-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>On <strong>Campaigns</strong>, calculate the profit and the return of each campaign with the margin from <strong>Report</strong>. Colour the ones that lost money.</li>
+            <li>On <strong>Report</strong>, add up shown, clicks, orders, cost and income for each channel, and in the row <strong>All</strong>.</li>
+            <li>Calculate the rates <strong>from these totals</strong>. Don't take the average of the monthly rates: a small month would count as much as a large one.</li>
+            <li>Make a bar chart of the return of each channel. The title says what the reader should do or know.</li>
+            <li>Try an idea: ₹20,000 move from Video to Search, and the returns stay the same. How much more profit is that?</li>
+            <li>Change the margin to 50%. Which channel changes from loss to profit?</li>
+            </ol>
+            </div>
+            <div class="checkpoints">
+            <p><strong>Compare your results</strong></p>
+            <label>Profit of all campaigns <input type="text" autocomplete="off" data-answer="115791" data-near="0.6"></label>
+            <label>Conversion rate of all campaigns together <input type="text" autocomplete="off" data-answer="0.04744646579495926" data-near="0.0006"></label>
+            <label>Cost per order in the channel Search <input type="text" autocomplete="off" data-answer="162.32804232804233" data-near="0.6"></label>
+            <label>Return of the channel Email <input type="text" autocomplete="off" data-answer="2.0686094674556212" data-near="0.0006"></label>
+            <label>Campaigns that lost money <input type="text" autocomplete="off" data-answer="12" data-near="0.6"></label>
+            <label>Extra profit if ₹20,000 move from Video to Search <input type="text" autocomplete="off" data-answer="18828.658613711104" data-near="0.6"></label>
+            <details>
+            <summary>Show the results</summary>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Profit of all campaigns</td><td>₹115,791</td></tr>
+            <tr><td>Conversion rate of all campaigns together</td><td>4.7%</td></tr>
+            <tr><td>Cost per order in the channel Search</td><td>₹162</td></tr>
+            <tr><td>Return of the channel Email</td><td>207%</td></tr>
+            <tr><td>Campaigns that lost money</td><td>12</td></tr>
+            <tr><td>Extra profit if ₹20,000 move from Video to Search</td><td>₹18,829</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </details>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="stuck">Stuck?</h2>
+            <details class="quiz">
+            <summary>The conversion rate of all campaigns is not the average of the four channels.</summary>
+            <p>Right. All orders ÷ all clicks is the real rate. The channels have very different sizes.</p>
+            </details>
+            <details class="quiz">
+            <summary>Which channel is best: the one with the highest return, or the one with the most profit?</summary>
+            <p>Both matter. Return says how well each rupee works, and profit says how much there is in the end.</p>
+            </details>
+            <details class="quiz">
+            <summary>Can we put the whole budget into Email?</summary>
+            <p>Probably not. There is only a limited number of people on the list, and the return falls when they get too many mails.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="what-did-you-find">What did you find?</h2>
+            <p>Write a recommendation in this form:</p>
+            <ul>
+            <li><strong>Do:</strong> what should change, with the amount.</li>
+            <li><strong>Because:</strong> two numbers from your report.</li>
+            <li><strong>Risk:</strong> what could be different from your calculation. For example: the return won't stay the same with twice the budget. Suggest a small test first.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="take-it-further">Take it further</h2>
+            <ul>
+            <li>Add the value of a customer who comes back three times a year. Does Social still lose money?</li>
+            <li>Has any channel become better or worse over the six months? Draw a line chart of the return.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next project, bottom">
+            <a rel="prev" href="../05-HR-Analytics/index.html">← Previous: HR Analytics</a>
+            <a href="../index.html">All projects</a>
+            <a rel="next" href="../07-Automated-Data-Pipeline/index.html">Next: Automated Data Pipeline →</a>
+        </nav>
+    </footer>
+</body>
+</html>
