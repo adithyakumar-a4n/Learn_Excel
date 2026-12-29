@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Write measures that work in every report.">
+    <title>DAX Basics | Learn Excel</title>
+    <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/sheet.css">
+    <link rel="stylesheet" href="../css/dark-lesson.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/progress.js" defer></script>
+    <script src="../js/engine.js" defer></script>
+    <script src="../js/functions.js" defer></script>
+    <script src="../js/help.js" defer></script>
+    <script src="../js/sheet.js" defer></script>
+    <script src="../js/extras.js" defer></script>
+    <script src="../js/charts.js" defer></script>
+    <script src="../js/pivot.js" defer></script>
+    <script src="../js/query.js" defer></script>
+    <script src="../js/code.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../../index.html">Learn Excel</a>
+            <a href="../../index.html#playground">Playground</a>
+            <a href="../51-Projects/index.html">Projects</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol start="0">
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Entering-and-Editing-Data/index.html">Entering and Editing Data</a></li>
+                <li value="2"><a href="../02-Rows-Columns-and-Sheets/index.html">Rows, Columns and Sheets</a></li>
+                <li value="3"><a href="../03-Formatting/index.html">Formatting</a></li>
+                <li value="4"><a href="../04-Number-Formats/index.html">Number Formats</a></li>
+                <li value="5"><a href="../05-Formulas/index.html">Formulas</a></li>
+                <li value="6"><a href="../06-Cell-References/index.html">Cell References</a></li>
+                <li value="7"><a href="../07-Essential-Functions/index.html">Essential Functions</a></li>
+                <li value="8"><a href="../08-Sorting-Filtering-and-Tables/index.html">Sorting, Filtering and Tables</a></li>
+                <li value="9"><a href="../09-First-Charts/index.html">First Charts</a></li>
+                <li value="10"><a href="../10-Clean-Workbooks-and-Printing/index.html">Clean Workbooks and Printing</a></li>
+                <li value="11"><a href="../11-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="12"><a href="../12-Conditional-Totals/index.html">Conditional Totals</a></li>
+                <li value="13"><a href="../13-Conditional-Formatting/index.html">Conditional Formatting</a></li>
+                <li value="14"><a href="../14-Text-Functions/index.html">Text Functions</a></li>
+                <li value="15"><a href="../15-Cleaning-Text/index.html">Cleaning Text</a></li>
+                <li value="16"><a href="../16-Dates/index.html">Dates</a></li>
+                <li value="17"><a href="../17-Time-and-Working-Days/index.html">Time and Working Days</a></li>
+                <li value="18"><a href="../18-Lookups/index.html">Lookups</a></li>
+                <li value="19"><a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a></li>
+                <li value="20"><a href="../20-Dynamic-Arrays/index.html">Dynamic Arrays</a></li>
+                <li value="21"><a href="../21-Data-Validation/index.html">Data Validation</a></li>
+                <li value="22"><a href="../22-Errors-and-Checking-Formulas/index.html">Errors and Checking Formulas</a></li>
+                <li value="23"><a href="../23-Asking-Good-Questions/index.html">Asking Good Questions</a></li>
+                <li value="24"><a href="../24-Cleaning-a-Dataset/index.html">Cleaning a Dataset</a></li>
+                <li value="25"><a href="../25-PivotTables/index.html">PivotTables</a></li>
+                <li value="26"><a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a></li>
+                <li value="27"><a href="../27-PivotCharts-Slicers-and-Timelines/index.html">PivotCharts, Slicers and Timelines</a></li>
+                <li value="28"><a href="../28-Describing-Data/index.html">Describing Data</a></li>
+                <li value="29"><a href="../29-Distributions-and-Relationships/index.html">Distributions and Relationships</a></li>
+                <li value="30"><a href="../30-Choosing-the-Right-Chart/index.html">Choosing the Right Chart</a></li>
+                <li value="31"><a href="../31-Charts-That-Tell-a-Story/index.html">Charts That Tell a Story</a></li>
+                <li value="32"><a href="../32-Trends-and-Forecasting/index.html">Trends and Forecasting</a></li>
+                <li value="33"><a href="../33-Business-Metrics/index.html">Business Metrics</a></li>
+                <li value="34"><a href="../34-What-If-Analysis/index.html">What-If Analysis</a></li>
+                <li value="35"><a href="../35-Financial-Functions/index.html">Financial Functions</a></li>
+                <li value="36"><a href="../36-LET-and-LAMBDA/index.html">LET and LAMBDA</a></li>
+                <li value="37"><a href="../37-Advanced-Arrays/index.html">Advanced Arrays</a></li>
+                <li value="38"><a href="../38-Planning-a-Dashboard/index.html">Planning a Dashboard</a></li>
+                <li value="39"><a href="../39-Building-a-Dashboard/index.html">Building a Dashboard</a></li>
+                <li value="40"><a href="../40-Power-Query-Get-Data/index.html">Power Query: Get Data</a></li>
+                <li value="41"><a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a></li>
+                <li value="42"><a href="../42-Power-Query-Combine/index.html">Power Query: Combine</a></li>
+                <li value="43"><a href="../43-The-M-Language/index.html">The M Language</a></li>
+                <li value="44"><a href="../44-Data-Models/index.html">Data Models</a></li>
+                <li value="45"><a href="../45-DAX-Basics/index.html" aria-current="page">DAX Basics</a></li>
+                <li value="46"><a href="../46-DAX-Context-and-Time/index.html">DAX Context and Time</a></li>
+                <li value="47"><a href="../47-Recording-Macros/index.html">Recording Macros</a></li>
+                <li value="48"><a href="../48-Writing-VBA/index.html">Writing VBA</a></li>
+                <li value="49"><a href="../49-Office-Scripts-and-Power-Automate/index.html">Office Scripts and Power Automate</a></li>
+                <li value="50"><a href="../50-Professional-Workbooks/index.html">Professional Workbooks</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../44-Data-Models/index.html">← Previous: Data Models</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../46-DAX-Context-and-Time/index.html">Next: DAX Context and Time →</a>
+        </nav>
+    </header>
+
+    <main id="content" data-lesson-id="DAX-Basics" data-kind="lesson">
+        <p class="meta">Lesson 45 of 50 · Professional Excel · Advanced</p>
+        <h1>DAX Basics</h1>
+        <p class="lead">Write measures that work in every report.</p>
+        <p class="needs"><strong>Excel for Windows.</strong> Power Pivot needs Excel for Windows. The examples on this page work everywhere.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#a-measure-is-a-question">A measure is a question</a></li>
+                <li><a href="#write-one">Write one</a></li>
+                <li><a href="#sumx-row-by-row">SUMX: row by row</a></li>
+                <li><a href="#measure-or-calculated-column">Measure or calculated column?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#in-your-excel">In your Excel</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Write measures in the DAX language.</li>
+            <li>Decide between a measure and a calculated column.</li>
+            <li>Calculate row by row with <code>SUMX</code>.</li>
+            <li>Use columns from another table with <code>RELATED</code>.</li>
+            </ul>
+            <p>You need the model from <a href="../44-Data-Models/index.html">Data Models</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="a-measure-is-a-question">A measure is a question</h2>
+            <p><strong>DAX</strong> is the language of the Data Model. A <strong>measure</strong> is a formula without a fixed place: the PivotTable asks it again for each cell.</p>
+            <figure class="pivot">
+            <figcaption>Three measures, every field</figcaption>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">City</th><th scope="col">Average order</th></tr></thead><tbody><tr><th scope="row">Delhi</th><td data-cell="0,0">₹424</td></tr><tr><th scope="row">Hyderabad</th><td data-cell="1,0">₹494</td></tr><tr><th scope="row">Mumbai</th><td data-cell="2,0">₹466</td></tr><tr><th scope="row">Pune</th><td data-cell="3,0">₹415</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="4,0">₹451</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["City"],"values":[{"measure":"Average order"}]},"free":1,"measures":[{"name":"Average order","spec":"divide [Income] [Orders]","dax":"DIVIDE([Income], [Orders])","format":"₹#,##0"},{"name":"Income","spec":"sum Amount","dax":"SUM(Sales[Amount])","format":"₹#,##0"},{"name":"Orders","spec":"count","dax":"COUNTROWS(Sales)","format":"0"},{"name":"Cities","spec":"distinct City","dax":"DISTINCTCOUNT(Sales[City])","format":"0"},{"name":"Largest order","spec":"max Amount","dax":"MAX(Sales[Amount])","format":"₹#,##0"},{"name":"Income by row","spec":"sumx Quantity Price","dax":"SUMX(Sales, Sales[Quantity] * Sales[Price])","format":"₹#,##0"}]}</script>
+            </figure>
+            <ol>
+            <li>Click a number. Below you see the formula, the filter, and the rows that it uses.</li>
+            <li>Look at the total of <strong>Average order</strong>. It is not the sum of the lines above, and not their average. The measure asks again with all rows.</li>
+            <li>Choose <strong>Cities</strong>, and rows by Quarter. How many different cities ordered in each quarter?</li>
+            </ol>
+            <p>A normal PivotTable field cannot do this safely: once written, a measure is right in every table, chart and slicer.</p>
+        </section>
+
+        <section>
+            <h2 id="write-one">Write one</h2>
+            <div class="walk">
+            <p>Your first measure</p>
+            <ol class="walk-steps">
+            <li><strong>1. Open</strong>
+            <div class="walk-state">
+            <p>Choose <strong>Power Pivot → Measures → New Measure</strong>. Or right-click the table name in the PivotTable fields → <strong>Add Measure</strong>.</p>
+            </div></li>
+            <li><strong>2. Table and name</strong>
+            <div class="walk-state">
+            <p>Table: <code>Sales</code>. Name: <code>Income</code>. Good names say what you see in the report.</p>
+            </div></li>
+            <li><strong>3. Formula</strong>
+            <div class="walk-state">
+            <p><code>=SUM(Sales[Amount])</code></p>
+            <p>Columns always have their table in front: <code>Sales[Amount]</code>. Measures stand alone in brackets: <code>[Income]</code>.</p>
+            </div></li>
+            <li><strong>4. Format</strong>
+            <div class="walk-state">
+            <p>Choose the format here, for example a whole number with a separator. Every report then uses it.</p>
+            </div></li>
+            <li><strong>5. Check</strong>
+            <div class="walk-state">
+            <p>Click <strong>Check formula</strong>, then OK. The measure appears in the list with the sign <em>fx</em>.</p>
+            </div></li>
+            </ol>
+            </div>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Function</th><th scope="col">Gives</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code>, <code>MAX</code></td><td>A result of one column</td></tr>
+            <tr><td><code>COUNTROWS(Sales)</code></td><td>The number of rows</td></tr>
+            <tr><td><code>DISTINCTCOUNT(Sales[Shop])</code></td><td>How many different values</td></tr>
+            <tr><td><code>DIVIDE(a, b, 0)</code></td><td>a / b, without an error when b is 0</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>In Power Pivot books you often see <code>Income := SUM(Sales[Amount])</code>. This is the way to write it in the lower part of the Power Pivot window.</p>
+            <h3 id="build-on-what-you-have">Build on what you have</h3>
+            <p>A measure can use other measures. Small steps are easy to check:</p>
+            <p class="label">dax</p>
+            <pre><code>Income  := SUM(Sales[Amount])
+Orders  := COUNTROWS(Sales)
+Average := DIVIDE([Income], [Orders])</code></pre>
+            <p>If tomorrow “income” should be without tax, you change one line.</p>
+        </section>
+
+        <section>
+            <h2 id="sumx-row-by-row">SUMX: row by row</h2>
+            <p>What if there is no column Amount? <code>SUMX</code> goes through a table, calculates for each row, and adds the results.</p>
+            <div class="walk">
+            <p>SUMX(Sales, Sales[Quantity] * RELATED(Products[Price]))</p>
+            <ol class="walk-steps">
+            <li><strong>Row 1</strong>
+            <div class="walk-state">
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">Quantity</th><th scope="col">Price from Products</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>P10</td><td>12</td><td>20</td><td><strong>240</strong></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>RELATED</code> follows the relationship and brings the price of P10, like a lookup.</p>
+            </div></li>
+            <li><strong>Row 2</strong>
+            <div class="walk-state">
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">Quantity</th><th scope="col">Price from Products</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>P10</td><td>12</td><td>20</td><td>240</td></tr>
+            <tr><td>P40</td><td>5</td><td>60</td><td><strong>300</strong></td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div></li>
+            <li><strong>Row 3</strong>
+            <div class="walk-state">
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Code</th><th scope="col">Quantity</th><th scope="col">Price from Products</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>P10</td><td>12</td><td>20</td><td>240</td></tr>
+            <tr><td>P40</td><td>5</td><td>60</td><td>300</td></tr>
+            <tr><td>P10</td><td>20</td><td>20</td><td><strong>400</strong></td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div></li>
+            <li><strong>Sum</strong>
+            <div class="walk-state">
+            <p>240 + 300 + 400 = <strong>940</strong>. No column was written, only the result.</p>
+            </div></li>
+            </ol>
+            </div>
+            <p><code>AVERAGEX</code>, <code>COUNTX</code>, <code>MINX</code> and <code>MAXX</code> work the same way: table first, then the calculation for each row.</p>
+            <div class="choice">
+            <p>Why not <code>SUM(Sales[Quantity]) * SUM(Products[Price])</code>?</p>
+            <ul>
+            <li>It is the same, only shorter <span class="why">Try it with the rows above: 37 pieces times 80 is 2,960, not 940.</span></li>
+            <li data-right>It multiplies two totals <span class="why">(right) Each row must first use its own price. Then you add.</span></li>
+            <li>SUM works only with one table <span class="why">It is allowed. The result is simply wrong.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="measure-or-calculated-column">Measure or calculated column?</h2>
+            <p>A <strong>calculated column</strong> is written in the Power Pivot window, and gives one value for each row:</p>
+            <p class="label">dax</p>
+            <pre><code>Size = IF(Sales[Quantity] &gt;= 20, &quot;Large&quot;, &quot;Small&quot;)</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col"></th><th scope="col">Measure</th><th scope="col">Calculated column</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Calculated</td><td>When a report needs it</td><td>At each refresh, and stored</td></tr>
+            <tr><td>Memory</td><td>Almost none</td><td>Every row costs space</td></tr>
+            <tr><td>Use in rows, columns, slicers</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Use for</td><td>Sums, averages, shares</td><td>Groups and labels</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Rule: a number in the <strong>values</strong> is a measure. Something to <strong>filter or group by</strong> is a column.</p>
+            <div class="choice">
+            <p>You want a slicer with “Large” and “Small” orders. What do you need?</p>
+            <ul>
+            <li>A measure <span class="why">A measure gives numbers for the values. It cannot be a slicer.</span></li>
+            <li data-right>A calculated column <span class="why">(right) The slicer needs a value in every row.</span></li>
+            <li>A second PivotTable <span class="why">The value is missing in the data. A table does not create it.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Profit margin as a column, then averaged:</strong> a small and a large order would count the same. Write a measure: <code>DIVIDE([Profit], [Income])</code>.</li>
+            <li>**<code>/</code> instead of <code>DIVIDE</code>:** an empty month gives an error.</li>
+            <li>**<code>Sales[Income]</code> for a measure:** write measures without a table, and columns with one. Then everybody sees the difference.</li>
+            <li><strong>A sum of codes:</strong> Power Pivot offers to add every number. Order numbers and years are not amounts.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <figure class="pivot">
+            <figcaption>Task 1: The right measure</figcaption>
+            <p>In which <strong>category</strong> do people buy the most pieces <strong>per order</strong>?</p>
+            <div class="pivot-result">
+            <table class="pivot-table"><thead><tr><th scope="col">City</th><th scope="col">Income</th></tr></thead><tbody><tr><th scope="row">Delhi</th><td data-cell="0,0">₹8,050</td></tr><tr><th scope="row">Hyderabad</th><td data-cell="1,0">₹6,910</td></tr><tr><th scope="row">Mumbai</th><td data-cell="2,0">₹7,925</td></tr><tr><th scope="row">Pune</th><td data-cell="3,0">₹4,150</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="4,0">₹27,035</td></tr></tbody></table>
+            </div>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["City"],"values":[{"measure":"Income"}]},"free":1,"measures":[{"name":"Income","spec":"sum Amount","dax":"SUM(Sales[Amount])","format":"₹#,##0"},{"name":"Orders","spec":"count","dax":"COUNTROWS(Sales)","format":"0"},{"name":"Pieces","spec":"sum Quantity","dax":"SUM(Sales[Quantity])","format":"0"},{"name":"Pieces per order","spec":"divide [Pieces] [Orders]","dax":"DIVIDE([Pieces], [Orders])","format":"0.0"},{"name":"Items","spec":"distinct Item","dax":"DISTINCTCOUNT(Sales[Item])","format":"0"}],"task":{"setup":{"rows":["Category"],"values":[{"measure":"Pieces per order"}]},"done":"The total is calculated with all orders, not from the three lines."}}</script>
+            </figure>
+            <div class="choice">
+            <p>Task 2: Which formula counts the days on which something was sold?</p>
+            <ul>
+            <li><code>COUNTROWS(Sales)</code> <span class="why">That counts the orders. Several orders can have the same date.</span></li>
+            <li data-right><code>DISTINCTCOUNT(Sales[Date])</code> <span class="why">(right) Each day counts once.</span></li>
+            <li><code>SUM(Sales[Date])</code> <span class="why">Dates are numbers, but their sum means nothing.</span></li>
+            </ul>
+            </div>
+            <div class="choice">
+            <p>Task 3: The cost stands in the table Products, the quantity in Sales. Which measure gives the total cost?</p>
+            <ul>
+            <li><code>SUM(Sales[Quantity]) * SUM(Products[Cost])</code> <span class="why">This multiplies totals.</span></li>
+            <li data-right><code>SUMX(Sales, Sales[Quantity] * RELATED(Products[Cost]))</code> <span class="why">(right) Row by row, each with its own cost.</span></li>
+            <li><code>SUMX(Products, Products[Cost])</code> <span class="why">This adds the price list, and nobody asked how much was sold.</span></li>
+            </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="in-your-excel">In your Excel</h2>
+            <div class="workbook">
+            <p class="files"><a href="first-measures-starter.xlsx" download>Download the starter workbook</a> <a href="first-measures-solution.xlsx" download>Download the solution</a></p>
+            <ol>
+            <li>The starter already has the Data Model with its relationships.</li>
+            <li>Write the measures <code>Income</code> and <code>Cost</code> with <code>SUMX</code> and <code>RELATED</code>.</li>
+            <li>Build on them: <code>Profit</code>, <code>Margin</code>, <code>Orders</code>, <code>Average order</code> and <code>Days with sales</code>.</li>
+            <li>Insert a PivotTable from the Data Model with category and item, and all measures.</li>
+            <li>Which item has the best margin, and which one brings the most profit?</li>
+            <li>Compare the totals with the values below.</li>
+            </ol>
+            <p>Your values should be:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Income</td><td>₹273,335</td></tr>
+            <tr><td>Profit</td><td>₹148,485</td></tr>
+            <tr><td>Margin</td><td>54.3%</td></tr>
+            <tr><td>Average order</td><td>₹456</td></tr>
+            <tr><td>Days with sales</td><td>408</td></tr>
+            </tbody>
+            </table>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <details class="quiz">
+            <summary>What is a measure?</summary>
+            <p>A formula that the report calculates again for each cell, with the rows that belong to it.</p>
+            </details>
+            <details class="quiz">
+            <summary>What does <code>SUMX</code> do?</summary>
+            <p>It goes through a table, calculates for each row, and adds the results.</p>
+            </details>
+            <details class="quiz">
+            <summary>What does <code>RELATED</code> do?</summary>
+            <p>It follows a relationship and takes the value from the other table.</p>
+            </details>
+            <details class="quiz">
+            <summary>When do you need a calculated column?</summary>
+            <p>When you want to filter or group by the result.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A measure is one question that works everywhere. <code>SUM</code>, <code>COUNTROWS</code> and <code>DISTINCTCOUNT</code> begin, <code>DIVIDE</code> protects against empty months, and <code>SUMX</code> with <code>RELATED</code> calculates row by row. Measures build on measures. Columns are for groups, measures are for values.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when your work needs it. You can skip this on your first read.</p>
+            <h3 id="kpis">KPIs</h3>
+            <p>In the Power Pivot window, right-click a measure → <strong>Create KPI</strong>. You choose a target and two limits, and the PivotTable shows a green, yellow or red sign.</p>
+            <h3 id="implicit-measures">Implicit measures</h3>
+            <p>If you drag a number to the values, Excel creates a hidden measure such as <code>Sum of Quantity</code>. It works, but other measures cannot use it, and its format gets lost. Write your own.</p>
+            <h3 id="relatedtable">RELATEDTABLE</h3>
+            <p><code>RELATED</code> goes from the many side to the one side. <code>RELATEDTABLE(Sales)</code> goes back: all orders of the current product. <code>COUNTROWS(RELATEDTABLE(Sales))</code> in the table Products counts them.</p>
+            <h3 id="blank">BLANK</h3>
+            <p>DAX has no empty text for a missing number, but <code>BLANK()</code>. <code>BLANK() + 5</code> is 5. Rows in which all measures are blank don't appear in the PivotTable, so don't replace blanks with 0 without a reason.</p>
+            <h3 id="the-same-language-in-power-bi">The same language in Power BI</h3>
+            <p>Power BI Desktop uses the same Data Model, the same Power Query and the same DAX. You can import a workbook with its model: <strong>File → Import → Power Query, Power Pivot, Power View</strong>.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../44-Data-Models/index.html">← Previous: Data Models</a>
+            <a href="../../index.html#lessons">All lessons</a>
+            <a rel="next" href="../46-DAX-Context-and-Time/index.html">Next: DAX Context and Time →</a>
+        </nav>
+    </footer>
+</body>
+</html>
