@@ -278,7 +278,7 @@
 
         drawGrid() {
             const { rows, cols } = this.book.sheets.get(this.sheet);
-            const key = `${this.sheet} ${rows} ${cols}`;
+            const key = [this.sheet, rows, cols, ...this.book.sheets.keys()].join("\n"); // a macro can add a sheet
             if (key === this.drawn) return;
             this.drawn = key;
             const head = make("tr", {}, make("td", { className: "xl-corner", title: "Select all" }));
@@ -687,8 +687,13 @@
             if (!this.past.length) return;
             this.stopEditing();
             this.closeWalk();
+            this.code?.stop(); // a macro that waits for its next line belongs to the newer workbook
             ({ book: this.book, looks: this.looks, filters: this.filters } = this.past.pop());
             this.panel.hidden = true;
+            if (!this.book.sheets.has(this.sheet)) { // the open sheet came from a macro
+                this.sheet = [...this.book.sheets.keys()][0];
+                this.active = this.end = { r: 1, c: 1 };
+            }
             this.refresh();
             this.say("Undone.");
         }
