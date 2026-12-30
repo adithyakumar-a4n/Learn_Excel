@@ -99,6 +99,7 @@
         cell.append(select);
     };
     Sheet.afterRender = (sheet) => {
+        sheet.showFormat?.();
         if (!sheet.options.table || !sheet.cells) return;
         const cells = E.cellsOf(sheet.options.table);
         for (let c = cells[0].c; c <= cells.at(-1).c; c++) {
@@ -274,11 +275,13 @@
         const custom = button("Use code", () => setCode(code.value));
         code.addEventListener("keydown", (event) => { if (event.key === "Enter") setCode(code.value); });
         const bar = make("div", { className: "xl-panel xl-form" });
+        const lists = { format: list };
         if (!sheet.tools.has("codes")) {
             const fill = choose({ "": "No fill", green: "Green", yellow: "Yellow", blue: "Blue", grey: "Grey", dark: "Dark green" }, "");
             fill.addEventListener("change", () => each(() => ({ fill: fill.value })));
             const align = choose({ "": "Normal", left: "Left", center: "Centre", right: "Right" }, "");
             align.addEventListener("change", () => each(() => ({ align: align.value })));
+            Object.assign(lists, { fill, align });
             bar.append(
                 button("Bold", () => each((look) => ({ bold: !look.bold }))),
                 button("Italic", () => each((look) => ({ italic: !look.italic }))),
@@ -287,6 +290,23 @@
                 labelled("Fill", fill), labelled("Align", align));
         }
         bar.append(labelled("Number format", list), code, custom);
+        // The lists show the look of the selected cells, and nothing if the cells differ or have another format.
+        // Otherwise, a list that already says Currency could not give Currency to the next cell.
+        sheet.showFormat = () => {
+            const { r1, r2, c1, c2 } = sheet.area;
+            const looks = sheet.looks[sheet.sheet];
+            for (const [part, control] of Object.entries(lists)) {
+                const found = new Set();
+                for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) found.add(looks.get(`${r},${c}`)?.[part] || "");
+                const [own] = found;
+                control.value = found.size > 1 ? null : own === "General" ? "" : own;
+            }
+        };
+        const old = sheet.resetForm;
+        sheet.resetForm = () => {
+            old?.();
+            code.value = "";
+        };
         const { formatTask } = sheet.options;
         if (formatTask) sheet.buttons.prepend(button("Check my format", () => {
             const wrong = E.cellsOf(formatTask.range).find(({ r, c }) => {
