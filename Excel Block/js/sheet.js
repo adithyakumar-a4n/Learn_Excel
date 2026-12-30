@@ -1087,7 +1087,8 @@
 
         // ---------- "Try this" buttons ----------
 
-        act({ set = {}, select, note = "", sheet = this.sheet }) {
+        // The cells of a button belong to the sheet that is open at the start, not to the tab somebody chose.
+        act({ set = {}, select, note = "", sheet = this.options.sheet ?? [...this.start.sheets.keys()][0] }) {
             if (this.editing) this.stopEditing();
             this.closeWalk();
             if (sheet !== this.sheet) this.openSheet(sheet);
