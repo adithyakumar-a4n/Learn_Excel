@@ -254,6 +254,7 @@
             this.looks = Object.fromEntries(Object.entries(this.startLooks).map(([name, looks]) => [name, new Map(looks)]));
             this.rules = structuredClone(this.options.rules ?? []);
             this.filters = {};
+            this.panel.hidden = true; // its boxes belong to the old filters
             this.past = [];
             this.resetForm?.();
             this.sheet = this.options.sheet ?? [...this.book.sheets.keys()][0];
@@ -668,7 +669,11 @@
             this.say(message ?? this.describe(r, c));
         }
         remember() {
-            this.past.push({ book: this.book.clone(), looks: Object.fromEntries(Object.entries(this.looks).map(([name, looks]) => [name, new Map(looks)])) });
+            this.past.push({
+                book: this.book.clone(),
+                looks: Object.fromEntries(Object.entries(this.looks).map(([name, looks]) => [name, new Map(looks)])),
+                filters: Object.fromEntries(Object.entries(this.filters).map(([column, off]) => [column, new Set(off)])),
+            });
             if (this.past.length > 50) this.past.shift();
         }
         // Explain an error in plain words.
@@ -682,7 +687,8 @@
             if (!this.past.length) return;
             this.stopEditing();
             this.closeWalk();
-            ({ book: this.book, looks: this.looks } = this.past.pop());
+            ({ book: this.book, looks: this.looks, filters: this.filters } = this.past.pop());
+            this.panel.hidden = true;
             this.refresh();
             this.say("Undone.");
         }
