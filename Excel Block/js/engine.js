@@ -95,12 +95,13 @@
         return Boolean(value);
     }
 
-    // Numbers come before text, and text before FALSE and TRUE. Capital letters make no difference.
-    const rank = (value) => (typeof value === "number" ? 0 : typeof value === "string" ? 1 : 2);
+    // Numbers come before text, text before FALSE and TRUE, and errors are last. Capital letters make no difference.
+    const rank = (value) => (typeof value === "number" ? 0 : typeof value === "string" ? 1 : isErr(value) ? 3 : 2);
     function compare(a, b) {
         if (a === null) a = typeof b === "string" ? "" : typeof b === "boolean" ? false : 0;
         if (b === null) b = typeof a === "string" ? "" : typeof a === "boolean" ? false : 0;
         if (rank(a) !== rank(b)) return rank(a) - rank(b);
+        if (isErr(a)) return 0; // all errors are equal when Excel sorts
         if (typeof a === "number") return tidy(a) - tidy(b);
         if (typeof a === "boolean") return a - b;
         const [x, y] = [a.toLowerCase(), b.toLowerCase()];
