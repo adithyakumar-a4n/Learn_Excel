@@ -288,7 +288,7 @@
         }
         bar.append(labelled("Number format", list), code, custom);
         const { formatTask } = sheet.options;
-        if (formatTask) bar.append(button("Check my format", () => {
+        if (formatTask) sheet.buttons.prepend(button("Check my format", () => {
             const wrong = E.cellsOf(formatTask.range).find(({ r, c }) => {
                 const mine = sheet.looks[sheet.sheet].get(`${r},${c}`)?.format ?? "";
                 const value = sheet.book.get(sheet.sheet, r, c);

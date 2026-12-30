@@ -117,10 +117,11 @@
                 box.after(this.chart);
             }
 
-            if (this.options.task) this.buttons.append(
-                button("Check my answer", () => this.check()),
-                button("Hint", () => this.giveHint()),
-            );
+            if (this.options.task) {
+                // A task about formats has its own check: “Check my format” in extras.js.
+                if (!this.options.formatTask) this.buttons.append(button("Check my answer", () => this.check()));
+                this.buttons.append(button("Hint", () => this.giveHint()));
+            }
             if (this.tools.has("copy")) {
                 this.buttons.append(button("Copy down", () => this.copyOn(1, 0)));
                 if (this.options.copyRight) this.buttons.append(button("Copy right", () => this.copyOn(0, 1)));
