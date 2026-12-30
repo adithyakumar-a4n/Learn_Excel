@@ -180,12 +180,12 @@
             <div class="scroll">
             <table data-name="Sum">
             <tr><th>Item</th><th>Shown</th><th>Real</th></tr>
-            <tr><td>A</td><td data-input="10.4" data-format="0">10</td><td></td></tr>
-            <tr><td>B</td><td data-input="10.4" data-format="0">10</td><td></td></tr>
-            <tr><td>Total</td><td data-input="=B2+B3" data-format="0">21</td><td></td></tr>
+            <tr><td>A</td><td data-input="10.4" data-format="0">10</td><td data-format="0.0"></td></tr>
+            <tr><td>B</td><td data-input="10.4" data-format="0">10</td><td data-format="0.0"></td></tr>
+            <tr><td>Total</td><td data-input="=B2+B3" data-format="0">21</td><td data-format="0.0"></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Show the decimals","set":{"B2":"10.4","B3":"10.4","C2":"=B2","C3":"=B3","C4":"=B4"},"select":"C4","note":"Column C shows the real values: 10.4 + 10.4 = 20.8."},{"label":"Round the values","set":{"B2":"=ROUND(10.4,0)","B3":"=ROUND(10.4,0)"},"select":"B4","note":"ROUND changes the value itself. Now 10 + 10 = 20."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Show the decimals","set":{"B2":"10.4","B3":"10.4","C2":"=B2","C3":"=B3","C4":"=B4"},"select":"C4","note":"Column C shows the real values: 10.4 + 10.4 = 20.8."},{"label":"Round the values","set":{"B2":"=ROUND(10.4,0)","B3":"=ROUND(10.4,0)","C2":"=B2","C3":"=B3","C4":"=B4"},"select":"B4","note":"ROUND changes the value itself. Now 10 + 10 = 20."}]}</script>
             </figure>
             <p>The sheet says 10 + 10 = 21. The format hides the decimals, but the sum uses them. Decide what you need: a rounded look, or rounded values with <code>ROUND</code> from <a href="../07-Essential-Functions/index.html">Essential Functions</a>.</p>
         </section>
