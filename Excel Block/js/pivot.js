@@ -274,7 +274,11 @@
         }
 
         function render() {
+            // The controls are made again, so give the focus back to the one that somebody uses.
+            const parts = () => [...controls.querySelectorAll("select, button")];
+            const used = parts().indexOf(document.activeElement);
             drawControls();
+            parts()[used]?.focus({ preventScroll: true });
             result.innerHTML = toHtml(config, setup, slicers);
             const { grid, lines, columns } = compute(config, setup, slicers);
             for (const cell of result.querySelectorAll("[data-cell]")) {
