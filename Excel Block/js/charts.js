@@ -18,7 +18,8 @@
 
     // Round steps for an axis, such as 0, 20, 40, 60.
     function ticks(low, high, about = 5) {
-        const span = high - low || 1;
+        if (high === low) high = low + (Math.abs(low) || 1); // all values are equal: the axis still needs a height
+        const span = high - low;
         const raw = span / about;
         const base = 10 ** Math.floor(Math.log10(raw));
         const step = [1, 2, 2.5, 5, 10].find((n) => n * base >= raw) * base;
@@ -39,6 +40,18 @@
     function draw(box, { type, title = "", labels, series, start = 0, format = short, xTitle = "", yTitle = "", groups }) {
         // On a phone the drawing is narrower, so that its words stay large enough to read.
         const narrow = (box.clientWidth || innerWidth) < 480;
+        // Text and errors have no size. Some charts leave a gap for them, and the others count them as 0, as Excel does.
+        const whole = ["pie", "doughnut", "treemap", "sunburst", "pareto", "funnel"].includes(type); // they show shares
+        if (whole || ["bar", "stacked", "share", "combo", "waterfall"].includes(type)) {
+            series = series.map((one) => ({ ...one, values: one.values.map((value) => (typeof value === "number" ? (whole ? Math.max(value, 0) : value) : 0)) }));
+            if (whole && !series[0].values.some(Boolean)) return box.replaceChildren("This chart needs numbers greater than 0.");
+        }
+        if (["scatter", "bubble"].includes(type)) { // a point needs all its numbers
+            const good = series[0].values.map((_, i) => series.every(({ values }) => typeof values[i] === "number"));
+            series = series.map((one) => ({ ...one, values: one.values.filter((_, i) => good[i]) }));
+            labels = labels.filter((_, i) => good[i]);
+            if (!good.some(Boolean)) return box.replaceChildren("There are no complete points to draw.");
+        }
         const [W, H] = [narrow ? 360 : 640, 320];
         const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${NAMES[type]} chart: ${title}` });
         const tip = Object.assign(document.createElement("div"), { className: "chart-tip", hidden: true });
@@ -133,7 +146,7 @@
                     words(area.left - 8, area.top + step * (i + 0.5) + 4, cut(label, narrow ? 13 : 16), "end");
                     series.forEach(({ name, values }, s) => {
                         const top = area.top + step * (i + 0.5) + (s - series.length / 2) * height + 1;
-                        note(svg("path", { d: barPath(x(0), top, Math.max(x(values[i]) - x(0), 0.5), height - 2, "right"), fill: colour(s) }), say(label, series.length > 1 ? name : "", values[i]));
+                        note(svg("path", { d: barPath(Math.min(x(0), x(values[i])), top, Math.max(Math.abs(x(values[i]) - x(0)), 0.5), height - 2, values[i] < 0 ? "" : "right"), fill: colour(s) }), say(label, series.length > 1 ? name : "", values[i]));
                     });
                 });
             },
@@ -172,10 +185,13 @@
             },
             area() { kinds.line(true); },
             combo() {
-                const y = yAxis(0, Math.max(...all));
+                const y = yAxis(Math.min(0, ...all), Math.max(0, ...all));
                 const { step, middle } = band(labels.length);
                 const width = Math.min(36, step * 0.6);
-                labels.forEach((label, i) => note(svg("path", { d: barPath(middle(i) - width / 2, y(series[0].values[i]), width, Math.max(area.bottom - y(series[0].values[i]), 0.5), "up"), fill: COLOURS[0] }), say(label, series[0].name, series[0].values[i])));
+                labels.forEach((label, i) => {
+                    const value = series[0].values[i];
+                    note(svg("path", { d: barPath(middle(i) - width / 2, Math.min(y(value), y(0)), width, Math.max(Math.abs(y(0) - y(value)), 0.5), value < 0 ? "down" : "up"), fill: COLOURS[0] }), say(label, series[0].name, value));
+                });
                 series.slice(1).forEach(({ name, values }, s) => {
                     root.append(svg("path", { d: values.map((value, i) => `${i ? "L" : "M"}${middle(i)} ${y(value)}`).join(""), fill: "none", stroke: COLOURS[s + 1], "stroke-width": 2 }));
                     values.forEach((value, i) => note(svg("circle", { cx: middle(i), cy: y(value), r: 5, fill: COLOURS[s + 1], stroke: "#fff", "stroke-width": 2 }), say(labels[i], name, value)));
@@ -211,7 +227,7 @@
                 words((area.left + area.right) / 2, H - 6, xTitle || series[0].name, "middle", "title");
                 if (!yTitle) words(4, 12, series[1].name, "start", "title");
                 const most = bubbles ? Math.max(...sizes) : 1;
-                xs.forEach((value, i) => note(svg("circle", { cx: x(value), cy: y(ys[i]), r: bubbles ? 5 + 22 * Math.sqrt(sizes[i] / most) : 5, fill: one, "fill-opacity": bubbles ? 0.55 : 0.8, stroke: "#fff", "stroke-width": 2 }),
+                xs.forEach((value, i) => note(svg("circle", { cx: x(value), cy: y(ys[i]), r: bubbles ? 5 + 22 * Math.sqrt(most > 0 ? Math.max(sizes[i], 0) / most : 0) : 5, fill: one, "fill-opacity": bubbles ? 0.55 : 0.8, stroke: "#fff", "stroke-width": 2 }),
                     `${labels[i] !== undefined ? `${labels[i]}: ` : ""}${series[0].name} ${showX(value)}, ${series[1].name} ${showY(ys[i])}${bubbles ? `, ${series[2].name} ${showSize(sizes[i])}` : ""}`));
                 legend = [];
             },
@@ -298,21 +314,22 @@
             funnel() {
                 const values = series[0].values;
                 const step = (H - 20) / values.length;
+                const full = values[0] || Math.max(...values);
                 const [middle, most, left, right] = narrow ? [180, 150, 98, 262] : [330, 330, 150, 510];
                 values.forEach((value, i) => {
-                    const width = Math.max((value / values[0]) * most, 2);
+                    const width = Math.max((value / full) * most, 2);
                     note(svg("rect", { x: middle - width / 2, y: 10 + step * i + 2, width, height: step - 4, rx: 4, fill: one }), say(labels[i], "", value));
                     words(left, 10 + step * (i + 0.5) + 4, cut(labels[i], narrow ? 14 : 20), "end");
-                    words(right, 10 + step * (i + 0.5) + 4, `${format(value)}  (${Math.round((value / values[0]) * 100)}%)`, "start");
+                    words(right, 10 + step * (i + 0.5) + 4, `${format(value)}  (${Math.round((value / full) * 100)}%)`, "start");
                 });
             },
             treemap() {
-                const items = labels.map((label, i) => ({ label, value: series[0].values[i] })).sort((a, b) => b.value - a.value);
+                const items = labels.map((label, i) => ({ label, value: series[0].values[i], group: groups?.[i] })).sort((a, b) => b.value - a.value);
                 const names = groups ? [...new Set(groups)] : [];
                 const place = (list, x, y, w, h) => {
                     if (list.length === 1) {
-                        const [{ label, value }] = list;
-                        const g = groups ? names.indexOf(groups[labels.indexOf(label)]) : 0;
+                        const [{ label, value, group }] = list;
+                        const g = groups ? names.indexOf(group) : 0;
                         note(svg("rect", { x: x + 1, y: y + 1, width: Math.max(w - 2, 1), height: Math.max(h - 2, 1), rx: 3, fill: groups ? COLOURS[g] : "#b9dcc7" }), say(label, groups ? names[g] : "", value));
                         if (w > 50 && h > 34) {
                             words(x + 9, y + 20, cut(label, Math.floor(w / 8)), "start", "inside");
@@ -429,7 +446,7 @@
         draw(sheet.chartBox, {
             type, title, series, format, start: chart.start ?? 0, xTitle: chart.xTitle, yTitle: chart.yTitle,
             labels: rows.map((r) => (chart.plain ? "" : sheet.show(r, first, name))),
-            groups: groups ? rows.map((r) => String(read(r, a.c))) : undefined,
+            groups: groups ? rows.map((r) => sheet.show(r, a.c, name)) : undefined,
         });
     }
 
