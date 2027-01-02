@@ -522,6 +522,23 @@
             <p>When the cell that a lookup finds is empty, the formula shows <code>0</code>. If an empty cell and a zero mean different things in your data, test for it: <code>=IF(XLOOKUP(…)=&quot;&quot;,&quot;&quot;,XLOOKUP(…))</code>.</p>
             <h3 id="without-xlookup">Without XLOOKUP</h3>
             <p><code>=INDEX(F2:F5,MATCH(A2,D2:D5,0))</code> does the same work in every version. The lesson <a href="../19-Flexible-Lookups/index.html">Flexible Lookups</a> explains it.</p>
+            <h3 id="the-same-idea-in-python-and-sql">The same idea in Python and SQL</h3>
+            <p>A lookup connects two tables with a shared code. Every tool for data can do this, only the name is different:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Tool</th><th scope="col">Name</th><th scope="col">Brings the price to each order</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Excel</td><td>Lookup</td><td><code>=XLOOKUP(A2,Products!A:A,Products!B:B)</code></td></tr>
+            <tr><td>SQL</td><td>Join</td><td><code>FROM orders LEFT JOIN products ON products.Code = orders.Code</code></td></tr>
+            <tr><td>Python with pandas</td><td>Merge</td><td><code>orders.merge(products, on=&quot;Code&quot;, how=&quot;left&quot;)</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>One thing differs. <code>XLOOKUP</code> takes the first match. A join and a merge take <strong>every</strong> match, so a code that is twice in the product list gives two rows.</p>
+            <p><strong>When to use which?</strong> Excel fits when you want to see and change the numbers yourself. SQL fits when the data already lies in a database. Python fits when the same work comes back every week, or the table is too long for a sheet.</p>
+            <p>Next step when you want it: <a href="https://adithyakumar-a4n.github.io/Learn_Python/Blocks/4-Pandas/17-Merging-and-Joining/">Merging and Joining in Learn Python</a>. New to Python? <a href="https://adithyakumar-a4n.github.io/Learn_Python/Blocks/1-Core-Python/00-Getting-Started/">Begin here</a>.</p>
         </section>
 
 

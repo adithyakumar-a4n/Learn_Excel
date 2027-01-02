@@ -1249,10 +1249,14 @@ globalThis.TOPICS = [
    [
     "Without XLOOKUP",
     "without-xlookup"
+   ],
+   [
+    "The same idea in Python and SQL",
+    "the-same-idea-in-python-and-sql"
    ]
   ],
   "recap": "<p><code>XLOOKUP(what, where, result)</code> finds a value in one range and brings back the value from the same place in another. Lock the ranges with <code>$</code> before you copy. Add a fourth part for missing values, and use <code>-1</code> for bands. In <code>VLOOKUP</code>, end with <code>FALSE</code>.</p>",
-  "words": "XLOOKUP VLOOKUP FALSE IFERROR IFNA TRUE HLOOKUP LOOKUP",
+  "words": "XLOOKUP VLOOKUP FALSE IFERROR IFNA TRUE HLOOKUP LOOKUP FROM",
   "quiz": [
    [
     "Which three parts does every XLOOKUP need?",
@@ -2945,10 +2949,14 @@ globalThis.TOPICS = [
    [
     "Data checks",
     "data-checks"
+   ],
+   [
+    "The same steps in Python and SQL",
+    "the-same-steps-in-python-and-sql"
    ]
   ],
   "recap": "<p>Append puts tables below each other and matches columns by name. Merge adds columns with a key, and the join decides which rows stay. Count the rows before and after. A folder query reads all files, and a full join finds every difference between two lists.</p>",
-  "words": "VSTACK",
+  "words": "VSTACK UNION LEFT JOIN GROUP",
   "quiz": [
    [
     "What is the difference between Append and Merge?",

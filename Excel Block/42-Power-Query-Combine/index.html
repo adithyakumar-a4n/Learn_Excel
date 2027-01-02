@@ -458,6 +458,22 @@
             <p>Tick <strong>Use fuzzy matching</strong> in the merge window. The similarity goes from 0 to 1, and 0.8 is the normal limit. A table with the columns From and To can teach it special cases, such as Bombay and Mumbai.</p>
             <h3 id="data-checks">Data checks</h3>
             <p>Make a small query for each rule: rows without a match, duplicates in the key, amounts below zero. Load them on a sheet named <code>Checks</code>. When all are empty, the month is clean.</p>
+            <h3 id="the-same-steps-in-python-and-sql">The same steps in Python and SQL</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr><th scope="col">Power Query</th><th scope="col">pandas</th><th scope="col">SQL</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Append</td><td><code>pd.concat([may, june])</code></td><td><code>UNION ALL</code></td></tr>
+            <tr><td>Merge, left outer</td><td><code>orders.merge(products, how=&quot;left&quot;)</code></td><td><code>LEFT JOIN</code></td></tr>
+            <tr><td>Merge, inner</td><td><code>orders.merge(products)</code></td><td><code>JOIN</code></td></tr>
+            <tr><td>Group by</td><td><code>sales.groupby(&quot;City&quot;)</code></td><td><code>GROUP BY</code></td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>When is Power Query enough?</strong> When the result belongs in a workbook and a person presses Refresh. <strong>When is Python better suited?</strong> When the work must run at night without Excel, needs tests, or ends in something else than a sheet, such as an e-mail or a web page. Many teams use both: Python prepares the files, and Power Query reads them.</p>
+            <p>To go further, learn pandas in Learn Python: <a href="https://adithyakumar-a4n.github.io/Learn_Python/Blocks/4-Pandas/17-Merging-and-Joining/">Merging and Joining</a>, <a href="https://adithyakumar-a4n.github.io/Learn_Python/Blocks/4-Pandas/18-Concatenating/">Concatenating</a> and <a href="https://adithyakumar-a4n.github.io/Learn_Python/Blocks/4-Pandas/28-Data-Pipelines/">Data Pipelines</a>.</p>
         </section>
 
 
