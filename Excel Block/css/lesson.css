@@ -102,6 +102,7 @@ button, summary { touch-action: manipulation; }
 .projects p { margin: 0.25rem 0; }
 #search { box-sizing: border-box; width: 100%; padding: 0.6rem; font: inherit; border: 1px solid #13241a; }
 .result { margin: 1rem 0; padding: 0.25rem 1.25rem 0.5rem; background: #f0f8f3; border: 1px solid #b7d9c4; }
+.foot-note { margin: 1.5rem 0 1rem; font-size: 0.95rem; }
 .result h3 { margin: 0.5rem 0 0.25rem; }
 .result p { margin: 0.35rem 0; }
 #card { padding: 0.25rem 1.25rem; background: #f0f8f3; }

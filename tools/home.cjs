@@ -202,6 +202,7 @@ ${indent(xl({
         </section>
         <div class="base">
             <p>This course is free to use, change and share.</p>
+            <p>More free courses: <a href="https://adithyakumar-a4n.github.io/Learn_Web_Development/">Learn Web Development</a> and <a href="https://adithyakumar-a4n.github.io/Learn_Python/">Learn Python</a></p>
             <p><a href="https://github.com/adithyakumar-a4n/Learn_Excel/issues">Report a mistake</a></p>
         </div>
     </footer>

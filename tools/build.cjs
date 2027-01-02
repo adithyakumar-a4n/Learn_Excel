@@ -282,9 +282,11 @@ const tidy = (html) => indent(html.replace(/<h3>(.*?)<\/h3>/g, (_, text) => `<h3
 
 // The frame of every page except the home page
 const SITE = "https://adithyakumar-a4n.github.io/";
+const more = (title) => `        <p class="foot-note">Found a mistake? <a href="https://github.com/adithyakumar-a4n/Learn_Excel/issues/new?title=${encodeURIComponent(`Mistake in: ${title}`)}">Report it on GitHub</a>. Other free courses: <a href="${SITE}Learn_Web_Development/">Learn Web Development</a> and <a href="${SITE}Learn_Python/">Learn Python</a>.</p>\n`;
 const known = Object.keys(Engine.parts.FUNCTIONS).length;
 function shell({ title, about, up, here, before = "", main, after = "", scripts = SCRIPTS, id = "", kind = "lesson" }) {
     const live = /<figure class="xl/.test(main);
+    const end = after.includes("</footer>") ? after.replace("    </footer>", () => `${more(title)}    </footer>`) : `\n    <footer>\n${more(title)}    </footer>\n${after}`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -330,7 +332,7 @@ ${live ? `        <noscript><p class="needs"><strong>JavaScript is off.</strong>
 ` : ""}${main}
 ${live ? `        <p class="limits">The sheets on this page are for practice. They know ${known} functions, not all of Excel.</p>
 ` : ""}    </main>
-${after}</body>
+${end}</body>
 </html>
 `;
 }
