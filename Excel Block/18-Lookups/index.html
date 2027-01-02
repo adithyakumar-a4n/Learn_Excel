@@ -160,10 +160,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P30</td><td data-input="=XLOOKUP(A2,D2:D5,F2:F5)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td></td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td></td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P30</td><td data-input="=XLOOKUP(A2,D2:D5,F2:F5)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td></td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td></td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Look for P10","set":{"A2":"P10"},"select":"B2","note":"The code changed, so XLOOKUP searched again."},{"label":"Look for P40","set":{"A2":"P40"},"select":"B2","note":"P40 is in the last row of the table."},{"label":"Look for P99","set":{"A2":"P99"},"select":"B2","note":"#N/A means “not available”. P99 is not in the table."}]}</script>
@@ -192,10 +192,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P30</td><td data-input="=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P30</td><td data-input="=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Copy without $","set":{"B2":"=XLOOKUP(A2,D2:D5,F2:F5)","B3":"=XLOOKUP(A3,D3:D6,F3:F6)","B4":"=XLOOKUP(A4,D4:D7,F4:F7)","B5":"=XLOOKUP(A5,D5:D8,F5:F8)"},"select":"B3","note":"In row 3 the search begins at D3, so it never sees P10 in D2."}]}</script>
@@ -211,14 +211,14 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Item</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P99</td><td data-input="=XLOOKUP(A2,D2:D5,E2:E5,&quot;Not on the menu&quot;)">Not on the menu</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td></td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td></td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P99</td><td data-input="=XLOOKUP(A2,D2:D5,E2:E5,&quot;Not in the shop&quot;)">Not in the shop</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td></td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td></td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             </figure>
-            <p>Use a clear text such as “Not on the menu”. An empty text or a 0 can hide a real mistake.</p>
+            <p>Use a clear text such as “Not in the shop”. An empty text or a 0 can hide a real mistake.</p>
         </section>
 
         <section>
@@ -229,10 +229,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Item</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P20</td><td data-input="=XLOOKUP(A2,E2:E5,F2:G5)">Coffee</td><td data-input="" data-format="₹#,##0">₹35</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P20</td><td data-input="=XLOOKUP(A2,E2:E5,F2:G5)">Crayon</td><td data-input="" data-format="₹#,##0">₹35</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Put something in the way","set":{"C2":"here"},"select":"B2","note":"#SPILL! means that the result needs C2, but C2 is not empty. Clear it with Delete."}]}</script>
@@ -248,10 +248,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P30</td><td data-input="=VLOOKUP(A2,D2:F5,3,FALSE)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td></td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td></td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P30</td><td data-input="=VLOOKUP(A2,D2:F5,3,FALSE)" data-format="₹#,##0">₹15</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td></td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td></td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Ask for column 2","set":{"B2":"=VLOOKUP(A2,D2:F5,2,FALSE)"},"select":"B2","note":"Column 2 of the table is the item."},{"label":"Ask for column 4","set":{"B2":"=VLOOKUP(A2,D2:F5,4,FALSE)"},"select":"B2","note":"#REF! appears because the table has only 3 columns."},{"label":"Forget FALSE","set":{"A2":"P25","B2":"=VLOOKUP(A2,D2:F5,3)"},"select":"B2","note":"There is no P25, but you get a price: the one of P20. Without FALSE, VLOOKUP accepts the nearest smaller value."}]}</script>
@@ -310,10 +310,10 @@
             <table data-name="Products">
             <caption>Products</caption>
             <tr><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             </figure>
@@ -351,10 +351,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P20</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>P30</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P20</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>P30</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"B2:B5","answer":"=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)","tests":[{"F2":"25"},{"A2":"P30"}],"uses":["LOOKUP"],"hints":["Look for A2, search in D2:D5, and bring back F2:F5.","Lock both ranges with $ before you copy the formula."]}}</script>
@@ -364,10 +364,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Item</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P30</td><td></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>P55</td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>P20</td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>P00</td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P30</td><td></td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>P55</td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>P20</td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>P00</td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"B2:B5","answer":"=XLOOKUP(A2,$D$2:$D$5,$E$2:$E$5,\"Unknown\")","tests":[{"A3":"P40"},{"E3":"Espresso"}],"hints":["Show the item from column E, or the word Unknown.","The fourth part of XLOOKUP is the answer for a missing value. Text needs quotation marks."]}}</script>
@@ -377,10 +377,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>P30</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>P20</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>P30</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>P10</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>P40</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>P20</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"B2:B5","answer":"=VLOOKUP(A2,$D$2:$F$5,3,FALSE)","tests":[{"F4":"18"},{"A5":"P25"}],"uses":["VLOOKUP"],"hints":["The table is D2:F5. In which of its columns is the price?","Begin with =VLOOKUP(A2,$D$2:$F$5, and end with FALSE."]}}</script>
@@ -403,10 +403,10 @@
             <div class="scroll">
             <table data-name="Shop">
             <tr><th>Code</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td data-input="'P20 ">P20 </td><td data-input="=XLOOKUP(A2,D2:D5,F2:F5)" data-format="₹#,##0">#N/A</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td></td><td></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td></td><td></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td data-input="'P20 ">P20 </td><td data-input="=XLOOKUP(A2,D2:D5,F2:F5)" data-format="₹#,##0">#N/A</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td></td><td></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td></td><td></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"B2","answer":"=XLOOKUP(TRIM(A2),D2:D5,F2:F5)","tests":[{"A2":"' P40"},{"F3":"38"}],"hints":["Press Show the search and look closely at the text it looks for.","There is a space at the end of the code. Which function removes extra spaces?"],"done":"TRIM removes the spaces before the search begins."}}</script>
@@ -432,7 +432,7 @@
             <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>D4</code> on the sheet Orders</td><td>Sandwich</td></tr>
+            <tr><td><code>D4</code> on the sheet Orders</td><td>Swing</td></tr>
             <tr><td><code>H2</code> on the sheet Orders</td><td>₹570.00</td></tr>
             <tr><td><code>H6</code> on the sheet Orders</td><td>₹1,785.00</td></tr>
             <tr><td><code>H9</code> on the sheet Orders</td><td>₹120.00</td></tr>
@@ -503,14 +503,14 @@
             <figcaption>The latest price</figcaption>
             <div class="scroll">
             <table data-name="Prices">
-            <tr><th>Day</th><th>Item</th><th>Price</th><td></td><th>Latest price of tea</th></tr>
-            <tr><td>Monday</td><td>Tea</td><td data-input="18" data-format="₹#,##0">₹18</td><td></td><td data-input="=XLOOKUP(&quot;Tea&quot;,B2:B5,C2:C5,,0,-1)" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Monday</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td></tr>
-            <tr><td>Friday</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td></tr>
-            <tr><td>Friday</td><td>Coffee</td><td data-input="38" data-format="₹#,##0">₹38</td><td></td><td></td></tr>
+            <tr><th>Day</th><th>Item</th><th>Price</th><td></td><th>Latest price of van</th></tr>
+            <tr><td>Monday</td><td>Van</td><td data-input="18" data-format="₹#,##0">₹18</td><td></td><td data-input="=XLOOKUP(&quot;Van&quot;,B2:B5,C2:C5,,0,-1)" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Monday</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td></tr>
+            <tr><td>Friday</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td></tr>
+            <tr><td>Friday</td><td>Crayon</td><td data-input="38" data-format="₹#,##0">₹38</td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Search from the start","set":{"E2":"=XLOOKUP(\"Tea\",B2:B5,C2:C5)"},"select":"E2","note":"Now it stops at the first tea, which is the old price."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Search from the start","set":{"E2":"=XLOOKUP(\"Van\",B2:B5,C2:C5)"},"select":"E2","note":"Now it stops at the first van, which is the old price."}]}</script>
             </figure>
             <h3 id="find-a-part-of-a-text">Find a part of a text</h3>
             <p><code>=XLOOKUP(&quot;Cold*&quot;,B2:B5,C2:C5,,2)</code> finds the first item that begins with “Cold”. <code>VLOOKUP</code> with <code>FALSE</code> understands <code>*</code> and <code>?</code> without a setting. To find a real star, write <code>~*</code>.</p>

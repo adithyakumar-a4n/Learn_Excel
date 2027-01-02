@@ -156,9 +156,9 @@
             <div class="scroll">
             <table data-name="Shops" data-rows="9" data-cols="9">
             <tr><th>Delhi</th><th>Sold</th><td></td><th>Pune</th><th>Sold</th><td></td><th>All</th></tr>
-            <tr><td>Tea</td><td>42</td><td></td><td>Tea</td><td>30</td><td></td><td data-input="=VSTACK(A2:B4,D2:E3)">Tea</td></tr>
-            <tr><td>Cake</td><td>18</td><td></td><td>Juice</td><td>25</td><td></td><td data-input="">Cake</td></tr>
-            <tr><td>Dosa</td><td>27</td><td></td><td></td><td></td><td></td><td data-input="">Dosa</td></tr>
+            <tr><td>Van</td><td>42</td><td></td><td>Van</td><td>30</td><td></td><td data-input="=VSTACK(A2:B4,D2:E3)">Van</td></tr>
+            <tr><td>Bear</td><td>18</td><td></td><td>Kazoo</td><td>25</td><td></td><td data-input="">Bear</td></tr>
+            <tr><td>Disc</td><td>27</td><td></td><td></td><td></td><td></td><td data-input="">Disc</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Sorted","set":{"G2":"=SORT(VSTACK(A2:B4,D2:E3),2,-1)"},"select":"G2","note":"One function works on the result of the other."},{"label":"With headings","set":{"G2":"=VSTACK({\"Item\",\"Sold\"},A2:B4,D2:E3)"},"select":"G2","note":"The headings are a small list in curly brackets."}]}</script>
@@ -184,11 +184,11 @@
             <div class="scroll">
             <table data-name="Sales" data-rows="10" data-cols="9">
             <tr><th>Item</th><th>Jan</th><th>Feb</th><th>Mar</th><td></td><th>Result</th></tr>
-            <tr><td>Tea</td><td>42</td><td>51</td><td>47</td><td></td><td data-input="=TAKE(A2:D6,2)">Tea</td></tr>
-            <tr><td>Coffee</td><td>36</td><td>39</td><td>52</td><td></td><td data-input="">Coffee</td></tr>
-            <tr><td>Cake</td><td>18</td><td>22</td><td>25</td><td></td><td></td></tr>
-            <tr><td>Juice</td><td>12</td><td>19</td><td>33</td><td></td><td></td></tr>
-            <tr><td>Dosa</td><td>27</td><td>24</td><td>21</td><td></td><td></td></tr>
+            <tr><td>Van</td><td>42</td><td>51</td><td>47</td><td></td><td data-input="=TAKE(A2:D6,2)">Van</td></tr>
+            <tr><td>Crayon</td><td>36</td><td>39</td><td>52</td><td></td><td data-input="">Crayon</td></tr>
+            <tr><td>Bear</td><td>18</td><td>22</td><td>25</td><td></td><td></td></tr>
+            <tr><td>Kazoo</td><td>12</td><td>19</td><td>33</td><td></td><td></td></tr>
+            <tr><td>Disc</td><td>27</td><td>24</td><td>21</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Last two","set":{"F2":"=TAKE(A2:D6,-2)"},"select":"F2","note":"A minus counts from the end."},{"label":"Without the first","set":{"F2":"=DROP(A2:D6,1)"},"select":"F2","note":"Good for removing a row of headings."},{"label":"Two columns","set":{"F2":"=CHOOSECOLS(A2:D6,4,1)"},"select":"F2","note":"You also decide the order."},{"label":"Top 3","set":{"F2":"=TAKE(SORT(A2:D6,4,-1),3)"},"select":"F2","note":"First sort, then take."},{"label":"One column","set":{"F2":"=TOCOL(B2:D6)"},"select":"F2","note":"All 15 numbers, row after row."}]}</script>
@@ -229,10 +229,10 @@
             <div class="scroll">
             <table data-name="Sales" data-rows="7" data-cols="8">
             <tr><th>Item</th><th>Jan</th><th>Feb</th><th>Mar</th><td></td><th>Largest</th></tr>
-            <tr><td>Tea</td><td>42</td><td>51</td><td>47</td><td></td><td data-input="=BYROW(B2:D5,LAMBDA(row,MAX(row)))">51</td></tr>
-            <tr><td>Coffee</td><td>36</td><td>39</td><td>52</td><td></td><td data-input="">52</td></tr>
-            <tr><td>Cake</td><td>18</td><td>22</td><td>25</td><td></td><td data-input="">25</td></tr>
-            <tr><td>Dosa</td><td>27</td><td>24</td><td>21</td><td></td><td data-input="">27</td></tr>
+            <tr><td>Van</td><td>42</td><td>51</td><td>47</td><td></td><td data-input="=BYROW(B2:D5,LAMBDA(row,MAX(row)))">51</td></tr>
+            <tr><td>Crayon</td><td>36</td><td>39</td><td>52</td><td></td><td data-input="">52</td></tr>
+            <tr><td>Bear</td><td>18</td><td>22</td><td>25</td><td></td><td data-input="">25</td></tr>
+            <tr><td>Disc</td><td>27</td><td>24</td><td>21</td><td></td><td data-input="">27</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Which month was best?","set":{"F2":"=BYROW(B2:D5,LAMBDA(row,XLOOKUP(MAX(row),row,$B$1:$D$1)))"},"select":"F2","note":"The LAMBDA looks for the largest value of its row."},{"label":"Did every month pass 20?","set":{"F2":"=BYROW(B2:D5,LAMBDA(row,AND(row>20)))"},"select":"F2","note":"AND alone would give one answer for the whole table."}]}</script>
@@ -348,17 +348,17 @@
             <div class="scroll">
             <table data-name="Orders" data-rows="12" data-cols="9">
             <tr><th>City</th><th>Item</th><th>Amount</th><td></td><td></td><th data-input="=LET(data,FILTER(A2:C12,A2:A12&lt;&gt;&quot;&quot;),cities,SORT(UNIQUE(CHOOSECOLS(data,1))),sums,MAP(cities,LAMBDA(city,SUM(FILTER(CHOOSECOLS(data,3),CHOOSECOLS(data,1)=city)))),VSTACK({&quot;City&quot;,&quot;Income&quot;},HSTACK(cities,sums),HSTACK(&quot;Total&quot;,SUM(sums))))">City</th></tr>
-            <tr><td>Pune</td><td>Tea</td><td data-input="1200" data-format="₹#,##0">₹1,200</td><td></td><td></td><td data-input="">Delhi</td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td data-input="1800" data-format="₹#,##0">₹1,800</td><td></td><td></td><td data-input="">Mumbai</td></tr>
-            <tr><td>Mumbai</td><td>Tea</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td></td><td data-input="">Pune</td></tr>
-            <tr><td>Delhi</td><td>Dosa</td><td data-input="2400" data-format="₹#,##0">₹2,400</td><td></td><td></td><td data-input="">Total</td></tr>
-            <tr><td>Pune</td><td>Juice</td><td data-input="1500" data-format="₹#,##0">₹1,500</td><td></td><td></td><td></td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td data-input="3000" data-format="₹#,##0">₹3,000</td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td><td></td></tr>
-            <tr><td>Pune</td><td>Dosa</td><td data-input="1100" data-format="₹#,##0">₹1,100</td><td></td><td></td><td></td></tr>
+            <tr><td>Pune</td><td>Van</td><td data-input="1200" data-format="₹#,##0">₹1,200</td><td></td><td></td><td data-input="">Delhi</td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td data-input="1800" data-format="₹#,##0">₹1,800</td><td></td><td></td><td data-input="">Mumbai</td></tr>
+            <tr><td>Mumbai</td><td>Van</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td></td><td data-input="">Pune</td></tr>
+            <tr><td>Delhi</td><td>Disc</td><td data-input="2400" data-format="₹#,##0">₹2,400</td><td></td><td></td><td data-input="">Total</td></tr>
+            <tr><td>Pune</td><td>Kazoo</td><td data-input="1500" data-format="₹#,##0">₹1,500</td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td data-input="3000" data-format="₹#,##0">₹3,000</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td><td></td></tr>
+            <tr><td>Pune</td><td>Disc</td><td data-input="1100" data-format="₹#,##0">₹1,100</td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"One more order","set":{"A10":"Pune","B10":"Cake","C10":"5000"},"select":"F1","note":"The range includes the empty row 10, so the new order appears at once."}]}</script>
+            <script type="application/json">{"actions":[{"label":"One more order","set":{"A10":"Pune","B10":"Bear","C10":"5000"},"select":"F1","note":"The range includes the empty row 10, so the new order appears at once."}]}</script>
             </figure>
             <p>Read it step by step in the formula: clean the data, list the cities, add up for each city, and stack headings, results and total. <code>GROUPBY</code> from <a href="../26-PivotTable-Calculations/index.html">PivotTable Calculations</a> makes a simple report like this with less work. Your own formula can do things that <code>GROUPBY</code> cannot.</p>
         </section>
@@ -380,11 +380,11 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Sold</th><td></td><th>Best</th><td></td></tr>
-            <tr><td>Tea</td><td>42</td><td></td><td></td><td></td></tr>
-            <tr><td>Coffee</td><td>57</td><td></td><td></td><td></td></tr>
-            <tr><td>Cake</td><td>18</td><td></td><td></td><td></td></tr>
-            <tr><td>Juice</td><td>33</td><td></td><td></td><td></td></tr>
-            <tr><td>Dosa</td><td>61</td><td></td><td></td><td></td></tr>
+            <tr><td>Van</td><td>42</td><td></td><td></td><td></td></tr>
+            <tr><td>Crayon</td><td>57</td><td></td><td></td><td></td></tr>
+            <tr><td>Bear</td><td>18</td><td></td><td></td><td></td></tr>
+            <tr><td>Kazoo</td><td>33</td><td></td><td></td><td></td></tr>
+            <tr><td>Disc</td><td>61</td><td></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2","answer":"=TAKE(SORT(A2:B6,2,-1),2)","area":"D2:E3","tests":[{"B4":"99"},{"B2":"1"}],"hints":["SORT needs the column number 2 and −1 for “largest first”.","Put the result into TAKE(…,2)."],"miss":"Sort the table by the second column, largest first, and take two rows."}}</script>

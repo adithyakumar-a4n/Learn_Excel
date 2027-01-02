@@ -96,8 +96,8 @@ array: C2:C4 | =B2:B4*2                        a classic array, as with Ctrl + S
 try: A larger order | B2=90 | select B4 | The total follows.
 --- Orders
 Item | Price
-Tea | 20
-Coffee | 35
+Van | 20
+Crayon | 35
 Total | =SUM(B2:B3)
 ~~~
 
@@ -107,8 +107,8 @@ test: B2=5 ; B3=7                              it must also work with these numb
 hint: Which function adds?
 --- Orders
 Item | Price
-Tea | 20
-Coffee | 35
+Van | 20
+Crayon | 35
 Total |
 ~~~
 
@@ -118,8 +118,8 @@ check: B4                                      a value to compare on the page
 step: Add up the prices in B4.
 --- Orders
 Item | Price
-Tea | 20
-Coffee | 35
+Van | 20
+Crayon | 35
 Total |
 ~~~
 

@@ -43,7 +43,7 @@ const ready = lessons.filter((lesson) => lesson.ready);
 
 const states = []; // every sheet of the pages, for compare-sheets.ps1
 
-// "Tea | 20 | =B2*2" becomes one row of cells.
+// "Van | 20 | =B2*2" becomes one row of cells.
 const readRows = (text) => text.trim().split("\n").map((row) => row.split("|").map((cell) => cell.trim().replaceAll("·", " ")));
 
 function readSheets(sheets) {
@@ -588,7 +588,7 @@ ${projects.filter((project) => project.ready).map((project) => `            <li>
         </section>
         <section>
             <h2>The same steps in other fields</h2>
-            <p>The Tea House is only an example. Replace the data, and the method stays the same.</p>
+            <p>The Toy House is only an example. Replace the data, and the method stays the same.</p>
             ${table(["Field", "Typical questions", "Begin with"], ...[
         ["Healthcare", "How long do patients wait? How many appointments are missed, on which day? Are the rooms used well?", "Project 5"],
         ["Education", "Which course needs help? Does attendance go together with marks? How many students finish?", "Project 1"],

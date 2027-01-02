@@ -185,11 +185,11 @@
             <figure class="xl" data-tools="copy steps" data-start="B2">
             <figcaption>Item and size</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Text</th><th>Place of the dash</th><th>Item</th><th>Size</th></tr>
-            <tr><td>Tea - large</td><td data-input="=FIND(&quot; - &quot;,A2)">4</td><td data-input="=LEFT(A2,B2-1)">Tea</td><td data-input="=MID(A2,B2+3,50)">large</td></tr>
-            <tr><td>Coffee - small</td><td data-input="=FIND(&quot; - &quot;,A3)">7</td><td data-input="=LEFT(A3,B3-1)">Coffee</td><td data-input="=MID(A3,B3+3,50)">small</td></tr>
-            <tr><td>Samosa - box of 6</td><td data-input="=FIND(&quot; - &quot;,A4)">7</td><td data-input="=LEFT(A4,B4-1)">Samosa</td><td data-input="=MID(A4,B4+3,50)">box of 6</td></tr>
+            <tr><td>Van - large</td><td data-input="=FIND(&quot; - &quot;,A2)">4</td><td data-input="=LEFT(A2,B2-1)">Van</td><td data-input="=MID(A2,B2+3,50)">large</td></tr>
+            <tr><td>Crayon - small</td><td data-input="=FIND(&quot; - &quot;,A3)">7</td><td data-input="=LEFT(A3,B3-1)">Crayon</td><td data-input="=MID(A3,B3+3,50)">small</td></tr>
+            <tr><td>Shovel - box of 6</td><td data-input="=FIND(&quot; - &quot;,A4)">7</td><td data-input="=LEFT(A4,B4-1)">Shovel</td><td data-input="=MID(A4,B4+3,50)">box of 6</td></tr>
             </table>
             </div>
             </figure>
@@ -224,14 +224,14 @@
             <div class="scroll">
             <table data-name="Labels" data-rows="5" data-cols="5">
             <tr><th>Item</th><th>Size</th><th>City</th><th>How</th><th>Result</th></tr>
-            <tr><td>Tea</td><td>large</td><td>Delhi</td><td>With &amp;</td><td data-input="=A2&amp;&quot;, &quot;&amp;B2&amp;&quot;, &quot;&amp;C2">Tea, large, Delhi</td></tr>
-            <tr><td>Cake</td><td></td><td>Pune</td><td>With &amp;</td><td data-input="=A3&amp;&quot;, &quot;&amp;B3&amp;&quot;, &quot;&amp;C3">Cake, , Pune</td></tr>
-            <tr><td></td><td></td><td></td><td>TEXTJOIN</td><td data-input="=TEXTJOIN(&quot;, &quot;,TRUE,A3:C3)">Cake, Pune</td></tr>
-            <tr><td></td><td></td><td></td><td>A whole column</td><td data-input="=TEXTJOIN(&quot; + &quot;,TRUE,A2:A3)">Tea + Cake</td></tr>
+            <tr><td>Van</td><td>large</td><td>Delhi</td><td>With &amp;</td><td data-input="=A2&amp;&quot;, &quot;&amp;B2&amp;&quot;, &quot;&amp;C2">Van, large, Delhi</td></tr>
+            <tr><td>Bear</td><td></td><td>Pune</td><td>With &amp;</td><td data-input="=A3&amp;&quot;, &quot;&amp;B3&amp;&quot;, &quot;&amp;C3">Bear, , Pune</td></tr>
+            <tr><td></td><td></td><td></td><td>TEXTJOIN</td><td data-input="=TEXTJOIN(&quot;, &quot;,TRUE,A3:C3)">Bear, Pune</td></tr>
+            <tr><td></td><td></td><td></td><td>A whole column</td><td data-input="=TEXTJOIN(&quot; + &quot;,TRUE,A2:A3)">Van + Bear</td></tr>
             </table>
             </div>
             </figure>
-            <p><code>TEXTJOIN</code> puts the same sign between all parts. <code>TRUE</code> tells it to skip empty cells. That is why the line for the cake has no double comma.</p>
+            <p><code>TEXTJOIN</code> puts the same sign between all parts. <code>TRUE</code> tells it to skip empty cells. That is why the line for the bear has no double comma.</p>
             <p><code>CONCAT(A2:C2)</code> joins without a sign. The older <code>CONCATENATE</code> accepts only single cells.</p>
         </section>
 
@@ -308,7 +308,7 @@
             <table data-name="Contacts">
             <tr><th>E-mail</th><th>User name</th></tr>
             <tr><td>orders@example.com</td><td></td></tr>
-            <tr><td>tea.house@example.com</td><td></td></tr>
+            <tr><td>toy.house@example.com</td><td></td></tr>
             <tr><td>info@example.org</td><td></td></tr>
             </table>
             </div>
@@ -331,9 +331,9 @@
             <div class="scroll">
             <table data-name="Shops">
             <tr><th>Shop</th><th>City</th></tr>
-            <tr><td>Tea House, Hyderabad</td><td></td></tr>
-            <tr><td>Cake Corner, Delhi</td><td></td></tr>
-            <tr><td>Snack Stop, Navi Mumbai</td><td></td></tr>
+            <tr><td>Toy House, Hyderabad</td><td></td></tr>
+            <tr><td>Book Corner, Delhi</td><td></td></tr>
+            <tr><td>Sport Stop, Navi Mumbai</td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"B2:B4","answer":"=MID(A2,FIND(\", \",A2)+2,50)","tests":[{"A3":"X, Chennai"}],"hints":["Find the position of the comma. The city begins two characters later.","MID needs the text, the beginning, and a length that is large enough, such as 50."]}}</script>
@@ -345,11 +345,11 @@
             <div class="workbook">
             <p class="files"><a href="product-codes-starter.xlsx" download>Download the starter workbook</a> <a href="product-codes-solution.xlsx" download>Download the solution</a></p>
             <ol>
-            <li>The codes contain a group, a name and a number, such as <code>DR-BLACK TEA-101</code>.</li>
+            <li>The codes contain a group, a name and a number, such as <code>IN-BLACK VAN-101</code>.</li>
             <li>Column B: the group, everything before the first dash.</li>
             <li>Column C: the number at the end, as a real number.</li>
             <li>Column D: the name between the two dashes, with one capital letter for each word.</li>
-            <li>Column H: a line for the menu, such as <code>Black Tea (Drinks): ₹20</code>.</li>
+            <li>Column H: a line for the price list, such as <code>Black Van (Indoor): ₹20</code>.</li>
             <li>Try <kbd>Ctrl</kbd> + <kbd>E</kbd> for column D in a new column. Is Flash Fill right in every row?</li>
             </ol>
             <p>Your values should be:</p>
@@ -359,9 +359,9 @@
             <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>D3</code></td><td>Cold Coffee</td></tr>
+            <tr><td><code>D3</code></td><td>Wax Crayon</td></tr>
             <tr><td><code>C5</code></td><td>207</td></tr>
-            <tr><td><code>H2</code></td><td>Black Tea (Drinks): ₹20</td></tr>
+            <tr><td><code>H2</code></td><td>Black Van (Indoor): ₹20</td></tr>
             </tbody>
             </table>
             </div>
@@ -371,8 +371,8 @@
         <section>
             <h2 id="quiz">Quiz</h2>
             <details class="quiz">
-            <summary>What does <code>=MID(&quot;Samosa&quot;,3,2)</code> give?</summary>
-            <p><code>mo</code>: two characters from the third one on.</p>
+            <summary>What does <code>=MID(&quot;Shovel&quot;,3,2)</code> give?</summary>
+            <p><code>ov</code>: two characters from the third one on.</p>
             </details>
             <details class="quiz">
             <summary>What is the difference between <code>FIND</code> and <code>SEARCH</code>?</summary>
@@ -401,11 +401,11 @@
             <h3 id="count-a-character">Count a character</h3>
             <p><code>=LEN(A2)-LEN(SUBSTITUTE(A2,&quot;,&quot;,&quot;&quot;))</code> counts the commas: the length with them minus the length without them.</p>
             <h3 id="compare-with-capital-letters">Compare with capital letters</h3>
-            <p><code>=&quot;Tea&quot;=&quot;TEA&quot;</code> is <code>TRUE</code>. <code>=EXACT(&quot;Tea&quot;,&quot;TEA&quot;)</code> is <code>FALSE</code>. Use <code>EXACT</code> for passwords, product keys and codes.</p>
+            <p><code>=&quot;Van&quot;=&quot;VAN&quot;</code> is <code>TRUE</code>. <code>=EXACT(&quot;Van&quot;,&quot;VAN&quot;)</code> is <code>FALSE</code>. Use <code>EXACT</code> for passwords, product keys and codes.</p>
             <h3 id="a-new-line-in-a-text">A new line in a text</h3>
             <p><code>CHAR(10)</code> is a line break: <code>=A2&amp;CHAR(10)&amp;B2</code>. The cell needs <strong>Wrap Text</strong>.</p>
             <h3 id="quotation-marks-in-a-text">Quotation marks in a text</h3>
-            <p>Write them twice: <code>=&quot;The &quot;&quot;Tea House&quot;&quot; is open&quot;</code> shows The &quot;Tea House&quot; is open.</p>
+            <p>Write them twice: <code>=&quot;The &quot;&quot;Toy House&quot;&quot; is open&quot;</code> shows The &quot;Toy House&quot; is open.</p>
         </section>
 
 

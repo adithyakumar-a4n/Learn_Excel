@@ -2,7 +2,7 @@
 # It needs Excel 2021 or later. Run node tools/build.cjs afterwards: that copies the file into the lesson.
 $ErrorActionPreference = 'Stop'
 $file = Join-Path $PSScriptRoot 'content/files/array-lab.xlsx'
-$items = @('Tea', 20.0), @('Coffee', 35.0), @('Samosa', 15.0), @('Cake', 60.0), @('Juice', 50.0)
+$items = @('Van', 20.0), @('Crayon', 35.0), @('Shovel', 15.0), @('Bear', 60.0), @('Kazoo', 50.0)
 $cities = 'Hyderabad', 'Delhi', 'Mumbai', 'Pune'
 $rows = [object[,]]::new(41, 5)
 $c = 0; foreach ($head in 'Order', 'City', 'Item', 'Price', 'Sold') { $rows[0, $c++] = $head }

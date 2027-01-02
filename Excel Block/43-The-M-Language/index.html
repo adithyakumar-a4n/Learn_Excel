@@ -158,13 +158,13 @@
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> City</th><th><small>ABC</small> Item</th><th><small>123</small> Quantity</th><th><small>123</small> Price</th><th><small>123</small> Amount</th></tr></thead>
             <tbody>
-            <tr><td class="number">1003</td><td>Delhi</td><td>Cake</td><td class="number">30</td><td class="number">60</td><td class="number">1800</td></tr>
-            <tr><td class="number">1005</td><td>Delhi</td><td>Dosa</td><td class="number">15</td><td class="number">60</td><td class="number">900</td></tr>
-            <tr><td class="number">1001</td><td>Delhi</td><td>Tea</td><td class="number">40</td><td class="number">20</td><td class="number">800</td></tr>
+            <tr><td class="number">1003</td><td>Delhi</td><td>Bear</td><td class="number">30</td><td class="number">60</td><td class="number">1800</td></tr>
+            <tr><td class="number">1005</td><td>Delhi</td><td>Disc</td><td class="number">15</td><td class="number">60</td><td class="number">900</td></tr>
+            <tr><td class="number">1001</td><td>Delhi</td><td>Van</td><td class="number">40</td><td class="number">20</td><td class="number">800</td></tr>
             </tbody></table>
             <p class="label">3 rows, 6 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"},{"name":"Price","type":"number"}],"rows":[[1001,"Delhi","Tea",40,20],[1002,"Pune","Coffee",12,35],[1003,"Delhi","Cake",30,60],[1004,"Mumbai","Tea",25,20],[1005,"Delhi","Dosa",15,60]]},"others":{},"steps":[["filter","City","=","Delhi"],["custom","Amount","[Quantity] * [Price]"],["sort","Amount","down"]],"add":"all"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"},{"name":"Price","type":"number"}],"rows":[[1001,"Delhi","Van",40,20],[1002,"Pune","Crayon",12,35],[1003,"Delhi","Bear",30,60],[1004,"Mumbai","Van",25,20],[1005,"Delhi","Disc",15,60]]},"others":{},"steps":[["filter","City","=","Delhi"],["custom","Amount","[Quantity] * [Price]"],["sort","Amount","down"]],"add":"all"}</script>
             </figure>
             <div class="walk">
             <p>Read it line by line</p>
@@ -225,19 +225,19 @@
             <tr><th scope="col"></th><th scope="col">Written as</th><th scope="col">Take something out</th></tr>
             </thead>
             <tbody>
-            <tr><td><strong>List</strong></td><td><code>{&quot;Tea&quot;, &quot;Cake&quot;, &quot;Dosa&quot;}</code></td><td><code>list{0}</code> is <code>&quot;Tea&quot;</code></td></tr>
-            <tr><td><strong>Record</strong></td><td><code>[Item = &quot;Tea&quot;, Price = 20]</code></td><td><code>record[Price]</code> is <code>20</code></td></tr>
+            <tr><td><strong>List</strong></td><td><code>{&quot;Van&quot;, &quot;Bear&quot;, &quot;Disc&quot;}</code></td><td><code>list{0}</code> is <code>&quot;Van&quot;</code></td></tr>
+            <tr><td><strong>Record</strong></td><td><code>[Item = &quot;Van&quot;, Price = 20]</code></td><td><code>record[Price]</code> is <code>20</code></td></tr>
             <tr><td><strong>Table</strong></td><td>Rows are records, columns are lists</td><td><code>table{0}</code> a row, <code>table[Item]</code> a column</td></tr>
             </tbody>
             </table>
             </div>
             <p>So <code>Orders{0}[Item]</code> is the item in the first row, and <code>List.Sum(Orders[Amount])</code> adds a column.</p>
             <div class="choice">
-            <p>What does <code>{&quot;Tea&quot;, &quot;Cake&quot;, &quot;Dosa&quot;}{1}</code> give?</p>
+            <p>What does <code>{&quot;Van&quot;, &quot;Bear&quot;, &quot;Disc&quot;}{1}</code> give?</p>
             <ul>
-            <li>Tea <span class="why">That is item 0.</span></li>
-            <li data-right>Cake <span class="why">(right) Counting begins at 0, so 1 is the second item.</span></li>
-            <li>Dosa <span class="why">That is item 2.</span></li>
+            <li>Van <span class="why">That is item 0.</span></li>
+            <li data-right>Bear <span class="why">(right) Counting begins at 0, so 1 is the second item.</span></li>
+            <li>Disc <span class="why">That is item 2.</span></li>
             </ul>
             </div>
             <p>Useful lists:</p>
@@ -255,14 +255,14 @@ List.Transform({1..3}, each _ * 10)            10, 20, 30</code></pre>
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th><th><small>123</small> Quantity<small class="bad"> 1 empty</small></th><th><small>ABC</small> Status</th></tr></thead>
             <tbody>
-            <tr><td class="number">1001</td><td>Tea</td><td class="number">40</td><td>Large</td></tr>
-            <tr><td class="number">1002</td><td>Coffee</td><td class="number"><i>null</i></td><td>Ask</td></tr>
-            <tr><td class="number">1003</td><td>Cake</td><td class="number">12</td><td>Normal</td></tr>
-            <tr><td class="number">1004</td><td>Dosa</td><td class="number">35</td><td>Large</td></tr>
+            <tr><td class="number">1001</td><td>Van</td><td class="number">40</td><td>Large</td></tr>
+            <tr><td class="number">1002</td><td>Crayon</td><td class="number"><i>null</i></td><td>Ask</td></tr>
+            <tr><td class="number">1003</td><td>Bear</td><td class="number">12</td><td>Normal</td></tr>
+            <tr><td class="number">1004</td><td>Disc</td><td class="number">35</td><td>Large</td></tr>
             </tbody></table>
             <p class="label">4 rows, 4 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"Tea",40],[1002,"Coffee",null],[1003,"Cake",12],[1004,"Dosa",35]]},"others":{},"steps":[["custom","Status","if [Quantity] = null then \"Ask\" else if [Quantity] > 30 then \"Large\" else \"Normal\""]],"add":"custom filter"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"Van",40],[1002,"Crayon",null],[1003,"Bear",12],[1004,"Disc",35]]},"others":{},"steps":[["custom","Status","if [Quantity] = null then \"Ask\" else if [Quantity] > 30 then \"Large\" else \"Normal\""]],"add":"custom filter"}</script>
             </figure>
             <p>Add your own rule. <code>else</code> is never optional in M.</p>
             <p><code>try … otherwise</code> catches an error in the same way as <code>IFERROR</code>:</p>

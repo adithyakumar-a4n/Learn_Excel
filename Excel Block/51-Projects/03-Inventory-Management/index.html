@@ -70,7 +70,7 @@
 
         <section>
             <h2 id="the-goal">The goal</h2>
-            <p>The Tea House has twelve materials in its store. Some run out, and others lie there for months. Build a workbook that says <strong>what to order today, how much, and from whom</strong>.</p>
+            <p>The Toy House has twelve materials in its store. Some run out, and others lie there for months. Build a workbook that says <strong>what to order today, how much, and from whom</strong>.</p>
         </section>
 
         <section>
@@ -98,7 +98,7 @@
             <figure class="xl" data-tools="steps" data-start="B6">
             <figcaption>Try the rule with one material</figcaption>
             <div class="scroll">
-            <table data-name="Coffee">
+            <table data-name="Paint">
             <tr><th>Stock now</th><th>26</th></tr>
             <tr><td>Used per day</td><td>3</td></tr>
             <tr><td>Days to deliver</td><td>10</td></tr>
@@ -108,7 +108,7 @@
             <tr><td>Order?</td><td data-input="=IF(B1&lt;=B6,&quot;Order&quot;,&quot;Wait&quot;)">Order</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"A slow supplier","set":{"B3":"14"},"select":"B6","note":"More days on the way: you must order earlier."},{"label":"More guests","set":{"B2":"6"},"select":"B7","note":"The use doubles, and so does the reorder point."}]}</script>
+            <script type="application/json">{"actions":[{"label":"A slow supplier","set":{"B3":"14"},"select":"B6","note":"More days on the way: you must order earlier."},{"label":"More customers","set":{"B2":"6"},"select":"B7","note":"The use doubles, and so does the reorder point."}]}</script>
             </figure>
         </section>
 
@@ -128,11 +128,11 @@
             </div>
             <div class="checkpoints">
             <p><strong>Compare your results</strong></p>
-            <label>Coffee beans in stock now <input type="text" autocomplete="off" data-answer="19" data-near="0.6"></label>
+            <label>Paint in stock now <input type="text" autocomplete="off" data-answer="19" data-near="0.6"></label>
             <label>Reorder point of napkins <input type="text" autocomplete="off" data-answer="20" data-near="0.6"></label>
             <label>Materials to order <input type="text" autocomplete="off" data-answer="3" data-near="0.6"></label>
             <label>Cost of all orders <input type="text" autocomplete="off" data-answer="16340" data-near="0.6"></label>
-            <label>Material with the fewest days left <input type="text" autocomplete="off" data-text="Takeaway boxes (100)"></label>
+            <label>Material with the fewest days left <input type="text" autocomplete="off" data-text="Gift boxes (100)"></label>
             <details>
             <summary>Show the results</summary>
             <div class="scroll">
@@ -141,11 +141,11 @@
             <tr><th scope="col">Result</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-            <tr><td>Coffee beans in stock now</td><td>19</td></tr>
+            <tr><td>Paint in stock now</td><td>19</td></tr>
             <tr><td>Reorder point of napkins</td><td>20</td></tr>
             <tr><td>Materials to order</td><td>3</td></tr>
             <tr><td>Cost of all orders</td><td>₹16,340</td></tr>
-            <tr><td>Material with the fewest days left</td><td>Takeaway boxes (100)</td></tr>
+            <tr><td>Material with the fewest days left</td><td>Gift boxes (100)</td></tr>
             </tbody>
             </table>
             </div>

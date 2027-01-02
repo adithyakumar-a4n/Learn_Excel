@@ -232,12 +232,12 @@
 
         <section>
             <h2 id="two-columns-together">Two columns together</h2>
-            <p>Do shops sell more juice on hot days? A <strong>scatter chart</strong> shows one point for each day.</p>
+            <p>Do shops sell more sun hats on hot days? A <strong>scatter chart</strong> shows one point for each day.</p>
             <figure class="xl" data-tools="steps" data-start="E2">
-            <figcaption>Temperature and juice</figcaption>
+            <figcaption>Temperature and sun hats</figcaption>
             <div class="scroll">
             <table data-name="Days" data-rows="9" data-cols="5">
-            <tr><th>Temperature</th><th>Juice</th><td></td><th>Measure</th><th>Result</th></tr>
+            <tr><th>Temperature</th><th>Sun hats</th><td></td><th>Measure</th><th>Result</th></tr>
             <tr><td>24</td><td>31</td><td></td><td>Correlation</td><td data-input="=CORREL(A2:A9,B2:B9)">0.9899201058</td></tr>
             <tr><td>26</td><td>34</td><td></td><td></td><td></td></tr>
             <tr><td>28</td><td>43</td><td></td><td></td><td></td></tr>
@@ -248,7 +248,7 @@
             <tr><td>38</td><td>72</td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"No relationship","set":{"B2":"70","B3":"30","B4":"64","B5":"41","B6":"33","B7":"66","B8":"38","B9":"52"},"select":"E2","note":"The points form a cloud, and the correlation is near 0."},{"label":"The other direction","set":{"B2":"80","B3":"74","B4":"69","B5":"60","B6":"52","B7":"47","B8":"38","B9":"30"},"select":"E2","note":"The number is near -1. The hotter it is, the fewer are sold."}],"chart":{"type":"scatter","plain":true,"range":"A1:B9","title":"Hot days sell more juice","xTitle":"Temperature in °C","yTitle":"Juices sold"}}</script>
+            <script type="application/json">{"actions":[{"label":"No relationship","set":{"B2":"70","B3":"30","B4":"64","B5":"41","B6":"33","B7":"66","B8":"38","B9":"52"},"select":"E2","note":"The points form a cloud, and the correlation is near 0."},{"label":"The other direction","set":{"B2":"80","B3":"74","B4":"69","B5":"60","B6":"52","B7":"47","B8":"38","B9":"30"},"select":"E2","note":"The number is near -1. The hotter it is, the fewer are sold."}],"chart":{"type":"scatter","plain":true,"range":"A1:B9","title":"Hot days sell more sun hats","xTitle":"Temperature in °C","yTitle":"Sun hats sold"}}</script>
             </figure>
             <p><code>CORREL</code> gives a number from −1 to 1:</p>
             <div class="scroll">
@@ -268,12 +268,12 @@
 
         <section>
             <h2 id="could-it-be-chance">Could it be chance?</h2>
-            <p>Two versions of a menu were tested. Version B sold more on average. Is that real, or luck? A <strong>t-test</strong> estimates how likely such a difference is when both versions are equally good.</p>
+            <p>Two versions of a shop window were tested. Version B sold more on average. Is that real, or luck? A <strong>t-test</strong> estimates how likely such a difference is when both versions are equally good.</p>
             <figure class="xl" data-tools="steps" data-start="E4">
-            <figcaption>Menu A or menu B?</figcaption>
+            <figcaption>Window A or window B?</figcaption>
             <div class="scroll">
             <table data-name="Test" data-rows="9" data-cols="5">
-            <tr><th>Menu A</th><th>Menu B</th><td></td><th>Measure</th><th>Result</th></tr>
+            <tr><th>Window A</th><th>Window B</th><td></td><th>Measure</th><th>Result</th></tr>
             <tr><td>41</td><td>47</td><td></td><td>Mean of A</td><td data-input="=AVERAGE(A2:A9)" data-format="0.0">42.3</td></tr>
             <tr><td>38</td><td>52</td><td></td><td>Mean of B</td><td data-input="=AVERAGE(B2:B9)" data-format="0.0">50.0</td></tr>
             <tr><td>44</td><td>49</td><td></td><td>Probability</td><td data-input="=T.TEST(A2:A9,B2:B9,2,3)" data-format="0.0%">0.0%</td></tr>
@@ -407,10 +407,10 @@
             <div class="workbook">
             <p class="files"><a href="distributions-starter.xlsx" download>Download the starter workbook</a> <a href="distributions-solution.xlsx" download>Download the solution</a></p>
             <ol>
-            <li>The sheet <strong>Days</strong> has 40 days: temperature, juices sold, and which menu was used.</li>
+            <li>The sheet <strong>Days</strong> has 40 days: temperature, sun hats sold, and which shop window was used.</li>
             <li>Calculate the limits for outliers and count the values outside of them.</li>
             <li>Count the days in steps with <code>FREQUENCY</code>, and compare with a histogram.</li>
-            <li>Calculate the correlation between temperature and juice, and draw a scatter chart. Right-click a point → <strong>Add Trendline</strong>.</li>
+            <li>Calculate the correlation between temperature and sun hats, and draw a scatter chart. Right-click a point → <strong>Add Trendline</strong>.</li>
             <li>Compare the two menus with <code>T.TEST</code>. Is the difference real?</li>
             <li>Look at the temperatures of both groups. Were the menus tested on similar days? Write down what you would do better next time.</li>
             </ol>

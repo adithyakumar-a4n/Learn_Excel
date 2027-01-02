@@ -73,11 +73,11 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Quantity</th><th>Price</th><th>Amount</th></tr>
-            <tr><td>Tea</td><td>4</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Coffee</td><td>3</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Cake</td><td>2</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Juice</td><td>5</td><td data-input="50" data-format="₹#,##0">₹50</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Samosa</td><td>8</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Van</td><td>4</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Crayon</td><td>3</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Bear</td><td>2</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Kazoo</td><td>5</td><td data-input="50" data-format="₹#,##0">₹50</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Shovel</td><td>8</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2:D6","answer":"=B2*C2","tests":[{"B2":"10"},{"C6":"80"}],"hints":["Every order has a quantity and a price.","Multiply the two cells: `=B2*C2`. Then copy the formula down."]}}</script>
@@ -124,10 +124,10 @@
             <tr><th>Service charge</th><th data-format="0%">5%</th><td></td></tr>
             <tr><td></td><td></td><td></td></tr>
             <tr><td>Item</td><td>Price</td><td>With service</td></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Dosa</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Disc</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-format="₹#,##0.00"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"C4:C7","answer":"=B4*(1+$B$1)","tests":[{"B1":"10%"},{"B6":"1000"}],"hints":["The new price is the old price plus a part of it. The rate stands in B1.","Lock the rate with dollar signs: `$B$1`."],"miss":"The rate stands only in B1. It must not move when you copy the formula."}}</script>
@@ -164,14 +164,14 @@
             <figcaption>Task 7: How many boxes?</figcaption>
             <div class="scroll">
             <table data-name="Delivery">
-            <tr><th>City</th><th>Cups</th><th>Boxes</th></tr>
+            <tr><th>City</th><th>Sets</th><th>Boxes</th></tr>
             <tr><td>Hyderabad</td><td>100</td><td></td></tr>
             <tr><td>Delhi</td><td>36</td><td></td></tr>
             <tr><td>Mumbai</td><td>77</td><td></td></tr>
             <tr><td>Pune</td><td>8</td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"C2:C5","answer":"=ROUNDUP(B2/12,0)","tests":[{"B2":"13"},{"B4":"48"}],"hints":["A box holds 12 cups. What happens to the last cups, when the box is not full?","Divide by 12, then round up to a whole number with `ROUNDUP`."],"miss":"5 cups that do not fit still need a box."}}</script>
+            <script type="application/json">{"task":{"target":"C2:C5","answer":"=ROUNDUP(B2/12,0)","tests":[{"B2":"13"},{"B4":"48"}],"hints":["A box holds 12 sets. What happens to the last sets, when the box is not full?","Divide by 12, then round up to a whole number with `ROUNDUP`."],"miss":"5 sets that do not fit still need a box."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="none" data-start="B5">
             <figcaption>Task 8: Find the mistake</figcaption>
@@ -180,7 +180,7 @@
             <table data-name="Bill">
             <tr><th>Line</th><th>Amount</th></tr>
             <tr><td>Food</td><td data-input="800" data-format="₹#,##0">₹800</td></tr>
-            <tr><td>Drinks</td><td data-input="200" data-format="₹#,##0">₹200</td></tr>
+            <tr><td>Indoor</td><td data-input="200" data-format="₹#,##0">₹200</td></tr>
             <tr><td>Discount</td><td data-input="10%" data-format="₹#,##0">₹0</td></tr>
             <tr><td>To pay</td><td data-input="=B2+B3*(1-B4)" data-format="₹#,##0">₹980</td></tr>
             </table>

@@ -156,15 +156,15 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Item</th><th>Price</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
             <tr><td>Total</td><td data-input="=SUM(B2:B4)" data-format="₹#,##0">₹70</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Make coffee dearer","set":{"B3":"50"},"select":"B5","note":"You changed one number. The total followed without your help."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Make the crayon dearer","set":{"B3":"50"},"select":"B5","note":"You changed one number. The total followed without your help."}]}</script>
             </figure>
-            <p>Click the price of coffee, type another number and press <kbd>Enter</kbd>. Watch the total in the last row.</p>
+            <p>Click the price of the crayon, type another number and press <kbd>Enter</kbd>. Watch the total in the last row.</p>
             <p>People use Excel for budgets, stock lists, marks, reports, plans and data analysis. It is strong with tables that a person can still read. Data that many people change at the same moment, or that has millions of rows, belongs in a database.</p>
         </section>
 
@@ -177,7 +177,7 @@
             <g fill="#fff" stroke="#94a3b8"><rect x="44" y="110" width="70" height="22"/><rect x="146" y="110" width="560" height="22"/></g><text x="52" y="126" fill="#13241a">B2</text><text x="122" y="126" fill="#13241a" font-style="italic">fx</text><text x="154" y="126" fill="#13241a">20</text>
             <rect x="44" y="138" width="662" height="22" fill="#e2e6e4"/><rect x="14" y="138" width="30" height="132" fill="#e2e6e4"/><g fill="#13241a"><text x="90" y="154">A</text><text x="200" y="154">B</text><text x="310" y="154">C</text><text x="420" y="154">D</text><text x="530" y="154">E</text><text x="640" y="154">F</text><text x="24" y="176">1</text><text x="24" y="198">2</text><text x="24" y="220">3</text><text x="24" y="242">4</text><text x="24" y="264">5</text></g>
             <g stroke="#cbd5e1"><path d="M44 160H706M44 182H706M44 204H706M44 226H706M44 248H706M44 270H706M154 160V270M264 160V270M374 160V270M484 160V270M594 160V270M706 160V270" fill="none"/></g>
-            <g fill="#13241a"><text x="52" y="176">Item</text><text x="162" y="176">Price</text><text x="52" y="198">Tea</text><text x="238" y="198">20</text></g><rect x="154" y="182" width="110" height="22" fill="none" stroke="#107c41" stroke-width="2.5"/>
+            <g fill="#13241a"><text x="52" y="176">Item</text><text x="162" y="176">Price</text><text x="52" y="198">Van</text><text x="238" y="198">20</text></g><rect x="154" y="182" width="110" height="22" fill="none" stroke="#107c41" stroke-width="2.5"/>
             <rect x="44" y="274" width="80" height="22" fill="#fff" stroke="#107c41"/><text x="60" y="290" fill="#0b5c30">Sheet1</text><text x="134" y="291" fill="#13241a" font-size="17">+</text><rect y="302" width="720" height="28" fill="#eef2f0"/><text x="44" y="320" fill="#46574c">Ready</text><text x="620" y="320" fill="#46574c">–  100%  +</text>
             <g fill="#13241a"><circle cx="560" cy="42" r="10"/><circle cx="560" cy="79" r="10"/><circle cx="30" cy="121" r="10"/><circle cx="560" cy="121" r="10"/><circle cx="470" cy="149" r="10"/><circle cx="284" cy="193" r="10"/><circle cx="176" cy="285" r="10"/><circle cx="560" cy="316" r="10"/></g>
             <g fill="#fff" text-anchor="middle" font-weight="bold" font-size="12"><text x="560" y="46">1</text><text x="560" y="83">2</text><text x="30" y="125">3</text><text x="560" y="125">4</text><text x="470" y="153">5</text><text x="284" y="197">6</text><text x="176" y="289">7</text><text x="560" y="320">8</text></g>
@@ -206,9 +206,9 @@
             <h2 id="cells-sheets-and-workbooks">Cells, sheets and workbooks</h2>
             <p>Every cell has an address: first the column, then the row. <code>B2</code> is in column B, row 2. A <strong>range</strong> is a block of cells. <code>B2:B4</code> means from B2 to B4.</p>
             <div class="choice">
-            <p>Which cell contains the word Coffee in the sheet at the top of this page?</p>
+            <p>Which cell contains the word Crayon in the sheet at the top of this page?</p>
             <ul>
-            <li><code>B3</code> <span class="why">B is the column of the prices. Coffee stands one column before it.</span></li>
+            <li><code>B3</code> <span class="why">B is the column of the prices. Crayon stands one column before it.</span></li>
             <li data-right><code>A3</code> <span class="why">(right) Column A, row 3.</span></li>
             <li><code>3A</code> <span class="why">That is the right place, but the letter always comes first.</span></li>
             </ul>
@@ -242,7 +242,7 @@
             </div></li>
             <li><strong>Save</strong>
             <div class="walk-state">
-            <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd>. Choose a folder, and a name that says what is inside, such as <code>tea-shop-prices</code>.</p>
+            <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd>. Choose a folder, and a name that says what is inside, such as <code>toy-shop-prices</code>.</p>
             </div></li>
             <li><strong>Save again</strong>
             <div class="walk-state">
@@ -296,7 +296,7 @@
             <figure class="xl xl-task" data-tools="" data-start="A2">
             <figcaption>Task 1: Type the menu</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Item</th><th>Price</th></tr>
             <tr><td></td><td data-format="₹#,##0"></td></tr>
             <tr><td></td><td data-format="₹#,##0"></td></tr>
@@ -304,19 +304,19 @@
             <tr><td>Total</td><td data-input="=SUM(B2:B4)">₹0</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"A2:B4","tests":[],"enter":{"A2":"Tea","B2":"20","A3":"Coffee","B3":"35","A4":"Samosa","B4":"15"},"hints":["Type Tea in A2 and press Tab. Type 20 and press Enter."],"miss":"Type tea for 20, coffee for 35 and samosa for 15, in this order.","done":"The total in B5 already uses your numbers."}}</script>
+            <script type="application/json">{"task":{"target":"A2:B4","tests":[],"enter":{"A2":"Van","B2":"20","A3":"Crayon","B3":"35","A4":"Shovel","B4":"15"},"hints":["Type Van in A2 and press Tab. Type 20 and press Enter."],"miss":"Type Van for 20, Crayon for 35 and Shovel for 15, in this order.","done":"The total in B5 already uses your numbers."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="" data-start="A1">
             <figcaption>Task 2: Correct a mistake</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Item</th><th>Price</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
             <tr><td>Cofee</td><td data-input="53" data-format="₹#,##0">₹53</td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"A3:B3","tests":[],"enter":{"A3":"Coffee","B3":"35"},"hints":["Double-click a cell to change it, or select it and type the new value."],"miss":"Row 3 should be Coffee for 35."}}</script>
+            <script type="application/json">{"task":{"target":"A3:B3","tests":[],"enter":{"A3":"Crayon","B3":"35"},"hints":["Double-click a cell to change it, or select it and type the new value."],"miss":"Row 3 should be Crayon for 35."}}</script>
             </figure>
         </section>
 
@@ -327,7 +327,7 @@
             <ol>
             <li>Open the starter workbook. If Excel shows a yellow bar, press <strong>Enable Editing</strong>.</li>
             <li>Find each of the eight parts of the window from the drawing above.</li>
-            <li>Type <code>Cake</code> in <code>A5</code> and <code>60</code> in <code>B5</code>.</li>
+            <li>Type <code>Bear</code> in <code>A5</code> and <code>60</code> in <code>B5</code>.</li>
             <li>Click <code>B6</code>, press <kbd>Alt</kbd> + <kbd>=</kbd> and then <kbd>Enter</kbd>. Excel writes the sum for you.</li>
             <li>Select <code>B2</code> to <code>B5</code> and look at the status bar. It shows the average, the count and the sum.</li>
             <li>Save your file with a new name: <kbd>F12</kbd> opens <strong>Save As</strong>.</li>

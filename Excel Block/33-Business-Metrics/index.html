@@ -161,7 +161,7 @@
             <table data-name="Month">
             <tr><th>Line</th><th>Amount</th><th>Part of the income</th><th>What it is</th></tr>
             <tr><td>Income</td><td data-input="90000" data-format="₹#,##0">₹90,000</td><td data-input="=B2/$B$2" data-format="0.0%">100.0%</td><td>All sales</td></tr>
-            <tr><td>Cost of goods</td><td data-input="36000" data-format="₹#,##0">₹36,000</td><td data-input="=B3/$B$2" data-format="0.0%">40.0%</td><td>Tea, milk, flour, sugar</td></tr>
+            <tr><td>Cost of goods</td><td data-input="36000" data-format="₹#,##0">₹36,000</td><td data-input="=B3/$B$2" data-format="0.0%">40.0%</td><td>Toys, boxes, paper</td></tr>
             <tr><td>Gross profit</td><td data-input="=B2-B3" data-format="₹#,##0">₹54,000</td><td data-input="=B4/$B$2" data-format="0.0%">60.0%</td><td>What remains after the goods</td></tr>
             <tr><td>Rent and wages</td><td data-input="34000" data-format="₹#,##0">₹34,000</td><td data-input="=B5/$B$2" data-format="0.0%">37.8%</td><td>Operating expenses</td></tr>
             <tr><td>Operating profit</td><td data-input="=B4-B5" data-format="₹#,##0">₹20,000</td><td data-input="=B6/$B$2" data-format="0.0%">22.2%</td><td>What the business itself earns</td></tr>
@@ -200,28 +200,28 @@
             </div>
             <script type="application/json">{"rules":[{"kind":"equals","range":"G2:G6","value":"Bad","look":"red"},{"kind":"equals","range":"G2:G6","value":"Good","look":"green"}]}</script>
             </figure>
-            <p>Copy both formulas down. Differences below 2% count as “On plan”: nobody should spend time on them. Then ask why. Ingredients cost 10% more, but sales are also 5% higher, so part of it is normal.</p>
+            <p>Copy both formulas down. Differences below 2% count as “On plan”: nobody should spend time on them. Then ask why. Materials cost 10% more, but sales are also 5% higher, so part of it is normal.</p>
         </section>
 
         <section>
             <h2 id="when-does-it-begin-to-pay">When does it begin to pay?</h2>
-            <p>Some costs come every month, even with no guest: these are <strong>fixed</strong>. Others come with every cup: these are <strong>variable</strong>. The <strong>contribution</strong> is what one cup pays towards the fixed costs.</p>
+            <p>Some costs come every month, even with no customer: these are <strong>fixed</strong>. Others come with every box: these are <strong>variable</strong>. The <strong>contribution</strong> is what one box pays towards the fixed costs.</p>
             <figure class="xl" data-tools="steps" data-start="B5">
             <figcaption>Break-even</figcaption>
             <div class="scroll">
-            <table data-name="Coffee">
-            <tr><th>Measure</th><th>Value</th><td></td><td></td><th>Cups</th><th>Income</th><th>Costs</th></tr>
+            <table data-name="Crayons">
+            <tr><th>Measure</th><th>Value</th><td></td><td></td><th>Boxes</th><th>Income</th><th>Costs</th></tr>
             <tr><td>Fixed costs</td><td data-input="30000" data-format="₹#,##0">₹30,000</td><td></td><td></td><td>0</td><td data-input="=E2*$B$3" data-format="₹#,##0">₹0</td><td data-input="=$B$2+E2*$B$4" data-format="₹#,##0">₹30,000</td></tr>
-            <tr><td>Price per cup</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td><td>500</td><td data-input="=E3*$B$3" data-format="₹#,##0">₹17,500</td><td data-input="=$B$2+E3*$B$4" data-format="₹#,##0">₹37,500</td></tr>
-            <tr><td>Cost per cup</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td></td><td>1000</td><td data-input="=E4*$B$3" data-format="₹#,##0">₹35,000</td><td data-input="=$B$2+E4*$B$4" data-format="₹#,##0">₹45,000</td></tr>
+            <tr><td>Price per box</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td><td>500</td><td data-input="=E3*$B$3" data-format="₹#,##0">₹17,500</td><td data-input="=$B$2+E3*$B$4" data-format="₹#,##0">₹37,500</td></tr>
+            <tr><td>Cost per box</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td></td><td>1000</td><td data-input="=E4*$B$3" data-format="₹#,##0">₹35,000</td><td data-input="=$B$2+E4*$B$4" data-format="₹#,##0">₹45,000</td></tr>
             <tr><td>Contribution</td><td data-input="=B3-B4">₹20</td><td></td><td></td><td>1500</td><td data-input="=E5*$B$3" data-format="₹#,##0">₹52,500</td><td data-input="=$B$2+E5*$B$4" data-format="₹#,##0">₹52,500</td></tr>
-            <tr><td>Cups needed</td><td data-input="=ROUNDUP(B2/B5,0)">1500</td><td></td><td></td><td>2000</td><td data-input="=E6*$B$3" data-format="₹#,##0">₹70,000</td><td data-input="=$B$2+E6*$B$4" data-format="₹#,##0">₹60,000</td></tr>
+            <tr><td>Boxes needed</td><td data-input="=ROUNDUP(B2/B5,0)">1500</td><td></td><td></td><td>2000</td><td data-input="=E6*$B$3" data-format="₹#,##0">₹70,000</td><td data-input="=$B$2+E6*$B$4" data-format="₹#,##0">₹60,000</td></tr>
             <tr><td></td><td></td><td></td><td></td><td>2500</td><td data-input="=E7*$B$3" data-format="₹#,##0">₹87,500</td><td data-input="=$B$2+E7*$B$4" data-format="₹#,##0">₹67,500</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"A higher price","set":{"B3":"40"},"select":"B6","note":"Five rupees more, and you need 300 cups fewer."}],"chart":{"type":"line","range":"E1:G7","title":"The lines cross at 1,500 cups","yTitle":"Rupees"}}</script>
+            <script type="application/json">{"actions":[{"label":"A higher price","set":{"B3":"40"},"select":"B6","note":"Five rupees more, and you need 300 boxes fewer."}],"chart":{"type":"line","range":"E1:G7","title":"The lines cross at 1,500 boxes","yTitle":"Rupees"}}</script>
             </figure>
-            <p><code>Cups needed = fixed costs / contribution</code>. Below this number you lose money, and above it every cup adds its contribution to the profit.</p>
+            <p><code>Boxes needed = fixed costs / contribution</code>. Below this number you lose money, and above it every box adds its contribution to the profit.</p>
         </section>
 
         <section>
@@ -282,7 +282,7 @@
 
         <section>
             <h2 id="is-the-project-on-time-and-in-the-budget">Is the project on time and in the budget?</h2>
-            <p>The Tea House opens a second shop. After four weeks, ₹178,000 is spent, and the plan said ₹190,000. Good? You cannot say yet, because you don't know how much work is <strong>done</strong> for this money. <strong>Earned value</strong> answers this.</p>
+            <p>The Toy House opens a second shop. After four weeks, ₹178,000 is spent, and the plan said ₹190,000. Good? You cannot say yet, because you don't know how much work is <strong>done</strong> for this money. <strong>Earned value</strong> answers this.</p>
             <div class="scroll">
             <table>
             <thead>
@@ -302,7 +302,7 @@
             <tr><th>Task</th><th>Budget</th><th>Planned</th><th>Finished</th><th>Planned value</th><th>Actual cost</th><th>Earned value</th></tr>
             <tr><td>Walls and floor</td><td data-input="60000" data-format="₹#,##0">₹60,000</td><td data-format="0%">100%</td><td data-format="0%">100%</td><td data-input="=B2*C2" data-format="₹#,##0">₹60,000</td><td data-input="64000" data-format="₹#,##0">₹64,000</td><td data-input="=B2*D2" data-format="₹#,##0">₹60,000</td></tr>
             <tr><td>Electricity</td><td data-input="40000" data-format="₹#,##0">₹40,000</td><td data-format="0%">100%</td><td data-format="0%">100%</td><td data-input="=B3*C3" data-format="₹#,##0">₹40,000</td><td data-input="44000" data-format="₹#,##0">₹44,000</td><td data-input="=B3*D3" data-format="₹#,##0">₹40,000</td></tr>
-            <tr><td>Kitchen</td><td data-input="90000" data-format="₹#,##0">₹90,000</td><td data-format="0%">100%</td><td data-format="0%">60%</td><td data-input="=B4*C4" data-format="₹#,##0">₹90,000</td><td data-input="70000" data-format="₹#,##0">₹70,000</td><td data-input="=B4*D4" data-format="₹#,##0">₹54,000</td></tr>
+            <tr><td>Workshop</td><td data-input="90000" data-format="₹#,##0">₹90,000</td><td data-format="0%">100%</td><td data-format="0%">60%</td><td data-input="=B4*C4" data-format="₹#,##0">₹90,000</td><td data-input="70000" data-format="₹#,##0">₹70,000</td><td data-input="=B4*D4" data-format="₹#,##0">₹54,000</td></tr>
             <tr><td>Furniture</td><td data-input="50000" data-format="₹#,##0">₹50,000</td><td data-format="0%">0%</td><td data-format="0%">0%</td><td data-input="=B5*C5" data-format="₹#,##0">₹0</td><td data-input="0" data-format="₹#,##0">₹0</td><td data-input="=B5*D5" data-format="₹#,##0">₹0</td></tr>
             <tr><td>Opening day</td><td data-input="20000" data-format="₹#,##0">₹20,000</td><td data-format="0%">0%</td><td data-format="0%">0%</td><td data-input="=B6*C6" data-format="₹#,##0">₹0</td><td data-input="0" data-format="₹#,##0">₹0</td><td data-input="=B6*D6" data-format="₹#,##0">₹0</td></tr>
             <tr><td>Total</td><td data-input="=SUM(B2:B6)" data-format="₹#,##0">₹260,000</td><td></td><td></td><td data-input="=SUM(E2:E6)" data-format="₹#,##0">₹190,000</td><td data-input="=SUM(F2:F6)" data-format="₹#,##0">₹178,000</td><td data-input="=SUM(G2:G6)" data-format="₹#,##0">₹154,000</td></tr>
@@ -314,9 +314,9 @@
             <tr><td>Total cost at the end</td><td data-input="=B7/B12" data-format="₹#,##0">₹300,519</td><td>if it goes on like this</td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"The kitchen is finished","set":{"D4":"100%","F4":"80000"},"select":"B11","note":"Now both numbers are above 1: faster and cheaper than planned."},{"label":"A bill was forgotten","set":{"F3":"60000"},"select":"B12","note":"The work did not change, but it became more expensive."}]}</script>
+            <script type="application/json">{"actions":[{"label":"The workshop is finished","set":{"D4":"100%","F4":"80000"},"select":"B11","note":"Now both numbers are above 1: faster and cheaper than planned."},{"label":"A bill was forgotten","set":{"F3":"60000"},"select":"B12","note":"The work did not change, but it became more expensive."}]}</script>
             </figure>
-            <p>The work that is done is worth ₹154,000. So the project is <strong>late</strong> (SPI 0.81), and every rupee spent brought only ₹0.87 of work (CPI). The low spending looked good only because the kitchen is not finished.</p>
+            <p>The work that is done is worth ₹154,000. So the project is <strong>late</strong> (SPI 0.81), and every rupee spent brought only ₹0.87 of work (CPI). The low spending looked good only because the workshop is not finished.</p>
             <p>Be honest with “finished”. A task that is “almost done” for three weeks is the usual reason why these numbers look too good. A simple rule helps: 0% before the start, 50% while people work on it, and 100% only when it is complete.</p>
         </section>
 
@@ -365,26 +365,26 @@
             <div class="scroll">
             <table data-name="Products">
             <tr><th>Item</th><th>Price</th><th>Cost</th><th>Margin</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="8" data-format="₹#,##0">₹8</td><td data-format="0.0%"></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-input="14" data-format="₹#,##0">₹14</td><td data-format="0.0%"></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="31" data-format="₹#,##0">₹31</td><td data-format="0.0%"></td></tr>
-            <tr><td>Sandwich</td><td data-input="80" data-format="₹#,##0">₹80</td><td data-input="38" data-format="₹#,##0">₹38</td><td data-format="0.0%"></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="8" data-format="₹#,##0">₹8</td><td data-format="0.0%"></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-input="14" data-format="₹#,##0">₹14</td><td data-format="0.0%"></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="31" data-format="₹#,##0">₹31</td><td data-format="0.0%"></td></tr>
+            <tr><td>Swing</td><td data-input="80" data-format="₹#,##0">₹80</td><td data-input="38" data-format="₹#,##0">₹38</td><td data-format="0.0%"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2:D5","answer":"=(B2-C2)/B2","tests":[{"B2":"40"},{"C5":"50"}],"hints":["The profit is the price minus the cost."],"miss":"Divide the profit by the price, not by the cost."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="steps" data-start="B5">
-            <figcaption>Task 2: How many sandwiches?</figcaption>
+            <figcaption>Task 2: How many swings?</figcaption>
             <div class="scroll">
             <table data-name="Stand">
             <tr><th>Measure</th><th>Value</th></tr>
             <tr><td>Fixed costs</td><td data-input="25000" data-format="₹#,##0">₹25,000</td></tr>
             <tr><td>Price</td><td data-input="80" data-format="₹#,##0">₹80</td></tr>
             <tr><td>Cost</td><td data-input="38" data-format="₹#,##0">₹38</td></tr>
-            <tr><td>Sandwiches needed</td><td></td></tr>
+            <tr><td>Swings needed</td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B5","answer":"=ROUNDUP(B2/(B3-B4),0)","tests":[{"B2":"50000"},{"B3":"100"}],"hints":["The contribution of one sandwich is its price minus its cost.","Half a sandwich does not exist: use ROUNDUP."],"miss":"Fixed costs divided by the contribution, rounded up to a whole sandwich."}}</script>
+            <script type="application/json">{"task":{"target":"B5","answer":"=ROUNDUP(B2/(B3-B4),0)","tests":[{"B2":"50000"},{"B3":"100"}],"hints":["The contribution of one swing is its price minus its cost.","Half a swing does not exist: use ROUNDUP."],"miss":"Fixed costs divided by the contribution, rounded up to a whole swing."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="steps" data-start="D2">
             <figcaption>Task 3: Yearly growth</figcaption>

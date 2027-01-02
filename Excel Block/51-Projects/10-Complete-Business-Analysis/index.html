@@ -70,7 +70,7 @@
         <section>
             <h2 id="the-goal">The goal</h2>
             <p>This is the whole way, from raw data to a decision. The owner writes to you:</p>
-            <blockquote><p>“The Tea House sold well in 2026, but less profit is left than I expected. I can improve <strong>one thing</strong> next year. What should it be? I have five minutes on Monday.”</p></blockquote>
+            <blockquote><p>“The Toy House sold well in 2026, but less profit is left than I expected. I can improve <strong>one thing</strong> next year. What should it be? I have five minutes on Monday.”</p></blockquote>
             <p>Nobody tells you which steps to take. The data has mistakes, and the answer isn't in the totals.</p>
         </section>
 
@@ -80,7 +80,7 @@
             <ul>
             <li>Cities and items are spelled in several ways.</li>
             <li>Some orders appear twice. Some have no quantity.</li>
-            <li><code>Returned</code> = Yes means: the guest got the money back. The Tea House keeps the cost of the goods.</li>
+            <li><code>Returned</code> = Yes means: the customer got the money back. The Toy House keeps the cost of the goods.</li>
             </ul>
             <p>The <strong>return rate</strong> is the share of orders that came back: returned orders ÷ all orders that you can use. It counts orders, not pieces and not money. <strong>Profit</strong> means gross profit here: income minus the cost of the goods. More words are in <a href="../../business-terms.html#stock-delivery-and-quality">Business terms</a>.</p>
             <p>An order that comes back brings an income of 0 and a <strong>loss</strong> as large as its cost:</p>
@@ -89,8 +89,8 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><th>Cost</th><th>Quantity</th><th>Returned</th><th>Profit</th></tr>
-            <tr><td>Dosa</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="25" data-format="₹#,##0">₹25</td><td>10</td><td>No</td><td data-input="=IF(E2=&quot;Yes&quot;,-C2,B2-C2)*D2" data-format="₹#,##0">₹350</td></tr>
-            <tr><td>Sandwich</td><td data-input="80" data-format="₹#,##0">₹80</td><td data-input="38" data-format="₹#,##0">₹38</td><td>10</td><td>Yes</td><td data-input="=IF(E3=&quot;Yes&quot;,-C3,B3-C3)*D3" data-format="₹#,##0">-₹380</td></tr>
+            <tr><td>Disc</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="25" data-format="₹#,##0">₹25</td><td>10</td><td>No</td><td data-input="=IF(E2=&quot;Yes&quot;,-C2,B2-C2)*D2" data-format="₹#,##0">₹350</td></tr>
+            <tr><td>Swing</td><td data-input="80" data-format="₹#,##0">₹80</td><td data-input="38" data-format="₹#,##0">₹38</td><td>10</td><td>Yes</td><td data-input="=IF(E3=&quot;Yes&quot;,-C3,B3-C3)*D3" data-format="₹#,##0">-₹380</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Nobody returns it","set":{"E3":"No"},"select":"F3","note":"The same order earns money again."}]}</script>
@@ -131,7 +131,7 @@
             <label>Income without returned orders <input type="text" autocomplete="off" data-answer="196220" data-near="0.6"></label>
             <label>Gross profit <input type="text" autocomplete="off" data-answer="96652" data-near="0.6"></label>
             <label>Return rate of all orders <input type="text" autocomplete="off" data-answer="0.06829268292682927" data-near="0.0006"></label>
-            <label>Item with the highest return rate <input type="text" autocomplete="off" data-text="Sandwich"></label>
+            <label>Item with the highest return rate <input type="text" autocomplete="off" data-text="Swing"></label>
             <label>City with the highest return rate for this item <input type="text" autocomplete="off" data-text="Delhi"></label>
             <label>Income that was lost through this item in this city <input type="text" autocomplete="off" data-answer="10960" data-near="0.6"></label>
             <details>
@@ -146,7 +146,7 @@
             <tr><td>Income without returned orders</td><td>₹196,220</td></tr>
             <tr><td>Gross profit</td><td>₹96,652</td></tr>
             <tr><td>Return rate of all orders</td><td>6.8%</td></tr>
-            <tr><td>Item with the highest return rate</td><td>Sandwich</td></tr>
+            <tr><td>Item with the highest return rate</td><td>Swing</td></tr>
             <tr><td>City with the highest return rate for this item</td><td>Delhi</td></tr>
             <tr><td>Income that was lost through this item in this city</td><td>₹10,960</td></tr>
             </tbody>
@@ -184,7 +184,7 @@
             <tr><th scope="col">Minute</th><th scope="col">Say</th></tr>
             </thead>
             <tbody>
-            <tr><td>1</td><td>The answer first: “Solve the returned sandwiches in Delhi.”</td></tr>
+            <tr><td>1</td><td>The answer first: “Solve the returned swings in Delhi.”</td></tr>
             <tr><td>2</td><td>The proof: two numbers and one chart</td></tr>
             <tr><td>3</td><td>What it costs, and what it could bring</td></tr>
             <tr><td>4</td><td>What you don't know yet, and how to find out</td></tr>

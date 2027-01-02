@@ -163,7 +163,7 @@
             <tr><th>Inputs</th><td></td></tr>
             <tr><td>Tax</td><td data-format="0%">5%</td></tr>
             <tr><td>Price</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Cups</td><td>30</td></tr>
+            <tr><td>Sets</td><td>30</td></tr>
             <tr><th>Calculation</th><td></td></tr>
             <tr><td>Sum</td><td data-input="=B3*B4" data-format="₹#,##0">₹600</td></tr>
             <tr><td>Tax amount</td><td data-input="=B6*B2" data-format="₹#,##0.00">₹30.00</td></tr>
@@ -177,7 +177,7 @@
             <div class="choice">
             <p>Which of these numbers may stay inside a formula?</p>
             <ul>
-            <li>The price of a tea in <code>=B2*20</code> <span class="why">Prices change. Put it in a cell.</span></li>
+            <li>The price of a van in <code>=B2*20</code> <span class="why">Prices change. Put it in a cell.</span></li>
             <li data-right>The 12 in <code>=B2/12</code> for months in a year <span class="why">(right) A year will always have 12 months.</span></li>
             <li>The discount in <code>=B2*90%</code> <span class="why">The next discount will be different.</span></li>
             </ul>
@@ -193,13 +193,13 @@
             <table data-name="Order">
             <tr><th>What</th><th>Value</th></tr>
             <tr><td>Price</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Cups</td><td>30</td></tr>
+            <tr><td>Sets</td><td>30</td></tr>
             <tr><td></td><td></td></tr>
             <tr><td>With addresses</td><td data-input="=B2*B3" data-format="₹#,##0">₹600</td></tr>
-            <tr><td>With names</td><td data-input="=Price*Cups" data-format="₹#,##0">₹600</td></tr>
+            <tr><td>With names</td><td data-input="=Price*Sets" data-format="₹#,##0">₹600</td></tr>
             </table>
             </div>
-            <script type="application/json">{"names":{"Price":"Order!$B$2","Cups":"Order!$B$3"}}</script>
+            <script type="application/json">{"names":{"Price":"Order!$B$2","Sets":"Order!$B$3"}}</script>
             </figure>
             <p>Names cannot contain spaces. Write <code>TaxRate</code> or <code>Tax_Rate</code>. <strong>Formulas → Name Manager</strong> lists all of them.</p>
         </section>
@@ -276,9 +276,9 @@
             <div class="scroll">
             <table data-name="Sale">
             <tr><th>Item</th><th>Price</th><th>In the sale</th><td></td><th>Discount</th><th data-format="0%">10%</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-input="=B2*90%" data-format="₹#,##0.00">₹18.00</td><td></td><td></td><td></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-input="=B3*90%" data-format="₹#,##0.00">₹31.50</td><td></td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-input="=B4*90%" data-format="₹#,##0.00">₹54.00</td><td></td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0.00">₹20.00</td><td data-input="=B2*90%" data-format="₹#,##0.00">₹18.00</td><td></td><td></td><td></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0.00">₹35.00</td><td data-input="=B3*90%" data-format="₹#,##0.00">₹31.50</td><td></td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0.00">₹60.00</td><td data-input="=B4*90%" data-format="₹#,##0.00">₹54.00</td><td></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"C2:C4","answer":"=B2*(1-$F$1)","tests":[{"F1":"20%"},{"B2":"100"}],"hints":["You pay the price minus the discount: 1 minus F1.","Lock F1 with $ so that all rows use it."],"miss":"The discount must come from F1."}}</script>

@@ -152,12 +152,12 @@
 
         <section>
             <h2 id="the-title-is-the-message">The title is the message</h2>
-            <p>“Sales 2026” is a label. “Coffee passed tea in May” is a message. The reader knows at once what to look for.</p>
+            <p>“Sales 2026” is a label. “Crayons passed vans in May” is a message. The reader knows at once what to look for.</p>
             <figure class="xl" data-tools="" data-start="E1">
             <figcaption>Two titles for the same chart</figcaption>
             <div class="scroll">
             <table data-name="Sales">
-            <tr><th>Month</th><th>Tea</th><th>Coffee</th><td></td><th>Coffee passed tea in May</th></tr>
+            <tr><th>Month</th><th>Van</th><th>Crayon</th><td></td><th>Crayons passed vans in May</th></tr>
             <tr><td>Jan</td><td data-input="8200" data-format="₹#,##0">₹8,200</td><td data-input="5100" data-format="₹#,##0">₹5,100</td><td></td><td></td></tr>
             <tr><td>Feb</td><td data-input="7900" data-format="₹#,##0">₹7,900</td><td data-input="5600" data-format="₹#,##0">₹5,600</td><td></td><td></td></tr>
             <tr><td>Mar</td><td data-input="8600" data-format="₹#,##0">₹8,600</td><td data-input="6400" data-format="₹#,##0">₹6,400</td><td></td><td></td></tr>
@@ -166,7 +166,7 @@
             <tr><td>Jun</td><td data-input="7300" data-format="₹#,##0">₹7,300</td><td data-input="8900" data-format="₹#,##0">₹8,900</td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"A label","set":{"E1":"Sales 2026"},"select":"E1","note":"The reader must find out alone what is important."},{"label":"A message","set":{"E1":"Coffee passed tea in May"},"select":"E1","note":"The reader looks at May and understands."}],"chart":{"type":"line","range":"A1:C7","titleCell":"E1"}}</script>
+            <script type="application/json">{"actions":[{"label":"A label","set":{"E1":"Sales 2026"},"select":"E1","note":"The reader must find out alone what is important."},{"label":"A message","set":{"E1":"Crayons passed vans in May"},"select":"E1","note":"The reader looks at May and understands."}],"chart":{"type":"line","range":"A1:C7","titleCell":"E1"}}</script>
             </figure>
             <p>A good order: the message in the title, then unit and period in small letters below: “Income per month in rupees, January to June 2026”.</p>
             <div class="choice">
@@ -264,7 +264,7 @@
             <ul>
             <li>About one man in twelve sees red and green poorly. Use blue and orange, or light and dark.</li>
             <li>Never let colour be the only difference. Add a label, a pattern or a direct name at the line.</li>
-            <li>Keep one colour for one thing in the whole report: coffee is orange on every page.</li>
+            <li>Keep one colour for one thing in the whole report: crayons are orange on every page.</li>
             <li>Add an alternative text: right-click the chart → <strong>View Alt Text</strong>. Screen readers read it aloud.</li>
             </ul>
         </section>
@@ -313,9 +313,9 @@
             <h2 id="write-the-insight">Write the insight</h2>
             <p>A chart is an argument, and the text finishes it. Three sentences are enough:</p>
             <ol>
-            <li><strong>What</strong> do we see? “Coffee grew from ₹5,100 in January to ₹8,900 in June, and passed tea in May.”</li>
-            <li><strong>Why?</strong> “The cold coffee came on the menu in March.”</li>
-            <li><strong>So what?</strong> “Buy a second coffee machine before July.”</li>
+            <li><strong>What</strong> do we see? “Crayons grew from ₹5,100 in January to ₹8,900 in June, and passed vans in May.”</li>
+            <li><strong>Why?</strong> “The wax crayons came to the shop in March.”</li>
+            <li><strong>So what?</strong> “Order twice as many crayons before July.”</li>
             </ol>
             <p>Separate what you know from what you suspect: “This may be because…”</p>
         </section>
@@ -356,7 +356,7 @@
             <script type="application/json">{"task":{"target":"D2","answer":"=\"Income \"&IF(B3>=B2,\"rose\",\"fell\")&\" by ₹\"&TEXT(ABS(B3-B2),\"#,##0\")","tests":[{"B3":"52000"},{"B2":"1000"}],"hints":["IF chooses between the words rose and fell.","ABS removes the minus sign of the difference."],"miss":"The result for this data is: Income fell by ₹3,500"}}</script>
             </figure>
             <div class="choice">
-            <p>“Order more ladoo in Pune: it was sold out on 20 days, and sweets fell by 12%.” What makes this a good insight?</p>
+            <p>“Order more lorries in Pune: they were sold out on 20 days, and travel toys fell by 12%.” What makes this a good insight?</p>
             <ul>
             <li>It contains two numbers <span class="why">Numbers alone do not help anybody to decide.</span></li>
             <li data-right>It gives a result, a reason and an action <span class="why">(right) The reader knows what happened, why, and what to do.</span></li>
@@ -370,12 +370,12 @@
             <div class="workbook">
             <p class="files"><a href="chart-story-starter.xlsx" download>Download the starter workbook</a> <a href="chart-story-solution.xlsx" download>Download the solution</a></p>
             <ol>
-            <li>Calculate the totals of tea and coffee, and the difference.</li>
-            <li>In <code>E6</code>, write a formula for the title. It finds the first month in which coffee was above tea.</li>
-            <li>In <code>E7</code>, write a sentence with the difference. It must also be right when tea wins.</li>
+            <li>Calculate the totals of vans and crayons, and the difference.</li>
+            <li>In <code>E6</code>, write a formula for the title. It finds the first month in which crayons were above vans.</li>
+            <li>In <code>E7</code>, write a sentence with the difference. It must also be right when vans win.</li>
             <li>Make a line chart and link its title to <code>E6</code>.</li>
-            <li>Colour the coffee line strongly and the tea line in grey. Write the names at the ends of the lines and delete the legend.</li>
-            <li>Change the coffee of March to 9000 and look at the title.</li>
+            <li>Colour the crayon line strongly and the van line in grey. Write the names at the ends of the lines and delete the legend.</li>
+            <li>Change the crayons of March to 9000 and look at the title.</li>
             </ol>
             <p>Your values should be:</p>
             <div class="scroll">
@@ -384,8 +384,8 @@
             <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>E6</code></td><td>Coffee passed tea in May</td></tr>
-            <tr><td><code>E7</code></td><td>Coffee brought ₹6,500 less than tea in six months</td></tr>
+            <tr><td><code>E6</code></td><td>Crayons passed vans in May</td></tr>
+            <tr><td><code>E7</code></td><td>Crayons brought ₹6,500 less than vans in six months</td></tr>
             </tbody>
             </table>
             </div>
@@ -425,7 +425,7 @@
             <h3 id="labels-from-cells">Labels from cells</h3>
             <p><strong>Data Labels → More Options → Value From Cells</strong> writes any text at the points, for example names in a scatter chart.</p>
             <h3 id="lines-for-events">Lines for events</h3>
-            <p>A vertical line with “New menu” explains a jump better than a paragraph. Draw it as a shape while the chart is selected. Then it moves with the chart.</p>
+            <p>A vertical line with “New shop window” explains a jump better than a paragraph. Draw it as a shape while the chart is selected. Then it moves with the chart.</p>
             <h3 id="the-order-of-a-report">The order of a report</h3>
             <p>Begin with the answer, then show the reasons, and put the details at the end. Busy people read the first page only.</p>
             <h3 id="one-look-for-all-charts">One look for all charts</h3>

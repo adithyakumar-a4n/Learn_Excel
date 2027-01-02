@@ -344,8 +344,8 @@ End Sub</code></pre>
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Quantity</th><th>Price</th></tr>
-            <tr><td>Tea</td><td>12</td><td>20</td></tr>
-            <tr><td>Cake</td><td>4</td><td>60</td></tr>
+            <tr><td>Van</td><td>12</td><td>20</td></tr>
+            <tr><td>Bear</td><td>4</td><td>60</td></tr>
             <tr><td>Total</td><td></td><td></td></tr>
             </table>
             </div>
@@ -423,10 +423,10 @@ End Sub</code></pre>
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Sales</th></tr>
-            <tr><td>Tea</td><td>240</td></tr>
-            <tr><td>Coffee</td><td>350</td></tr>
-            <tr><td>Cake</td><td>180</td></tr>
-            <tr><td>Dosa</td><td>600</td></tr>
+            <tr><td>Van</td><td>240</td></tr>
+            <tr><td>Crayon</td><td>350</td></tr>
+            <tr><td>Bear</td><td>180</td></tr>
+            <tr><td>Disc</td><td>600</td></tr>
             <tr><td>Total</td><td></td></tr>
             </table>
             </div>
@@ -510,9 +510,9 @@ End Sub</code></pre>
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Item</th><th>Price</th></tr>
-            <tr><td>Tea</td><td>20</td></tr>
-            <tr><td>Coffee</td><td>35</td></tr>
-            <tr><td>Juice</td><td>50</td></tr>
+            <tr><td>Van</td><td>20</td></tr>
+            <tr><td>Crayon</td><td>35</td></tr>
+            <tr><td>Kazoo</td><td>50</td></tr>
             </table>
             </div>
             <pre class="code-plain"><code>Sub RaisePrices()
@@ -527,7 +527,7 @@ End Sub</code></pre>
             </figure>
             <p>The array has rows and columns, both beginning at 1. For long macros, <code>Application.ScreenUpdating = False</code> at the start also saves time. Set it back to <code>True</code> at the end.</p>
             <h3 id="collections">Collections</h3>
-            <p>A collection grows as you add to it: <code>Dim names As New Collection</code>, then <code>names.Add &quot;Tea&quot;</code>, <code>names.Count</code> and <code>names(1)</code>. <code>Worksheets</code> is a collection too: <code>For Each sheet In Worksheets</code>.</p>
+            <p>A collection grows as you add to it: <code>Dim names As New Collection</code>, then <code>names.Add &quot;Van&quot;</code>, <code>names.Count</code> and <code>names(1)</code>. <code>Worksheets</code> is a collection too: <code>For Each sheet In Worksheets</code>.</p>
             <h3 id="events-code-that-starts-by-itself">Events: code that starts by itself</h3>
             <p>Double-click a <strong>sheet</strong> in the editor, not a module. This code runs when somebody changes column B, and writes the time beside it:</p>
             <p class="label">vba, in the sheet's own code window</p>

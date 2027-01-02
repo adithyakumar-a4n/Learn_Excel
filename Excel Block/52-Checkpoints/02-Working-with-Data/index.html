@@ -84,36 +84,36 @@
             <script type="application/json">{"task":{"target":"C2:C6","answer":"=IF(B2>=500,0,40)","tests":[{"B2":"500"},{"B3":"499"}],"hints":["There are two possible answers, and the amount decides.","`IF` with the test `B2>=500`."],"miss":"An order of exactly ₹500 is already free."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="none" data-start="F2">
-            <figcaption>Task 2: Tea in Delhi</figcaption>
+            <figcaption>Task 2: Vans in Delhi</figcaption>
             <div class="scroll">
             <table data-name="Sales">
-            <tr><th>City</th><th>Item</th><th>Income</th><td></td><td></td><th>Tea in Delhi</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td data-input="400" data-format="₹#,##0">₹400</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td data-input="525" data-format="₹#,##0">₹525</td><td></td><td></td><td></td></tr>
-            <tr><td>Pune</td><td>Tea</td><td data-input="280" data-format="₹#,##0">₹280</td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td></td><td></td></tr>
-            <tr><td>Mumbai</td><td>Coffee</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td data-input="300" data-format="₹#,##0">₹300</td><td></td><td></td><td></td></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td data-input="260" data-format="₹#,##0">₹260</td><td></td><td></td><td></td></tr>
+            <tr><th>City</th><th>Item</th><th>Income</th><td></td><td></td><th>Vans in Delhi</th></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td data-input="400" data-format="₹#,##0">₹400</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td data-input="525" data-format="₹#,##0">₹525</td><td></td><td></td><td></td></tr>
+            <tr><td>Pune</td><td>Van</td><td data-input="280" data-format="₹#,##0">₹280</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td>Crayon</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td data-input="300" data-format="₹#,##0">₹300</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td data-input="260" data-format="₹#,##0">₹260</td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"F2","answer":"=SUMIFS(C2:C9,A2:A9,\"Delhi\",B2:B9,\"Tea\")","tests":[{"A2":"Delhi"},{"C6":"1000"}],"hints":["Add the income only in rows where two conditions are true.","`SUMIFS` takes the numbers first, then each column with its condition."]}}</script>
+            <script type="application/json">{"task":{"target":"F2","answer":"=SUMIFS(C2:C9,A2:A9,\"Delhi\",B2:B9,\"Van\")","tests":[{"A2":"Delhi"},{"C6":"1000"}],"hints":["Add the income only in rows where two conditions are true.","`SUMIFS` takes the numbers first, then each column with its condition."]}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="copy" data-start="B2">
             <figcaption>Task 3: Bring the prices</figcaption>
-            <p>If the menu does not have an item, write <strong>Not on the menu</strong>.</p>
+            <p>If the price list does not have an item, write <strong>Not in the shop</strong>.</p>
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>Coffee</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Pizza</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Tea</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
-            <tr><td>Cake</td><td data-format="₹#,##0"></td><td></td><td>P50</td><td>Juice</td><td data-input="50" data-format="₹#,##0">₹50</td></tr>
+            <tr><td>Crayon</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Piano</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Van</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Bear</td><td data-format="₹#,##0"></td><td></td><td>P50</td><td>Kazoo</td><td data-input="50" data-format="₹#,##0">₹50</td></tr>
             <tr><td>Burger</td><td data-format="₹#,##0"></td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B2:B6","answer":"=XLOOKUP(A2,$E$2:$E$5,$F$2:$F$5,\"Not on the menu\")","tests":[{"A2":"Juice"},{"F3":"40"}],"hints":["The price stands in another table. Write your own text for items that are not there.","`XLOOKUP` has a fourth part for values that it cannot find. Lock the two ranges."]}}</script>
+            <script type="application/json">{"task":{"target":"B2:B6","answer":"=XLOOKUP(A2,$E$2:$E$5,$F$2:$F$5,\"Not in the shop\")","tests":[{"A2":"Kazoo"},{"F3":"40"}],"hints":["The price stands in another table. Write your own text for items that are not there.","`XLOOKUP` has a fourth part for values that it cannot find. Lock the two ranges."]}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="copy" data-start="C2">
             <figcaption>Task 4: More order, more discount</figcaption>

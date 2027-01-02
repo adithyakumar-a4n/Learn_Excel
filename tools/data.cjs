@@ -1,11 +1,11 @@
-// The Tea House: one business for the whole course. The numbers are invented, and always the same.
+// The Toy House: one business for the whole course. The numbers are invented, and always the same.
 const Engine = require("../Excel Block/js/engine.js");
 const day = (text) => Engine.readDate(text).value;
 
 const PRODUCTS = [
-    ["P10", "Tea", "Drinks", 20, 8], ["P20", "Coffee", "Drinks", 35, 14], ["P50", "Juice", "Drinks", 50, 27],
-    ["P30", "Samosa", "Snacks", 15, 7], ["P60", "Sandwich", "Snacks", 80, 38], ["P70", "Dosa", "Snacks", 60, 25],
-    ["P40", "Cake", "Sweets", 60, 31], ["P80", "Ladoo", "Sweets", 25, 11], ["P90", "Jalebi", "Sweets", 40, 16],
+    ["P10", "Van", "Indoor", 20, 8], ["P20", "Crayon", "Indoor", 35, 14], ["P50", "Kazoo", "Indoor", 50, 27],
+    ["P30", "Shovel", "Outdoor", 15, 7], ["P60", "Swing", "Outdoor", 80, 38], ["P70", "Disc", "Outdoor", 60, 25],
+    ["P40", "Bear", "Travel", 60, 31], ["P80", "Lorry", "Travel", 25, 11], ["P90", "Jigsaw", "Travel", 40, 16],
 ];
 const CITIES = [["Hyderabad", 4], ["Delhi", 3], ["Mumbai", 3], ["Pune", 2]];
 
@@ -49,8 +49,8 @@ function messy() {
     return { fields: ["Order", "Day", "City", "Item", "Quantity", "Price"], rows };
 }
 
-// Forty days with temperature, juices sold and the menu of the day
-function juice() {
+// Forty days with temperature, sun hats sold and the shop window of the day
+function hats() {
     const next = random(3);
     const rows = Array.from({ length: 40 }, (_, i) => {
         const menu = i % 2 ? "B" : "A";
@@ -58,7 +58,7 @@ function juice() {
         const sold = Math.round(temperature * 1.9 - 18 + (menu === "B" ? 6 : 0) + (next() - 0.5) * 14);
         return [i + 1, temperature, i === 26 ? 118 : sold, menu];
     });
-    return { fields: ["Day", "Temperature", "Juices", "Menu"], rows };
+    return { fields: ["Day", "Temperature", "Sun hats", "Window"], rows };
 }
 
 // The same 600 orders as a star: one fact table and three dimension tables
@@ -72,7 +72,7 @@ const dates = { fields: ["Date", "Year", "Quarter", "Month", "Month number"], ro
     return [date, year, `Q${Math.ceil(month / 3)}`, Engine.format(date, "mmm"), month];
 }) };
 
-module.exports = { facts, products, shops, dates, juice: juice(), messy: messy(), PRODUCTS, random, day, fields, small, large, years };
+module.exports = { facts, products, shops, dates, hats: hats(), messy: messy(), PRODUCTS, random, day, fields, small, large, years };
 
 // ---------- Files for Power Query ----------
 const iso = (value) => Engine.format(value, "yyyy-mm-dd");
@@ -91,7 +91,7 @@ const wide = () => {
 };
 module.exports.files = {
     "orders.csv": () => csv([fields, ...small.rows.map((row) => row.map((value, i) => (i === 1 ? iso(value) : value)))]),
-    "messy-orders.csv": () => csv([["Tea House export", "", "", "", "", ""], ["Printed on 31.03.2026", "", "", "", "", ""], ...[messy().fields, ...messy().rows].map((row) => row.map((value) => String(value).replace(/^'/, "")))]),
+    "messy-orders.csv": () => csv([["Toy House export", "", "", "", "", ""], ["Printed on 31.03.2026", "", "", "", "", ""], ...[messy().fields, ...messy().rows].map((row) => row.map((value) => String(value).replace(/^'/, "")))]),
     "sold-per-month.csv": () => csv([["Item", "Jan", "Feb", "Mar", "Apr", "May", "Jun"], ...wide()]),
     "products.csv": () => csv([["Code", "Item", "Category", "Price", "Cost"], ...PRODUCTS]),
     "bank.csv": () => csv([["Reference", "Paid"], ...bank()]),
@@ -125,7 +125,7 @@ function money() {
     for (let month = 1; month <= 6; month++) {
         const at = (date) => day(`2026-${String(month).padStart(2, "0")}-${String(date).padStart(2, "0")}`);
         rows.push([at(1), "Salary", "Income", 52000], [at(3), "Rent", "Home", 15000], [at(5), "Electricity", "Home", between(next, 9, 19) * 100], [at(7), "Phone and internet", "Bills", 999]);
-        for (let i = 0; i < 4; i++) rows.push([at(between(next, 2, 28)), pick(["Vegetables", "Supermarket", "Milk and bread"]), "Food", between(next, 6, 34) * 50]);
+        for (let i = 0; i < 4; i++) rows.push([at(between(next, 2, 28)), pick(["Vegetables", "Supermarket", "Weekly shopping"]), "Food", between(next, 6, 34) * 50]);
         for (let i = 0; i < 2; i++) rows.push([at(between(next, 2, 28)), pick(["Bus pass", "Fuel", "Taxi"]), "Transport", between(next, 4, 24) * 50]);
         rows.push([at(between(next, 8, 27)), pick(["Cinema", "Dinner out", "Books"]), "Leisure", between(next, 6, 40) * 50]);
         if (month === 2) rows.push([at(14), "Dentist", "Health", 3500]);
@@ -135,11 +135,11 @@ function money() {
     return { fields: ["Date", "What", "Category", "Amount"], rows: rows.sort((a, b) => a[0] - b[0]) };
 }
 
-// 03 The store of the Tea House: items, suppliers and every movement of June
+// 03 The store of the Toy House: items, suppliers and every movement of June
 const stock = { fields: ["Code", "Item", "Supplier", "Opening stock", "Cost"], rows: [
-    ["M01", "Tea leaves (kg)", "V1", 24, 420], ["M02", "Coffee beans (kg)", "V1", 18, 760], ["M03", "Sugar (kg)", "V2", 60, 44], ["M04", "Milk (l)", "V3", 80, 58],
-    ["M05", "Rice (kg)", "V2", 90, 62], ["M06", "Potatoes (kg)", "V3", 70, 28], ["M07", "Flour (kg)", "V2", 65, 38], ["M08", "Oil (l)", "V2", 40, 135],
-    ["M09", "Oranges (kg)", "V3", 55, 90], ["M10", "Paper cups (100)", "V4", 35, 120], ["M11", "Napkins (100)", "V4", 30, 45], ["M12", "Takeaway boxes (100)", "V4", 22, 310],
+    ["M01", "Wood (kg)", "V1", 24, 420], ["M02", "Paint (l)", "V1", 18, 760], ["M03", "Sand (kg)", "V2", 60, 44], ["M04", "Glue (l)", "V3", 80, 58],
+    ["M05", "Filling (kg)", "V2", 90, 62], ["M06", "Clay (kg)", "V3", 70, 28], ["M07", "Paper (kg)", "V2", 65, 38], ["M08", "Varnish (l)", "V2", 40, 135],
+    ["M09", "Fabric (kg)", "V3", 55, 90], ["M10", "Wheels (100)", "V4", 35, 120], ["M11", "Stickers (100)", "V4", 30, 45], ["M12", "Gift boxes (100)", "V4", 22, 310],
 ] };
 const suppliers = { fields: ["Supplier", "City", "Days to deliver", "Smallest order"], rows: [["V1", "Hyderabad", 10, 10], ["V2", "Hyderabad", 4, 25], ["V3", "Pune", 2, 20], ["V4", "Delhi", 14, 20]] };
 function movements() {
@@ -167,8 +167,8 @@ function movements() {
 function people() {
     const next = random(505);
     const pick = pickOf(next);
-    const teams = [["Sales", 34, 0.34], ["Kitchen", 26, 0.22], ["Delivery", 24, 0.4], ["Office", 45, 0.1], ["IT", 62, 0.16]];
-    const spell = { Sales: ["Sales", "Sales", "Sales", "sales", "Sales "], Kitchen: ["Kitchen", "Kitchen", "KITCHEN", "Kitchen"], Delivery: ["Delivery", "Delivery", "delivery", "Delivery "], Office: ["Office", "Office", "Office", "OFFICE"], IT: ["IT", "IT", "IT", "it"] };
+    const teams = [["Sales", 34, 0.34], ["Marketing", 26, 0.22], ["Delivery", 24, 0.4], ["Office", 45, 0.1], ["IT", 62, 0.16]];
+    const spell = { Sales: ["Sales", "Sales", "Sales", "sales", "Sales "], Marketing: ["Marketing", "Marketing", "MARKETING", "Marketing"], Delivery: ["Delivery", "Delivery", "delivery", "Delivery "], Office: ["Office", "Office", "Office", "OFFICE"], IT: ["IT", "IT", "IT", "it"] };
     const rows = Array.from({ length: 160 }, (_, i) => {
         const [team, pay, risk] = pick([...teams, teams[0], teams[1], teams[2]]);
         const joined = day("2018-01-01") + Math.floor(next() ** 0.7 * 3190);
@@ -222,9 +222,9 @@ function raw() {
     const pick = pickOf(next);
     const spell = { Hyderabad: ["Hyderabad", "Hyderabad", "hyderabad", "Hyd"], Delhi: ["Delhi", "Delhi", "DELHI ", "New Delhi"], Mumbai: ["Mumbai", "Mumbai", "mumbai", "Bombay"], Pune: ["Pune", "Pune", "Pune ", "PUNE"] };
     const rows = sales(420, "2026-01-01", "2026-12-31", 77).map(([order, date, city, , sold, quantity, cost]) => {
-        // The finding of this project: Delhi sells many sandwiches, and many of them come back.
-        const [item, price] = city === "Delhi" && next() < 0.3 ? ["Sandwich", 80] : [sold, cost];
-        const weak = city === "Delhi" && item === "Sandwich" ? 0.42 : 0.03;
+        // The finding of this project: Delhi sells many swings, and many of them come back.
+        const [item, price] = city === "Delhi" && next() < 0.3 ? ["Swing", 80] : [sold, cost];
+        const weak = city === "Delhi" && item === "Swing" ? 0.42 : 0.03;
         return [order, Engine.format(date, "yyyy-mm-dd"), pick(spell[city]), next() < 0.12 ? ` ${item.toUpperCase()}` : item, next() < 0.02 ? "" : String(quantity), price, pick(["Shop", "Shop", "Online", "Phone"]), next() < weak ? "Yes" : "No"];
     });
     for (const at of [51, 160, 288, 370]) rows.splice(at, 0, [...rows[at - 1]]);

@@ -201,7 +201,7 @@
         cols: "How many columns.",
         column_num: "The number of the column: 1 is the first.",
         columns: "How many columns.",
-        criteria: "The condition, such as \"Tea\", \">50\" or a cell.",
+        criteria: "The condition, such as \"Van\", \">50\" or a cell.",
         criteria_range: "The cells to test.",
         cumulative: "TRUE for the chance up to z, FALSE for the height of the curve.",
         data_array: "The numbers to count.",

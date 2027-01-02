@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Playground: other sets of data to begin with. Each idea has a free place in the sheet.
     const DATA = {
-        "Tea shop": { ideas: { G2: "=SUM(E2:E6)", G4: '=SUMIF(B2:B6,"Delhi",E2:E6)', A9: "=SORT(A2:C6,3,-1)" } }, // its table is in the page
+        "Toy shop": { ideas: { G2: "=SUM(E2:E6)", G4: '=SUMIF(B2:B6,"Delhi",E2:E6)', A9: "=SORT(A2:C6,3,-1)" } }, // its table is in the page
         "Class marks": {
             rows: ["Roll no.|Maths|Science|English|Average", "1|78|85|69|=AVERAGE(B2:D2)", "2|45|52|60|=AVERAGE(B3:D3)", "3|91|88|94|=AVERAGE(B4:D4)", "4|33|47|51|=AVERAGE(B5:D5)", "5|66|71|58|=AVERAGE(B6:D6)"],
             formats: { 5: "0.0" },

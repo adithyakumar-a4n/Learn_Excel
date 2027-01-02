@@ -157,16 +157,16 @@
             <figure class="xl" data-tools="steps search" data-start="B3">
             <figcaption>Two small steps</figcaption>
             <div class="scroll">
-            <table data-name="Menu" data-rows="6" data-cols="6">
+            <table data-name="Prices" data-rows="6" data-cols="6">
             <tr><th>Question</th><th>Answer</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>Item</td><td>Samosa</td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Which place?</td><td data-input="=MATCH(B2,E2:E5,0)">3</td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>What is there?</td><td data-input="=INDEX(F2:F5,B3)" data-format="₹#,##0">₹15</td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>In one formula</td><td data-input="=INDEX(F2:F5,MATCH(B2,E2:E5,0))" data-format="₹#,##0">₹15</td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Item</td><td>Shovel</td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Which place?</td><td data-input="=MATCH(B2,E2:E5,0)">3</td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>What is there?</td><td data-input="=INDEX(F2:F5,B3)" data-format="₹#,##0">₹15</td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>In one formula</td><td data-input="=INDEX(F2:F5,MATCH(B2,E2:E5,0))" data-format="₹#,##0">₹15</td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             <tr><td>Its code, to the left</td><td data-input="=INDEX(D2:D5,MATCH(B2,E2:E5,0))">P30</td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Another item","set":{"B2":"Cake"},"select":"B3","note":"MATCH gives 4 now, and INDEX takes the fourth price."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Another item","set":{"B2":"Bear"},"select":"B3","note":"MATCH gives 4 now, and INDEX takes the fourth price."}]}</script>
             </figure>
             <p>The <code>0</code> in <code>MATCH</code> means: exactly this value. <code>INDEX</code> and <code>MATCH</code> work in every version of Excel. The result can also stand to the left, which <code>VLOOKUP</code> cannot do.</p>
             <p><code>XMATCH</code> is the newer <code>MATCH</code>. It looks for an exact match without the <code>0</code>, and it can search from the end.</p>
@@ -207,15 +207,15 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Question</th><th>Answer</th><td></td><th>City</th><th>Item</th><th>Price</th></tr>
-            <tr><td>City</td><td>Delhi</td><td></td><td>Hyderabad</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Item</td><td>Coffee</td><td></td><td>Hyderabad</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Price</td><td data-input="=XLOOKUP(1,(D2:D7=B2)*(E2:E7=B3),F2:F7,&quot;Not sold there&quot;)" data-format="₹#,##0">₹38</td><td></td><td>Delhi</td><td>Tea</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
-            <tr><td>Without XLOOKUP</td><td data-input="=IFERROR(INDEX(F2:F7,MATCH(1,(D2:D7=B2)*(E2:E7=B3),0)),&quot;Not sold there&quot;)" data-format="₹#,##0">₹38</td><td></td><td>Delhi</td><td>Coffee</td><td data-input="38" data-format="₹#,##0">₹38</td></tr>
-            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Tea</td><td data-input="25" data-format="₹#,##0">₹25</td></tr>
-            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Coffee</td><td data-input="42" data-format="₹#,##0">₹42</td></tr>
+            <tr><td>City</td><td>Delhi</td><td></td><td>Hyderabad</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Item</td><td>Crayon</td><td></td><td>Hyderabad</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Price</td><td data-input="=XLOOKUP(1,(D2:D7=B2)*(E2:E7=B3),F2:F7,&quot;Not sold there&quot;)" data-format="₹#,##0">₹38</td><td></td><td>Delhi</td><td>Van</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
+            <tr><td>Without XLOOKUP</td><td data-input="=IFERROR(INDEX(F2:F7,MATCH(1,(D2:D7=B2)*(E2:E7=B3),0)),&quot;Not sold there&quot;)" data-format="₹#,##0">₹38</td><td></td><td>Delhi</td><td>Crayon</td><td data-input="38" data-format="₹#,##0">₹38</td></tr>
+            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Van</td><td data-input="25" data-format="₹#,##0">₹25</td></tr>
+            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Crayon</td><td data-input="42" data-format="₹#,##0">₹42</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Tea in Pune","set":{"B2":"Pune","B3":"Tea"},"select":"B4","note":"There is no such row, so the result is the text for missing values."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Van in Pune","set":{"B2":"Pune","B3":"Van"},"select":"B4","note":"There is no such row, so the result is the text for missing values."}]}</script>
             </figure>
             <p>The part <code>(D2:D7=B2)*(E2:E7=B3)</code> makes a hidden column of 0 and 1. The lookup searches for the first 1. In versions before 365, finish the <code>INDEX</code> form with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>.</p>
             <p>When the result is a number and each pair appears once, <code>SUMIFS</code> is the simplest solution.</p>
@@ -257,19 +257,19 @@
             </ul>
             <p>A lookup can use a pattern too. The fifth part <code>3</code> of <code>XLOOKUP</code> means: the text that you look for is a pattern.</p>
             <figure class="xl" data-tools="steps" data-start="B2">
-            <figcaption>The first cake in the list</figcaption>
+            <figcaption>The first bear in the list</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Pattern</th><th>Price</th><td></td><th>Item</th><th>Price</th></tr>
-            <tr><td>[Cc]ake</td><td data-input="=XLOOKUP(A2,D2:D5,E2:E5,,3)" data-format="₹#,##0">₹70</td><td></td><td>Teapot</td><td data-input="250" data-format="₹#,##0">₹250</td></tr>
-            <tr><td>^Ice</td><td data-input="=XLOOKUP(A3,D2:D5,E2:E5,,3)" data-format="₹#,##0">₹45</td><td></td><td>Ice tea</td><td data-input="45" data-format="₹#,##0">₹45</td></tr>
-            <tr><td></td><td></td><td></td><td>Plum cake</td><td data-input="70" data-format="₹#,##0">₹70</td></tr>
-            <tr><td></td><td></td><td></td><td>Cake with nuts</td><td data-input="80" data-format="₹#,##0">₹80</td></tr>
+            <tr><td>[Bb]ear</td><td data-input="=XLOOKUP(A2,D2:D5,E2:E5,,3)" data-format="₹#,##0">₹70</td><td></td><td>Vanilla</td><td data-input="250" data-format="₹#,##0">₹250</td></tr>
+            <tr><td>^Big</td><td data-input="=XLOOKUP(A3,D2:D5,E2:E5,,3)" data-format="₹#,##0">₹45</td><td></td><td>Big van</td><td data-input="45" data-format="₹#,##0">₹45</td></tr>
+            <tr><td></td><td></td><td></td><td>Polar bear</td><td data-input="70" data-format="₹#,##0">₹70</td></tr>
+            <tr><td></td><td></td><td></td><td>Bear with hat</td><td data-input="80" data-format="₹#,##0">₹80</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Ends with tea","set":{"A2":"tea$"},"select":"B2","note":"The $ stands for the end of the text, so “Teapot” does not fit."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Ends with van","set":{"A2":"van$"},"select":"B2","note":"The $ stands for the end of the text, so “Vanilla” does not fit."}]}</script>
             </figure>
-            <p>The three functions need a recent version of Microsoft 365. Excel 2024 and older versions show <code>#NAME?</code>. Often you don't need a pattern: <code>TEXTBEFORE</code> and wildcards such as <code>*cake*</code> are easier to read.</p>
+            <p>The three functions need a recent version of Microsoft 365. Excel 2024 and older versions show <code>#NAME?</code>. Often you don't need a pattern: <code>TEXTBEFORE</code> and wildcards such as <code>*bear*</code> are easier to read.</p>
         </section>
 
         <section>
@@ -333,15 +333,15 @@
             <figure class="xl xl-task" data-tools="copy steps search" data-start="B2">
             <figcaption>Task 1: Which code belongs to the item?</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Item</th><th>Code</th><td></td><th>Code</th><th>Item</th></tr>
-            <tr><td>Cake</td><td></td><td></td><td>P10</td><td>Tea</td></tr>
-            <tr><td>Tea</td><td></td><td></td><td>P20</td><td>Coffee</td></tr>
-            <tr><td>Samosa</td><td></td><td></td><td>P30</td><td>Samosa</td></tr>
-            <tr><td></td><td></td><td></td><td>P40</td><td>Cake</td></tr>
+            <tr><td>Bear</td><td></td><td></td><td>P10</td><td>Van</td></tr>
+            <tr><td>Van</td><td></td><td></td><td>P20</td><td>Crayon</td></tr>
+            <tr><td>Shovel</td><td></td><td></td><td>P30</td><td>Shovel</td></tr>
+            <tr><td></td><td></td><td></td><td>P40</td><td>Bear</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B2:B4","answer":"=INDEX($D$2:$D$5,MATCH(A2,$E$2:$E$5,0))","tests":[{"A2":"Coffee"},{"D5":"P44"}],"uses":["MATCH"],"hints":["The code stands to the left of the item. MATCH finds the place of the item in E2:E5.","INDEX takes the code at this place from D2:D5. Lock both ranges."]}}</script>
+            <script type="application/json">{"task":{"target":"B2:B4","answer":"=INDEX($D$2:$D$5,MATCH(A2,$E$2:$E$5,0))","tests":[{"A2":"Crayon"},{"D5":"P44"}],"uses":["MATCH"],"hints":["The code stands to the left of the item. MATCH finds the place of the item in E2:E5.","INDEX takes the code at this place from D2:D5. Lock both ranges."]}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="copy steps" data-start="C2">
             <figcaption>Task 2: A price for city and size</figcaption>
@@ -360,14 +360,14 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Question</th><th>Answer</th><td></td><th>City</th><th>Item</th><th>Price</th></tr>
-            <tr><td>City</td><td>Pune</td><td></td><td>Delhi</td><td>Tea</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
-            <tr><td>Item</td><td>Tea</td><td></td><td>Delhi</td><td>Cake</td><td data-input="65" data-format="₹#,##0">₹65</td></tr>
-            <tr><td>Price</td><td data-format="₹#,##0"></td><td></td><td>Pune</td><td>Tea</td><td data-input="21" data-format="₹#,##0">₹21</td></tr>
-            <tr><td></td><td></td><td></td><td>Pune</td><td>Cake</td><td data-input="58" data-format="₹#,##0">₹58</td></tr>
-            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Tea</td><td data-input="25" data-format="₹#,##0">₹25</td></tr>
+            <tr><td>City</td><td>Pune</td><td></td><td>Delhi</td><td>Van</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
+            <tr><td>Item</td><td>Van</td><td></td><td>Delhi</td><td>Bear</td><td data-input="65" data-format="₹#,##0">₹65</td></tr>
+            <tr><td>Price</td><td data-format="₹#,##0"></td><td></td><td>Pune</td><td>Van</td><td data-input="21" data-format="₹#,##0">₹21</td></tr>
+            <tr><td></td><td></td><td></td><td>Pune</td><td>Bear</td><td data-input="58" data-format="₹#,##0">₹58</td></tr>
+            <tr><td></td><td></td><td></td><td>Mumbai</td><td>Van</td><td data-input="25" data-format="₹#,##0">₹25</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B4","answer":"=XLOOKUP(1,(D2:D6=B2)*(E2:E6=B3),F2:F6)","tests":[{"B2":"Pune","B3":"Cake"},{"F5":"61"}],"hints":["Search for the number 1 in the product of two tests.","One test compares D2:D6 with B2, the other compares E2:E6 with B3."]}}</script>
+            <script type="application/json">{"task":{"target":"B4","answer":"=XLOOKUP(1,(D2:D6=B2)*(E2:E6=B3),F2:F6)","tests":[{"B2":"Pune","B3":"Bear"},{"F5":"61"}],"hints":["Search for the number 1 in the product of two tests.","One test compares D2:D6 with B2, the other compares E2:E6 with B3."]}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="copy steps" data-start="B2">
             <figcaption>Task 4: The PIN code in the address</figcaption>

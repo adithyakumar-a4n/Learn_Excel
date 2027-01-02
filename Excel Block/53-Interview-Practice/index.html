@@ -89,13 +89,13 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Order</th><th>Item</th><th>Price</th><td></td><th>Code</th><th>Item</th><th>Price</th></tr>
-            <tr><td>1</td><td>Samosa</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>2</td><td>Tea</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>3</td><td>Cake</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>4</td><td>Tea</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>1</td><td>Shovel</td><td data-format="₹#,##0"></td><td></td><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>2</td><td>Van</td><td data-format="₹#,##0"></td><td></td><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>3</td><td>Bear</td><td data-format="₹#,##0"></td><td></td><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>4</td><td>Van</td><td data-format="₹#,##0"></td><td></td><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"C2:C5","answer":"=XLOOKUP(B2,$F$2:$F$5,$G$2:$G$5)","tests":[{"B2":"Cake"},{"G4":"18"}],"hints":["The item is the key. It stands in both tables.","`XLOOKUP`, or `VLOOKUP` with `FALSE`. Lock the ranges."]}}</script>
+            <script type="application/json">{"task":{"target":"C2:C5","answer":"=XLOOKUP(B2,$F$2:$F$5,$G$2:$G$5)","tests":[{"B2":"Bear"},{"G4":"18"}],"hints":["The item is the key. It stands in both tables.","`XLOOKUP`, or `VLOOKUP` with `FALSE`. Lock the ranges."]}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -124,15 +124,15 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>City</th><th>Item</th><th>Price</th><td></td><th>City</th><th>Item</th><th>Price</th></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-format="₹#,##0"></td><td></td><td>Hyderabad</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Pune</td><td>Coffee</td><td data-format="₹#,##0"></td><td></td><td>Hyderabad</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>Delhi</td><td>Tea</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>Delhi</td><td>Coffee</td><td data-input="38" data-format="₹#,##0">₹38</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>Pune</td><td>Tea</td><td data-input="21" data-format="₹#,##0">₹21</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>Pune</td><td>Coffee</td><td data-input="36" data-format="₹#,##0">₹36</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-format="₹#,##0"></td><td></td><td>Hyderabad</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Pune</td><td>Crayon</td><td data-format="₹#,##0"></td><td></td><td>Hyderabad</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>Delhi</td><td>Van</td><td data-input="22" data-format="₹#,##0">₹22</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>Delhi</td><td>Crayon</td><td data-input="38" data-format="₹#,##0">₹38</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>Pune</td><td>Van</td><td data-input="21" data-format="₹#,##0">₹21</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td>Pune</td><td>Crayon</td><td data-input="36" data-format="₹#,##0">₹36</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"C2:C3","answer":"=XLOOKUP(1,($E$2:$E$7=A2)*($F$2:$F$7=B2),$G$2:$G$7)","tests":[{"B2":"Coffee"},{"G5":"31"}],"hints":["The city alone is not enough, and the item alone is not enough.","Multiply two tests and look for 1. `SUMIFS` works too, because each pair appears once."]}}</script>
+            <script type="application/json">{"task":{"target":"C2:C3","answer":"=XLOOKUP(1,($E$2:$E$7=A2)*($F$2:$F$7=B2),$G$2:$G$7)","tests":[{"B2":"Crayon"},{"G5":"31"}],"hints":["The city alone is not enough, and the item alone is not enough.","Multiply two tests and look for 1. `SUMIFS` works too, because each pair appears once."]}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -143,16 +143,16 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Date</th><th>Item</th><th>Price</th><td></td><th>Item</th><th>Price now</th></tr>
-            <tr><td data-input="2026-01-01" data-format="d mmm yyyy">1 Jan 2026</td><td>Tea</td><td data-input="18" data-format="₹#,##0">₹18</td><td></td><td>Tea</td><td data-format="₹#,##0"></td></tr>
-            <tr><td data-input="2026-01-01" data-format="d mmm yyyy">1 Jan 2026</td><td>Coffee</td><td data-input="32" data-format="₹#,##0">₹32</td><td></td><td>Coffee</td><td data-format="₹#,##0"></td></tr>
-            <tr><td data-input="2026-02-15" data-format="d mmm yyyy">15 Feb 2026</td><td>Tea</td><td data-input="19" data-format="₹#,##0">₹19</td><td></td><td></td><td></td></tr>
-            <tr><td data-input="2026-03-01" data-format="d mmm yyyy">1 Mar 2026</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td><td></td></tr>
-            <tr><td data-input="2026-04-10" data-format="d mmm yyyy">10 Apr 2026</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td><td></td></tr>
-            <tr><td data-input="2026-05-05" data-format="d mmm yyyy">5 May 2026</td><td>Coffee</td><td data-input="36" data-format="₹#,##0">₹36</td><td></td><td></td><td></td></tr>
-            <tr><td data-input="2026-06-01" data-format="d mmm yyyy">1 Jun 2026</td><td>Tea</td><td data-input="22" data-format="₹#,##0">₹22</td><td></td><td></td><td></td></tr>
+            <tr><td data-input="2026-01-01" data-format="d mmm yyyy">1 Jan 2026</td><td>Van</td><td data-input="18" data-format="₹#,##0">₹18</td><td></td><td>Van</td><td data-format="₹#,##0"></td></tr>
+            <tr><td data-input="2026-01-01" data-format="d mmm yyyy">1 Jan 2026</td><td>Crayon</td><td data-input="32" data-format="₹#,##0">₹32</td><td></td><td>Crayon</td><td data-format="₹#,##0"></td></tr>
+            <tr><td data-input="2026-02-15" data-format="d mmm yyyy">15 Feb 2026</td><td>Van</td><td data-input="19" data-format="₹#,##0">₹19</td><td></td><td></td><td></td></tr>
+            <tr><td data-input="2026-03-01" data-format="d mmm yyyy">1 Mar 2026</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td><td></td></tr>
+            <tr><td data-input="2026-04-10" data-format="d mmm yyyy">10 Apr 2026</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td><td></td></tr>
+            <tr><td data-input="2026-05-05" data-format="d mmm yyyy">5 May 2026</td><td>Crayon</td><td data-input="36" data-format="₹#,##0">₹36</td><td></td><td></td><td></td></tr>
+            <tr><td data-input="2026-06-01" data-format="d mmm yyyy">1 Jun 2026</td><td>Van</td><td data-input="22" data-format="₹#,##0">₹22</td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"F2:F3","answer":"=XLOOKUP(E2,$B$2:$B$8,$C$2:$C$8,,0,-1)","tests":[{"B8":"Coffee"},{"C7":"39"}],"hints":["The list is sorted by date, so the last row of an item is the newest one.","`XLOOKUP` can search from the last row to the first: -1 as the sixth part."]}}</script>
+            <script type="application/json">{"task":{"target":"F2:F3","answer":"=XLOOKUP(E2,$B$2:$B$8,$C$2:$C$8,,0,-1)","tests":[{"B8":"Crayon"},{"C7":"39"}],"hints":["The list is sorted by date, so the last row of an item is the newest one.","`XLOOKUP` can search from the last row to the first: -1 as the sixth part."]}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -184,14 +184,14 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><td></td><th>Item</th><th>Price</th></tr>
-            <tr><td>Coffee</td><td data-input="=VLOOKUP(A2,$D$2:$E$6,2)" data-format="₹#,##0">#N/A</td><td></td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Samosa</td><td data-input="=VLOOKUP(A3,$D$2:$E$6,2)" data-format="₹#,##0">₹15</td><td></td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Cake</td><td data-input="=VLOOKUP(A4,$D$2:$E$6,2)" data-format="₹#,##0">#N/A</td><td></td><td>Dosa</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
-            <tr><td></td><td></td><td></td><td>Cake</td><td data-input="65" data-format="₹#,##0">₹65</td></tr>
-            <tr><td></td><td></td><td></td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Crayon</td><td data-input="=VLOOKUP(A2,$D$2:$E$6,2)" data-format="₹#,##0">#N/A</td><td></td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Shovel</td><td data-input="=VLOOKUP(A3,$D$2:$E$6,2)" data-format="₹#,##0">₹15</td><td></td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Bear</td><td data-input="=VLOOKUP(A4,$D$2:$E$6,2)" data-format="₹#,##0">#N/A</td><td></td><td>Disc</td><td data-input="60" data-format="₹#,##0">₹60</td></tr>
+            <tr><td></td><td></td><td></td><td>Bear</td><td data-input="65" data-format="₹#,##0">₹65</td></tr>
+            <tr><td></td><td></td><td></td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B2:B4","answer":"=VLOOKUP(A2,$D$2:$E$6,2,FALSE)","tests":[{"A2":"Dosa"},{"E6":"16"}],"hints":["The formula has only three parts. What does `VLOOKUP` do when the fourth one is missing?","Add `FALSE` for an exact match."]}}</script>
+            <script type="application/json">{"task":{"target":"B2:B4","answer":"=VLOOKUP(A2,$D$2:$E$6,2,FALSE)","tests":[{"A2":"Disc"},{"E6":"16"}],"hints":["The formula has only three parts. What does `VLOOKUP` do when the fourth one is missing?","Add `FALSE` for an exact match."]}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -271,17 +271,17 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Price</th><th>Pieces</th><td></td><th>Average price for one piece</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>500</td><td></td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>180</td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>40</td><td></td><td></td></tr>
-            <tr><td>Sandwich</td><td data-input="80" data-format="₹#,##0">₹80</td><td>20</td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>500</td><td></td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>180</td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>40</td><td></td><td></td></tr>
+            <tr><td>Swing</td><td data-input="80" data-format="₹#,##0">₹80</td><td>20</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"E2","answer":"=SUMPRODUCT(B2:B5,C2:C5)/SUM(C2:C5)","tests":[{"C2":"10"},{"B5":"100"}],"hints":["What is the total income, and how many pieces are that?","`SUMPRODUCT` multiplies row by row and adds. Divide by the sum of the pieces."],"miss":"A price with 500 pieces must count more than a price with 20 pieces."}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
-            <p>“This is a weighted average. A simple <code>AVERAGE</code> treats all four prices the same, although we sold 500 teas and only 20 sandwiches.”</p>
+            <p>“This is a weighted average. A simple <code>AVERAGE</code> treats all four prices the same, although we sold 500 vans and only 20 swings.”</p>
             </details>
             <figure class="xl xl-task" data-tools="none" data-start="D2">
             <figcaption>Task 11: The three best days together</figcaption>
@@ -376,10 +376,10 @@
             <tr><td>E01</td><td>Sales</td><td data-input="52000" data-format="₹#,##0">₹52,000</td><td></td></tr>
             <tr><td>E02</td><td>Office</td><td data-input="61000" data-format="₹#,##0">₹61,000</td><td></td></tr>
             <tr><td>E03</td><td>Sales</td><td data-input="58000" data-format="₹#,##0">₹58,000</td><td></td></tr>
-            <tr><td>E04</td><td>Kitchen</td><td data-input="34000" data-format="₹#,##0">₹34,000</td><td></td></tr>
+            <tr><td>E04</td><td>Marketing</td><td data-input="34000" data-format="₹#,##0">₹34,000</td><td></td></tr>
             <tr><td>E05</td><td>Office</td><td data-input="49000" data-format="₹#,##0">₹49,000</td><td></td></tr>
             <tr><td>E06</td><td>Sales</td><td data-input="41000" data-format="₹#,##0">₹41,000</td><td></td></tr>
-            <tr><td>E07</td><td>Kitchen</td><td data-input="39000" data-format="₹#,##0">₹39,000</td><td></td></tr>
+            <tr><td>E07</td><td>Marketing</td><td data-input="39000" data-format="₹#,##0">₹39,000</td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2:D8","answer":"=COUNTIFS($B$2:$B$8,B2,$C$2:$C$8,\">\"&C2)+1","tests":[{"C2":"99000"},{"B8":"Sales"}],"hints":["Your rank is the number of colleagues in the same department who earn more, plus 1.","`COUNTIFS` with the department and with `\">\"&C2`."]}}</script>
@@ -430,15 +430,15 @@
             <div class="scroll">
             <table data-name="Items">
             <tr><th>Item</th><th>Category</th><th>Income</th><th>Share of category</th></tr>
-            <tr><td>Tea</td><td>Drinks</td><td data-input="6000" data-format="₹#,##0">₹6,000</td><td data-format="0%"></td></tr>
-            <tr><td>Coffee</td><td>Drinks</td><td data-input="3000" data-format="₹#,##0">₹3,000</td><td data-format="0%"></td></tr>
-            <tr><td>Juice</td><td>Drinks</td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%"></td></tr>
-            <tr><td>Samosa</td><td>Snacks</td><td data-input="2500" data-format="₹#,##0">₹2,500</td><td data-format="0%"></td></tr>
-            <tr><td>Sandwich</td><td>Snacks</td><td data-input="1500" data-format="₹#,##0">₹1,500</td><td data-format="0%"></td></tr>
-            <tr><td>Dosa</td><td>Snacks</td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%"></td></tr>
+            <tr><td>Van</td><td>Indoor</td><td data-input="6000" data-format="₹#,##0">₹6,000</td><td data-format="0%"></td></tr>
+            <tr><td>Crayon</td><td>Indoor</td><td data-input="3000" data-format="₹#,##0">₹3,000</td><td data-format="0%"></td></tr>
+            <tr><td>Kazoo</td><td>Indoor</td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%"></td></tr>
+            <tr><td>Shovel</td><td>Outdoor</td><td data-input="2500" data-format="₹#,##0">₹2,500</td><td data-format="0%"></td></tr>
+            <tr><td>Swing</td><td>Outdoor</td><td data-input="1500" data-format="₹#,##0">₹1,500</td><td data-format="0%"></td></tr>
+            <tr><td>Disc</td><td>Outdoor</td><td data-input="1000" data-format="₹#,##0">₹1,000</td><td data-format="0%"></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"D2:D7","answer":"=C2/SUMIFS($C$2:$C$7,$B$2:$B$7,B2)","tests":[{"C3":"9000"},{"B7":"Drinks"}],"hints":["The total is different for drinks and for snacks.","`SUMIFS` adds the income of the same category."],"miss":"Divide by the total of the same category, not by the total of everything."}}</script>
+            <script type="application/json">{"task":{"target":"D2:D7","answer":"=C2/SUMIFS($C$2:$C$7,$B$2:$B$7,B2)","tests":[{"C3":"9000"},{"B7":"Indoor"}],"hints":["The total is different for indoor toys and for outdoor toys.","`SUMIFS` adds the income of the same category."],"miss":"Divide by the total of the same category, not by the total of everything."}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -453,13 +453,13 @@
             <div class="scroll">
             <table data-name="Suppliers">
             <tr><th>E-mail</th><th>Company</th></tr>
-            <tr><td>orders@milkfarm.example</td><td></td></tr>
-            <tr><td>sales@tea-garden.example</td><td></td></tr>
+            <tr><td>orders@paperfarm.example</td><td></td></tr>
+            <tr><td>sales@toy-garden.example</td><td></td></tr>
             <tr><td>hello@cupsandmore.example</td><td></td></tr>
-            <tr><td>first.contact@bakery.example</td><td></td></tr>
+            <tr><td>first.contact@bookshop.example</td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"B2:B5","answer":"=TEXTBEFORE(TEXTAFTER(A2,\"@\"),\".\")","tests":[{"A2":"info@north-mills.example"},{"A5":"a.b.c@sugar.example"}],"hints":["The name stands between two signs.","`TEXTAFTER` with `\"@\"`, then `TEXTBEFORE` with `\".\"`."]}}</script>
+            <script type="application/json">{"task":{"target":"B2:B5","answer":"=TEXTBEFORE(TEXTAFTER(A2,\"@\"),\".\")","tests":[{"A2":"info@north-mills.example"},{"A5":"a.b.c@paper.example"}],"hints":["The name stands between two signs.","`TEXTAFTER` with `\"@\"`, then `TEXTBEFORE` with `\".\"`."]}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>
@@ -471,9 +471,9 @@
             <table data-name="Stock">
             <tr><th>Item</th><th>Weight</th><td></td><th>Total in kg</th></tr>
             <tr><td>Flour</td><td>12 kg</td><td></td><td></td></tr>
-            <tr><td>Sugar</td><td>8 kg</td><td></td><td></td></tr>
-            <tr><td>Rice</td><td>25 kg</td><td></td><td></td></tr>
-            <tr><td>Tea</td><td>4 kg</td><td></td><td></td></tr>
+            <tr><td>Slate</td><td>8 kg</td><td></td><td></td></tr>
+            <tr><td>Rope</td><td>25 kg</td><td></td><td></td></tr>
+            <tr><td>Van</td><td>4 kg</td><td></td><td></td></tr>
             <tr><td>Salt</td><td>2 kg</td><td></td><td></td></tr>
             </table>
             </div>
@@ -664,9 +664,9 @@
             <figcaption>Task 30: Show me the year</figcaption>
             <p>“Show me the <strong>income</strong> of each <strong>category</strong> in each <strong>quarter</strong>.” Build it without a formula.</p>
             <div class="pivot-result">
-            <table class="pivot-table"><thead><tr><th scope="col">Item</th><th scope="col">Sum of Quantity</th></tr></thead><tbody><tr><th scope="row">Cake</th><td data-cell="0,0">103</td></tr><tr><th scope="row">Coffee</th><td data-cell="1,0">48</td></tr><tr><th scope="row">Dosa</th><td data-cell="2,0">46</td></tr><tr><th scope="row">Jalebi</th><td data-cell="3,0">78</td></tr><tr><th scope="row">Juice</th><td data-cell="4,0">126</td></tr><tr><th scope="row">Ladoo</th><td data-cell="5,0">3</td></tr><tr><th scope="row">Samosa</th><td data-cell="6,0">88</td></tr><tr><th scope="row">Sandwich</th><td data-cell="7,0">38</td></tr><tr><th scope="row">Tea</th><td data-cell="8,0">128</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="9,0">658</td></tr></tbody></table>
+            <table class="pivot-table"><thead><tr><th scope="col">Item</th><th scope="col">Sum of Quantity</th></tr></thead><tbody><tr><th scope="row">Bear</th><td data-cell="0,0">103</td></tr><tr><th scope="row">Crayon</th><td data-cell="1,0">48</td></tr><tr><th scope="row">Disc</th><td data-cell="2,0">46</td></tr><tr><th scope="row">Jigsaw</th><td data-cell="3,0">78</td></tr><tr><th scope="row">Kazoo</th><td data-cell="4,0">126</td></tr><tr><th scope="row">Lorry</th><td data-cell="5,0">3</td></tr><tr><th scope="row">Shovel</th><td data-cell="6,0">88</td></tr><tr><th scope="row">Swing</th><td data-cell="7,0">38</td></tr><tr><th scope="row">Van</th><td data-cell="8,0">128</td></tr><tr class="total"><th scope="row" colspan="1">Grand Total</th><td data-cell="9,0">658</td></tr></tbody></table>
             </div>
-            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Drinks","Juice",29,50,1450],[1002,45700,"Delhi","Drinks","Coffee",2,35,70],[1003,45701,"Mumbai","Drinks","Juice",4,50,200],[1004,45712,"Delhi","Snacks","Sandwich",3,80,240],[1005,45712,"Delhi","Drinks","Coffee",12,35,420],[1006,45715,"Mumbai","Drinks","Coffee",2,35,70],[1007,45738,"Hyderabad","Sweets","Jalebi",2,40,80],[1008,45747,"Delhi","Snacks","Samosa",19,15,285],[1009,45764,"Delhi","Drinks","Juice",28,50,1400],[1010,45782,"Hyderabad","Sweets","Cake",21,60,1260],[1011,45784,"Hyderabad","Snacks","Dosa",6,60,360],[1012,45793,"Delhi","Snacks","Samosa",24,15,360],[1013,45807,"Pune","Sweets","Jalebi",12,40,480],[1014,45825,"Delhi","Drinks","Juice",12,50,600],[1015,45854,"Hyderabad","Drinks","Tea",15,20,300],[1016,45855,"Mumbai","Drinks","Juice",9,50,450],[1017,45875,"Pune","Snacks","Sandwich",12,80,960],[1018,45885,"Hyderabad","Snacks","Dosa",10,60,600],[1019,45898,"Mumbai","Sweets","Cake",16,60,960],[1020,45902,"Delhi","Drinks","Coffee",7,35,245],[1021,45907,"Hyderabad","Drinks","Tea",2,20,40],[1022,45923,"Pune","Drinks","Tea",11,20,220],[1023,45958,"Pune","Snacks","Samosa",6,15,90],[1024,45960,"Mumbai","Snacks","Samosa",24,15,360],[1025,45963,"Mumbai","Snacks","Samosa",2,15,30],[1026,45965,"Hyderabad","Snacks","Sandwich",5,80,400],[1027,45966,"Delhi","Drinks","Juice",9,50,450],[1028,45987,"Mumbai","Snacks","Samosa",13,15,195],[1029,45992,"Delhi","Drinks","Juice",8,50,400],[1030,45993,"Mumbai","Snacks","Dosa",14,60,840],[1031,46002,"Hyderabad","Sweets","Cake",17,60,1020],[1032,46032,"Mumbai","Drinks","Tea",16,20,320],[1033,46036,"Mumbai","Snacks","Sandwich",4,80,320],[1034,46048,"Hyderabad","Drinks","Tea",22,20,440],[1035,46075,"Mumbai","Sweets","Cake",28,60,1680],[1036,46111,"Pune","Drinks","Tea",28,20,560],[1037,46114,"Hyderabad","Drinks","Juice",6,50,300],[1038,46119,"Delhi","Sweets","Jalebi",2,40,80],[1039,46126,"Pune","Drinks","Coffee",13,35,455],[1040,46142,"Mumbai","Snacks","Dosa",2,60,120],[1041,46158,"Pune","Drinks","Tea",2,20,40],[1042,46176,"Delhi","Snacks","Sandwich",2,80,160],[1043,46191,"Delhi","Drinks","Tea",2,20,40],[1044,46207,"Hyderabad","Drinks","Coffee",3,35,105],[1045,46208,"Mumbai","Drinks","Juice",2,50,100],[1046,46213,"Hyderabad","Snacks","Dosa",8,60,480],[1047,46215,"Pune","Drinks","Juice",15,50,750],[1048,46218,"Mumbai","Sweets","Cake",3,60,180],[1049,46230,"Hyderabad","Sweets","Ladoo",3,25,75],[1050,46235,"Delhi","Drinks","Tea",13,20,260],[1051,46244,"Mumbai","Snacks","Sandwich",12,80,960],[1052,46246,"Delhi","Sweets","Jalebi",13,40,520],[1053,46253,"Mumbai","Sweets","Cake",18,60,1080],[1054,46266,"Pune","Drinks","Coffee",9,35,315],[1055,46291,"Mumbai","Drinks","Tea",3,20,60],[1056,46299,"Delhi","Sweets","Jalebi",23,40,920],[1057,46307,"Pune","Drinks","Tea",14,20,280],[1058,46340,"Delhi","Sweets","Jalebi",26,40,1040],[1059,46349,"Delhi","Drinks","Juice",4,50,200],[1060,46367,"Delhi","Snacks","Dosa",6,60,360]]},"setup":{"rows":["Item"],"values":[{"field":"Quantity","how":"Sum"}]},"free":1,"task":{"setup":{"rows":["Category"],"cols":["Quarter"],"values":[{"field":"Amount","how":"Sum"}]},"done":"Say what you see before somebody asks: which category leads, and in which quarter does it change?"}}</script>
+            <script type="application/json">{"data":{"fields":["Order","Date","City","Category","Item","Quantity","Price","Amount"],"rows":[[1001,45697,"Hyderabad","Indoor","Kazoo",29,50,1450],[1002,45700,"Delhi","Indoor","Crayon",2,35,70],[1003,45701,"Mumbai","Indoor","Kazoo",4,50,200],[1004,45712,"Delhi","Outdoor","Swing",3,80,240],[1005,45712,"Delhi","Indoor","Crayon",12,35,420],[1006,45715,"Mumbai","Indoor","Crayon",2,35,70],[1007,45738,"Hyderabad","Travel","Jigsaw",2,40,80],[1008,45747,"Delhi","Outdoor","Shovel",19,15,285],[1009,45764,"Delhi","Indoor","Kazoo",28,50,1400],[1010,45782,"Hyderabad","Travel","Bear",21,60,1260],[1011,45784,"Hyderabad","Outdoor","Disc",6,60,360],[1012,45793,"Delhi","Outdoor","Shovel",24,15,360],[1013,45807,"Pune","Travel","Jigsaw",12,40,480],[1014,45825,"Delhi","Indoor","Kazoo",12,50,600],[1015,45854,"Hyderabad","Indoor","Van",15,20,300],[1016,45855,"Mumbai","Indoor","Kazoo",9,50,450],[1017,45875,"Pune","Outdoor","Swing",12,80,960],[1018,45885,"Hyderabad","Outdoor","Disc",10,60,600],[1019,45898,"Mumbai","Travel","Bear",16,60,960],[1020,45902,"Delhi","Indoor","Crayon",7,35,245],[1021,45907,"Hyderabad","Indoor","Van",2,20,40],[1022,45923,"Pune","Indoor","Van",11,20,220],[1023,45958,"Pune","Outdoor","Shovel",6,15,90],[1024,45960,"Mumbai","Outdoor","Shovel",24,15,360],[1025,45963,"Mumbai","Outdoor","Shovel",2,15,30],[1026,45965,"Hyderabad","Outdoor","Swing",5,80,400],[1027,45966,"Delhi","Indoor","Kazoo",9,50,450],[1028,45987,"Mumbai","Outdoor","Shovel",13,15,195],[1029,45992,"Delhi","Indoor","Kazoo",8,50,400],[1030,45993,"Mumbai","Outdoor","Disc",14,60,840],[1031,46002,"Hyderabad","Travel","Bear",17,60,1020],[1032,46032,"Mumbai","Indoor","Van",16,20,320],[1033,46036,"Mumbai","Outdoor","Swing",4,80,320],[1034,46048,"Hyderabad","Indoor","Van",22,20,440],[1035,46075,"Mumbai","Travel","Bear",28,60,1680],[1036,46111,"Pune","Indoor","Van",28,20,560],[1037,46114,"Hyderabad","Indoor","Kazoo",6,50,300],[1038,46119,"Delhi","Travel","Jigsaw",2,40,80],[1039,46126,"Pune","Indoor","Crayon",13,35,455],[1040,46142,"Mumbai","Outdoor","Disc",2,60,120],[1041,46158,"Pune","Indoor","Van",2,20,40],[1042,46176,"Delhi","Outdoor","Swing",2,80,160],[1043,46191,"Delhi","Indoor","Van",2,20,40],[1044,46207,"Hyderabad","Indoor","Crayon",3,35,105],[1045,46208,"Mumbai","Indoor","Kazoo",2,50,100],[1046,46213,"Hyderabad","Outdoor","Disc",8,60,480],[1047,46215,"Pune","Indoor","Kazoo",15,50,750],[1048,46218,"Mumbai","Travel","Bear",3,60,180],[1049,46230,"Hyderabad","Travel","Lorry",3,25,75],[1050,46235,"Delhi","Indoor","Van",13,20,260],[1051,46244,"Mumbai","Outdoor","Swing",12,80,960],[1052,46246,"Delhi","Travel","Jigsaw",13,40,520],[1053,46253,"Mumbai","Travel","Bear",18,60,1080],[1054,46266,"Pune","Indoor","Crayon",9,35,315],[1055,46291,"Mumbai","Indoor","Van",3,20,60],[1056,46299,"Delhi","Travel","Jigsaw",23,40,920],[1057,46307,"Pune","Indoor","Van",14,20,280],[1058,46340,"Delhi","Travel","Jigsaw",26,40,1040],[1059,46349,"Delhi","Indoor","Kazoo",4,50,200],[1060,46367,"Delhi","Outdoor","Disc",6,60,360]]},"setup":{"rows":["Item"],"values":[{"field":"Quantity","how":"Sum"}]},"free":1,"task":{"setup":{"rows":["Category"],"cols":["Quarter"],"values":[{"field":"Amount","how":"Sum"}]},"done":"Say what you see before somebody asks: which category leads, and in which quarter does it change?"}}</script>
             </figure>
             <details class="quiz">
             <summary>Explain it</summary>

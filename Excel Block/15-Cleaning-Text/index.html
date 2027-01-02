@@ -225,8 +225,8 @@
             <div class="scroll">
             <table data-name="Orders" data-rows="5" data-cols="6">
             <tr><th>Text</th><th>Before the dash</th><th>After the dash</th><th>All parts</th><td></td><td></td></tr>
-            <tr><td>Tea-large-Delhi</td><td data-input="=TEXTBEFORE(A2,&quot;-&quot;)">Tea</td><td data-input="=TEXTAFTER(A2,&quot;-&quot;)">large-Delhi</td><td data-input="=TEXTSPLIT(A2,&quot;-&quot;)">Tea</td><td data-input="">large</td><td data-input="">Delhi</td></tr>
-            <tr><td>Coffee-small-Pune</td><td data-input="=TEXTBEFORE(A3,&quot;-&quot;,2)">Coffee-small</td><td data-input="=TEXTAFTER(A3,&quot;-&quot;,-1)">Pune</td><td data-input="=TEXTSPLIT(A3,&quot;-&quot;)">Coffee</td><td data-input="">small</td><td data-input="">Pune</td></tr>
+            <tr><td>Van-large-Delhi</td><td data-input="=TEXTBEFORE(A2,&quot;-&quot;)">Van</td><td data-input="=TEXTAFTER(A2,&quot;-&quot;)">large-Delhi</td><td data-input="=TEXTSPLIT(A2,&quot;-&quot;)">Van</td><td data-input="">large</td><td data-input="">Delhi</td></tr>
+            <tr><td>Crayon-small-Pune</td><td data-input="=TEXTBEFORE(A3,&quot;-&quot;,2)">Crayon-small</td><td data-input="=TEXTAFTER(A3,&quot;-&quot;,-1)">Pune</td><td data-input="=TEXTSPLIT(A3,&quot;-&quot;)">Crayon</td><td data-input="">small</td><td data-input="">Pune</td></tr>
             </table>
             </div>
             </figure>
@@ -243,8 +243,8 @@
             <tr><th scope="col">A</th></tr>
             </thead>
             <tbody>
-            <tr><td>Tea,40,800</td></tr>
-            <tr><td>Coffee,25,875</td></tr>
+            <tr><td>Van,40,800</td></tr>
+            <tr><td>Crayon,25,875</td></tr>
             </tbody>
             </table>
             </div>
@@ -262,8 +262,8 @@
             <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
             </thead>
             <tbody>
-            <tr><td>Tea</td><td>40</td><td>800</td></tr>
-            <tr><td>Coffee</td><td>25</td><td>875</td></tr>
+            <tr><td>Van</td><td>40</td><td>800</td></tr>
+            <tr><td>Crayon</td><td>25</td><td>875</td></tr>
             </tbody>
             </table>
             </div>
@@ -381,7 +381,7 @@
             <tr><th scope="col">Where</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>B3</code> on the sheet Clean</td><td>Cake Corner</td></tr>
+            <tr><td><code>B3</code> on the sheet Clean</td><td>Book Corner</td></tr>
             <tr><td><code>C5</code> on the sheet Clean</td><td>Mumbai</td></tr>
             <tr><td><code>E4</code> on the sheet Clean</td><td>₹12,300</td></tr>
             <tr><td>Sum of the amounts</td><td>₹22,740</td></tr>
@@ -424,7 +424,7 @@
             <h3 id="extra-spaces-on-purpose">Extra spaces on purpose</h3>
             <p><code>TRIM</code> also changes a text where two spaces had a meaning, such as codes in columns. Look at the data before you clean everything.</p>
             <h3 id="split-into-rows">Split into rows</h3>
-            <p><code>TEXTSPLIT</code> has a second sign for rows: <code>=TEXTSPLIT(&quot;Tea:20,Cake:60&quot;,&quot;:&quot;,&quot;,&quot;)</code> makes a table with two rows.</p>
+            <p><code>TEXTSPLIT</code> has a second sign for rows: <code>=TEXTSPLIT(&quot;Van:20,Bear:60&quot;,&quot;:&quot;,&quot;,&quot;)</code> makes a table with two rows.</p>
             <h3 id="the-same-cleaning-every-month">The same cleaning every month</h3>
             <p>When new files come regularly, build these steps once in <a href="../41-Power-Query-Transform/index.html">Power Query: Transform</a>. After that, one click cleans the next file.</p>
             <h3 id="many-replacements">Many replacements</h3>

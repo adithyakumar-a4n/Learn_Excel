@@ -224,7 +224,7 @@
             </thead>
             <tbody>
             <tr><td><code>let total = 0;</code></td><td>A variable</td></tr>
-            <tr><td><code>let name: string = &quot;Tea&quot;;</code></td><td>A variable that may hold only text</td></tr>
+            <tr><td><code>let name: string = &quot;Van&quot;;</code></td><td>A variable that may hold only text</td></tr>
             <tr><td><code>if (sales &gt;= 5000) { … } else { … }</code></td><td>A condition</td></tr>
             <tr><td><code>===</code></td><td>Is equal to</td></tr>
             <tr><td><code>!==</code></td><td>Is not equal to</td></tr>
@@ -285,17 +285,17 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Category</th><th>Amount</th></tr>
-            <tr><td>Tea</td><td>Drinks</td><td data-format="#,##0">900</td></tr>
-            <tr><td>Samosa</td><td>Snacks</td><td data-input="1350" data-format="#,##0">1,350</td></tr>
-            <tr><td>Coffee</td><td>Drinks</td><td data-input="1100" data-format="#,##0">1,100</td></tr>
-            <tr><td>Dosa</td><td>Snacks</td><td data-input="1800" data-format="#,##0">1,800</td></tr>
-            <tr><td>Ladoo</td><td>Sweets</td><td data-format="#,##0">700</td></tr>
-            <tr><td>Juice</td><td>Drinks</td><td data-format="#,##0">450</td></tr>
+            <tr><td>Van</td><td>Indoor</td><td data-format="#,##0">900</td></tr>
+            <tr><td>Shovel</td><td>Outdoor</td><td data-input="1350" data-format="#,##0">1,350</td></tr>
+            <tr><td>Crayon</td><td>Indoor</td><td data-input="1100" data-format="#,##0">1,100</td></tr>
+            <tr><td>Disc</td><td>Outdoor</td><td data-input="1800" data-format="#,##0">1,800</td></tr>
+            <tr><td>Lorry</td><td>Travel</td><td data-format="#,##0">700</td></tr>
+            <tr><td>Kazoo</td><td>Indoor</td><td data-format="#,##0">450</td></tr>
             </table>
             </div>
             <pre class="code-plain"><code>function main(workbook: ExcelScript.Workbook) {
   let values = workbook.getWorksheet(&quot;Sales&quot;).getUsedRange().getValues();
-  let categories = [&quot;Drinks&quot;, &quot;Snacks&quot;, &quot;Sweets&quot;];
+  let categories = [&quot;Indoor&quot;, &quot;Outdoor&quot;, &quot;Travel&quot;];
 
   // Start clean, so that the script can run again and again.
   let old = workbook.getWorksheet(&quot;Report&quot;);
@@ -317,7 +317,7 @@
   }
   report.activate();
 }</code></pre>
-            <script type="application/json">{"code":{"language":"script","text":"function main(workbook: ExcelScript.Workbook) {\n  let values = workbook.getWorksheet(\"Sales\").getUsedRange().getValues();\n  let categories = [\"Drinks\", \"Snacks\", \"Sweets\"];\n\n  // Start clean, so that the script can run again and again.\n  let old = workbook.getWorksheet(\"Report\");\n  if (old) {\n    old.delete();\n  }\n  let report = workbook.addWorksheet(\"Report\");\n  report.getRange(\"A1:B1\").setValues([[\"Category\", \"Amount\"]]);\n\n  for (let c = 0; c \u003c categories.length; c++) {\n    let total = 0;\n    for (let i = 1; i \u003c values.length; i++) {\n      if (values[i][1] === categories[c]) {\n        total += values[i][2] as number;\n      }\n    }\n    report.getCell(c + 1, 0).setValue(categories[c]);\n    report.getCell(c + 1, 1).setValue(total);\n  }\n  report.activate();\n}"}}</script>
+            <script type="application/json">{"code":{"language":"script","text":"function main(workbook: ExcelScript.Workbook) {\n  let values = workbook.getWorksheet(\"Sales\").getUsedRange().getValues();\n  let categories = [\"Indoor\", \"Outdoor\", \"Travel\"];\n\n  // Start clean, so that the script can run again and again.\n  let old = workbook.getWorksheet(\"Report\");\n  if (old) {\n    old.delete();\n  }\n  let report = workbook.addWorksheet(\"Report\");\n  report.getRange(\"A1:B1\").setValues([[\"Category\", \"Amount\"]]);\n\n  for (let c = 0; c \u003c categories.length; c++) {\n    let total = 0;\n    for (let i = 1; i \u003c values.length; i++) {\n      if (values[i][1] === categories[c]) {\n        total += values[i][2] as number;\n      }\n    }\n    report.getCell(c + 1, 0).setValue(categories[c]);\n    report.getCell(c + 1, 1).setValue(total);\n  }\n  report.activate();\n}"}}</script>
             </figure>
             <p><code>setValues</code> needs a list of rows with <strong>exactly the shape of the range</strong>: <code>A1:B1</code> is one row with two cells, so <code>[[&quot;Category&quot;, &quot;Amount&quot;]]</code>.</p>
         </section>
@@ -415,9 +415,9 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Item</th><th>Price</th><th>With tax</th></tr>
-            <tr><td>Tea</td><td>20</td><td></td></tr>
-            <tr><td>Coffee</td><td>35</td><td></td></tr>
-            <tr><td>Cake</td><td>60</td><td></td></tr>
+            <tr><td>Van</td><td>20</td><td></td></tr>
+            <tr><td>Crayon</td><td>35</td><td></td></tr>
+            <tr><td>Bear</td><td>60</td><td></td></tr>
             <tr><td></td><td></td><td></td></tr>
             </table>
             </div>
@@ -429,7 +429,7 @@
     sheet.getCell(i, 2).setValue(price * 1.18);
   }
 }</code></pre>
-            <script type="application/json">{"codeDone":"New rows are included now.","code":{"language":"script","text":"function main(workbook: ExcelScript.Workbook) {\n  let sheet = workbook.getActiveWorksheet();\n  let values = sheet.getUsedRange().getValues();\n  for (let i = 1; i \u003c 3; i++) {\n    let price = values[i][1] as number;\n    sheet.getCell(i, 2).setValue(price * 1.18);\n  }\n}"},"answerCode":"function main(workbook: ExcelScript.Workbook) {\n  let sheet = workbook.getActiveWorksheet();\n  let values = sheet.getUsedRange().getValues();\n  for (let i = 1; i \u003c values.length; i++) {\n    let price = values[i][1] as number;\n    sheet.getCell(i, 2).setValue(price * 1.18);\n  }\n}","codeTests":[{},{"A5":"Juice","B5":"50"}],"codeHints":["The loop ends at 3. How many rows are there in `values`?","Write `i \u003c values.length` as the condition of the loop."]}</script>
+            <script type="application/json">{"codeDone":"New rows are included now.","code":{"language":"script","text":"function main(workbook: ExcelScript.Workbook) {\n  let sheet = workbook.getActiveWorksheet();\n  let values = sheet.getUsedRange().getValues();\n  for (let i = 1; i \u003c 3; i++) {\n    let price = values[i][1] as number;\n    sheet.getCell(i, 2).setValue(price * 1.18);\n  }\n}"},"answerCode":"function main(workbook: ExcelScript.Workbook) {\n  let sheet = workbook.getActiveWorksheet();\n  let values = sheet.getUsedRange().getValues();\n  for (let i = 1; i \u003c values.length; i++) {\n    let price = values[i][1] as number;\n    sheet.getCell(i, 2).setValue(price * 1.18);\n  }\n}","codeTests":[{},{"A5":"Kazoo","B5":"50"}],"codeHints":["The loop ends at 3. How many rows are there in `values`?","Write `i \u003c values.length` as the condition of the loop."]}</script>
             </figure>
             <figure class="xl" data-tools="none">
             <figcaption>Task 2: Colour what is sold out</figcaption>
@@ -437,10 +437,10 @@
             <div class="scroll">
             <table data-name="Stock">
             <tr><th>Item</th><th>Left</th></tr>
-            <tr><td>Tea</td><td>45</td></tr>
-            <tr><td>Coffee</td><td>0</td></tr>
-            <tr><td>Cake</td><td>12</td></tr>
-            <tr><td>Juice</td><td>0</td></tr>
+            <tr><td>Van</td><td>45</td></tr>
+            <tr><td>Crayon</td><td>0</td></tr>
+            <tr><td>Bear</td><td>12</td></tr>
+            <tr><td>Kazoo</td><td>0</td></tr>
             </table>
             </div>
             <pre class="code-plain"><code>function main(workbook: ExcelScript.Workbook) {
@@ -538,9 +538,9 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Amount</th></tr>
-            <tr><td>Tea</td><td>900</td></tr>
-            <tr><td>Samosa</td><td>1350</td></tr>
-            <tr><td>Coffee</td><td>1100</td></tr>
+            <tr><td>Van</td><td>900</td></tr>
+            <tr><td>Shovel</td><td>1350</td></tr>
+            <tr><td>Crayon</td><td>1100</td></tr>
             </table>
             </div>
             <pre class="code-plain"><code>function main(workbook: ExcelScript.Workbook) {

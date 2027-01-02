@@ -194,7 +194,7 @@
             <ul>
             <li>In Sales <span class="why">Then the region would be repeated for each order, although it depends only on the shop.</span></li>
             <li data-right>In Shops <span class="why">(right) Each shop lies in one region. Write it once, and all orders of the shop know it.</span></li>
-            <li>In Products <span class="why">A cake has no region.</span></li>
+            <li>In Products <span class="why">A bear has no region.</span></li>
             </ul>
             </div>
         </section>
@@ -207,14 +207,14 @@
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Shop</th><th><small>ABC</small> Code</th><th><small>123</small> Quantity</th><th><small>ABC</small> Item</th><th><small>ABC</small> Category</th><th><small>123</small> Price</th><th><small>ABC</small> City</th><th><small>ABC</small> Region</th></tr></thead>
             <tbody>
-            <tr><td class="number">1001</td><td>S1</td><td>P10</td><td class="number">12</td><td>Tea</td><td>Drinks</td><td class="number">20</td><td>Hyderabad</td><td>South</td></tr>
-            <tr><td class="number">1002</td><td>S2</td><td>P40</td><td class="number">5</td><td>Cake</td><td>Sweets</td><td class="number">60</td><td>Delhi</td><td>North</td></tr>
-            <tr><td class="number">1003</td><td>S1</td><td>P40</td><td class="number">8</td><td>Cake</td><td>Sweets</td><td class="number">60</td><td>Hyderabad</td><td>South</td></tr>
-            <tr><td class="number">1004</td><td>S4</td><td>P10</td><td class="number">20</td><td>Tea</td><td>Drinks</td><td class="number">20</td><td>Pune</td><td>West</td></tr>
+            <tr><td class="number">1001</td><td>S1</td><td>P10</td><td class="number">12</td><td>Van</td><td>Indoor</td><td class="number">20</td><td>Hyderabad</td><td>South</td></tr>
+            <tr><td class="number">1002</td><td>S2</td><td>P40</td><td class="number">5</td><td>Bear</td><td>Travel</td><td class="number">60</td><td>Delhi</td><td>North</td></tr>
+            <tr><td class="number">1003</td><td>S1</td><td>P40</td><td class="number">8</td><td>Bear</td><td>Travel</td><td class="number">60</td><td>Hyderabad</td><td>South</td></tr>
+            <tr><td class="number">1004</td><td>S4</td><td>P10</td><td class="number">20</td><td>Van</td><td>Indoor</td><td class="number">20</td><td>Pune</td><td>West</td></tr>
             </tbody></table>
             <p class="label">4 rows, 9 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Shop","type":"text"},{"name":"Code","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"S1","P10",12],[1002,"S2","P40",5],[1003,"S1","P40",8],[1004,"S4","P10",20]]},"others":{"Products":{"columns":[{"name":"Code","type":"text"},{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Price","type":"number"}],"rows":[["P10","Tea","Drinks",20],["P40","Cake","Sweets",60]]},"Shops":{"columns":[{"name":"Shop","type":"text"},{"name":"City","type":"text"},{"name":"Region","type":"text"}],"rows":[["S1","Hyderabad","South"],["S2","Delhi","North"],["S4","Pune","West"]]}},"steps":[["merge","Products","Code","left"],["merge","Shops","Shop","left"]],"add":"group filter custom"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Shop","type":"text"},{"name":"Code","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"S1","P10",12],[1002,"S2","P40",5],[1003,"S1","P40",8],[1004,"S4","P10",20]]},"others":{"Products":{"columns":[{"name":"Code","type":"text"},{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Price","type":"number"}],"rows":[["P10","Van","Indoor",20],["P40","Bear","Travel",60]]},"Shops":{"columns":[{"name":"Shop","type":"text"},{"name":"City","type":"text"},{"name":"Region","type":"text"}],"rows":[["S1","Hyderabad","South"],["S2","Delhi","North"],["S4","Pune","West"]]}},"steps":[["merge","Products","Code","left"],["merge","Shops","Shop","left"]],"add":"group filter custom"}</script>
             </figure>
             <p>Click through the steps. With Power Query, the result is one wide table. In a <strong>Data Model</strong> the tables stay separate, and Excel follows the keys whenever a PivotTable needs them. No <code>XLOOKUP</code>, no copies.</p>
             <div class="scroll">
@@ -331,19 +331,19 @@
             </tbody></table>
             <p class="label">4 rows, 3 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Code","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"P10",12],[1002,"P44",5],[1003,"P40",8],[1004,"P01",20]]},"others":{"Products":{"columns":[{"name":"Code","type":"text"},{"name":"Item","type":"text"}],"rows":[["P10","Tea"],["P40","Cake"],["P50","Juice"]]}},"steps":[],"add":"merge group filter","task":{"steps":[["merge","Products","Code","anti"]],"done":"Repair these codes before you build the model.","hints":["You are looking for orders without a partner in Products.","Merge by Code, and keep only the rows without a match."]}}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Code","type":"text"},{"name":"Quantity","type":"number"}],"rows":[[1001,"P10",12],[1002,"P44",5],[1003,"P40",8],[1004,"P01",20]]},"others":{"Products":{"columns":[{"name":"Code","type":"text"},{"name":"Item","type":"text"}],"rows":[["P10","Van"],["P40","Bear"],["P50","Kazoo"]]}},"steps":[],"add":"merge group filter","task":{"steps":[["merge","Products","Code","anti"]],"done":"Repair these codes before you build the model.","hints":["You are looking for orders without a partner in Products.","Merge by Code, and keep only the rows without a match."]}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="steps" data-start="D2">
             <figcaption>Task 2: Is this column a key?</figcaption>
             <div class="scroll">
             <table data-name="Products">
             <tr><th>Code</th><th>Item</th><td></td><th>Result</th></tr>
-            <tr><td>P10</td><td>Tea</td><td></td><td></td></tr>
-            <tr><td>P20</td><td>Coffee</td><td></td><td></td></tr>
-            <tr><td>P40</td><td>Cake</td><td></td><td></td></tr>
-            <tr><td>P20</td><td>Cold coffee</td><td></td><td></td></tr>
-            <tr><td>P50</td><td>Juice</td><td></td><td></td></tr>
-            <tr><td>P60</td><td>Sandwich</td><td></td><td></td></tr>
+            <tr><td>P10</td><td>Van</td><td></td><td></td></tr>
+            <tr><td>P20</td><td>Crayon</td><td></td><td></td></tr>
+            <tr><td>P40</td><td>Bear</td><td></td><td></td></tr>
+            <tr><td>P20</td><td>Wax crayon</td><td></td><td></td></tr>
+            <tr><td>P50</td><td>Kazoo</td><td></td><td></td></tr>
+            <tr><td>P60</td><td>Swing</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2","answer":"=IF(COUNTA(UNIQUE(A2:A7))=COUNTA(A2:A7),\"Key\",\"Not a key\")","tests":[{"A5":"P70"},{"A7":"P10"}],"hints":["UNIQUE lists every code once, and COUNTA counts them.","Use IF: when both counts are equal, the answer is Key, otherwise Not a key."],"miss":"A key has no value twice. Compare the number of different codes with the number of all codes."}}</script>
@@ -368,7 +368,7 @@
             <li>Insert a PivotTable <strong>From Data Model</strong>: pieces by region and year.</li>
             <li>Add a second PivotTable: pieces by category and quarter.</li>
             <li>Switch on Power Pivot and look at the Diagram View.</li>
-            <li>Change the category of the Ladoo to Snacks in the Table Products, and refresh. One cell, and the whole report is right.</li>
+            <li>Change the category of the Lorry to Outdoor in the Table Products, and refresh. One cell, and the whole report is right.</li>
             </ol>
             <p>Your values should be:</p>
             <div class="scroll">
@@ -379,7 +379,7 @@
             <tbody>
             <tr><td>Pieces sold</td><td>6,571</td></tr>
             <tr><td>Pieces in the region West</td><td>2,937</td></tr>
-            <tr><td>Pieces of the category Sweets</td><td>2,156</td></tr>
+            <tr><td>Pieces of the category Travel</td><td>2,156</td></tr>
             <tr><td>Pieces sold in 2026</td><td>3,800</td></tr>
             </tbody>
             </table>

@@ -157,14 +157,14 @@
             <div class="scroll">
             <table data-name="Sold">
             <tr><th>Item</th><th>Sold</th></tr>
-            <tr><td>Tea</td><td>62</td></tr>
-            <tr><td>Coffee</td><td>45</td></tr>
-            <tr><td>Samosa</td><td>80</td></tr>
-            <tr><td>Cake</td><td>21</td></tr>
-            <tr><td>Juice</td><td>34</td></tr>
+            <tr><td>Van</td><td>62</td></tr>
+            <tr><td>Crayon</td><td>45</td></tr>
+            <tr><td>Shovel</td><td>80</td></tr>
+            <tr><td>Bear</td><td>21</td></tr>
+            <tr><td>Kazoo</td><td>34</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"A strong day for cake","set":{"B5":"70"},"select":"B5","note":"The column of the cake grew at once. The chart reads the cells."}],"chart":{"type":"column","range":"A1:B6","title":"Cups and pieces sold","types":["column","bar","line","pie"]}}</script>
+            <script type="application/json">{"actions":[{"label":"A strong day for bears","set":{"B5":"70"},"select":"B5","note":"The column of the bear grew at once. The chart reads the cells."}],"chart":{"type":"column","range":"A1:B6","title":"Pieces sold","types":["column","bar","line","pie"]}}</script>
             </figure>
             <p>Try each chart type for the same numbers. Which one answers the question of the title fastest?</p>
             <p>In Excel, click in the table and choose <strong>Insert → Recommended Charts</strong>, or press <kbd>Alt</kbd> + <kbd>F1</kbd>.</p>
@@ -188,7 +188,7 @@
             <figcaption>The same data for time</figcaption>
             <div class="scroll">
             <table data-name="Income">
-            <tr><th>Month</th><th>Tea</th><th>Coffee</th></tr>
+            <tr><th>Month</th><th>Van</th><th>Crayon</th></tr>
             <tr><td>Jan</td><td data-input="8200" data-format="₹#,##0">₹8,200</td><td data-input="5100" data-format="₹#,##0">₹5,100</td></tr>
             <tr><td>Feb</td><td data-input="7900" data-format="₹#,##0">₹7,900</td><td data-input="5600" data-format="₹#,##0">₹5,600</td></tr>
             <tr><td>Mar</td><td data-input="8600" data-format="₹#,##0">₹8,600</td><td data-input="6400" data-format="₹#,##0">₹6,400</td></tr>
@@ -199,7 +199,7 @@
             </div>
             <script type="application/json">{"chart":{"type":"line","range":"A1:C7","title":"Income by month","types":["line","column"]}}</script>
             </figure>
-            <p>The line shows at once that coffee overtook tea. With two series, the chart needs a <strong>legend</strong> that names the colours.</p>
+            <p>The line shows at once that crayons overtook vans. With two series, the chart needs a <strong>legend</strong> that names the colours.</p>
             <div class="choice">
             <p>You want to show the sales of 18 cities. Which chart is best?</p>
             <ul>
@@ -236,22 +236,22 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Shop</th><th>Sales</th></tr>
-            <tr><td>Tea House</td><td>960</td></tr>
-            <tr><td>Cake Corner</td><td>980</td></tr>
-            <tr><td>Snack Stop</td><td>990</td></tr>
+            <tr><td>Toy House</td><td>960</td></tr>
+            <tr><td>Book Corner</td><td>980</td></tr>
+            <tr><td>Sport Stop</td><td>990</td></tr>
             </table>
             </div>
             <script type="application/json">{"chart":{"type":"column","range":"A1:B4","title":"Sales, axis from 940","start":940}}</script>
             </figure>
-            <p>Snack Stop looks more than twice as strong as Tea House. The difference is only 3%. The axis begins at 940, and the height of the columns lies. Lines may begin at another value, because the eye follows their direction, not their height.</p>
+            <p>Sport Stop looks more than twice as strong as Toy House. The difference is only 3%. The axis begins at 940, and the height of the columns lies. Lines may begin at another value, because the eye follows their direction, not their height.</p>
         </section>
 
         <section>
             <h2 id="sparklines">Sparklines</h2>
             <p>A <strong>sparkline</strong> is a tiny chart inside a cell. Choose <strong>Insert → Sparklines → Line</strong> and select the numbers of the row. It shows only the direction, beside the numbers themselves.</p>
             <div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">Trend</th></tr></thead><tbody>
-            <tr><td>Tea</td><td>82</td><td>79</td><td>76</td><td>71</td><td><svg width="90" height="24" role="img" aria-label="falling"><path d="M4 4 L31 9 L58 14 L86 21" fill="none" stroke="#107c41" stroke-width="2"/></svg></td></tr>
-            <tr><td>Coffee</td><td>51</td><td>56</td><td>64</td><td>72</td><td><svg width="90" height="24" role="img" aria-label="rising"><path d="M4 21 L31 17 L58 10 L86 4" fill="none" stroke="#107c41" stroke-width="2"/></svg></td></tr>
+            <tr><td>Van</td><td>82</td><td>79</td><td>76</td><td>71</td><td><svg width="90" height="24" role="img" aria-label="falling"><path d="M4 4 L31 9 L58 14 L86 21" fill="none" stroke="#107c41" stroke-width="2"/></svg></td></tr>
+            <tr><td>Crayon</td><td>51</td><td>56</td><td>64</td><td>72</td><td><svg width="90" height="24" role="img" aria-label="rising"><path d="M4 21 L31 17 L58 10 L86 4" fill="none" stroke="#107c41" stroke-width="2"/></svg></td></tr>
             </tbody></table></div>
         </section>
 
@@ -272,10 +272,10 @@
             <div class="scroll">
             <table data-name="Shares">
             <tr><th>Item</th><th>Income</th><th>Share</th></tr>
-            <tr><td>Tea</td><td>800</td><td data-format="0%"></td></tr>
-            <tr><td>Coffee</td><td>1050</td><td data-format="0%"></td></tr>
-            <tr><td>Cake</td><td>1260</td><td data-format="0%"></td></tr>
-            <tr><td>Juice</td><td>700</td><td data-format="0%"></td></tr>
+            <tr><td>Van</td><td>800</td><td data-format="0%"></td></tr>
+            <tr><td>Crayon</td><td>1050</td><td data-format="0%"></td></tr>
+            <tr><td>Bear</td><td>1260</td><td data-format="0%"></td></tr>
+            <tr><td>Kazoo</td><td>700</td><td data-format="0%"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"C2:C5","answer":"=B2/SUM($B$2:$B$5)","tests":[{"B3":"100"}],"hints":["The share is the income of the item divided by the income of all.","The range of the sum must not move. Lock it with $."]},"chart":{"type":"bar","range":"A1:B5","title":"Income by item"}}</script>

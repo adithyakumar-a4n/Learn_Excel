@@ -179,7 +179,7 @@
             <figcaption>Four ways to show parts</figcaption>
             <div class="scroll">
             <table data-name="Income">
-            <tr><th>City</th><th>Drinks</th><th>Snacks</th><th>Sweets</th></tr>
+            <tr><th>City</th><th>Indoor</th><th>Outdoor</th><th>Travel</th></tr>
             <tr><td>Hyderabad</td><td data-input="26500" data-format="₹#,##0">₹26,500</td><td data-input="22700" data-format="₹#,##0">₹22,700</td><td data-input="31500" data-format="₹#,##0">₹31,500</td></tr>
             <tr><td>Delhi</td><td data-input="16400" data-format="₹#,##0">₹16,400</td><td data-input="33500" data-format="₹#,##0">₹33,500</td><td data-input="17900" data-format="₹#,##0">₹17,900</td></tr>
             <tr><td>Mumbai</td><td data-input="24000" data-format="₹#,##0">₹24,000</td><td data-input="25300" data-format="₹#,##0">₹25,300</td><td data-input="29700" data-format="₹#,##0">₹29,700</td></tr>
@@ -191,8 +191,8 @@
             <p>Go through the types and ask:</p>
             <ul>
             <li>Which city earns the most? <strong>Stacked</strong> shows it.</li>
-            <li>In which city are sweets most important? <strong>100% stacked</strong> shows it, but the size of the cities is gone.</li>
-            <li>Which city earns the most with snacks? The <strong>grouped columns</strong> are best, because all bars begin at the same line.</li>
+            <li>In which city are travel toys most important? <strong>100% stacked</strong> shows it, but the size of the cities is gone.</li>
+            <li>Which city earns the most with outdoor toys? The <strong>grouped columns</strong> are best, because all bars begin at the same line.</li>
             <li><strong>Area</strong> charts are for time. For cities, the slopes between them mean nothing.</li>
             </ul>
             <figure class="xl" data-tools="" data-start="C2">
@@ -200,15 +200,15 @@
             <div class="scroll">
             <table data-name="Items">
             <tr><th>Category</th><th>Item</th><th>Income</th></tr>
-            <tr><td>Drinks</td><td>Tea</td><td data-input="17500" data-format="₹#,##0">₹17,500</td></tr>
-            <tr><td>Drinks</td><td>Coffee</td><td data-input="29300" data-format="₹#,##0">₹29,300</td></tr>
-            <tr><td>Drinks</td><td>Juice</td><td data-input="33100" data-format="₹#,##0">₹33,100</td></tr>
-            <tr><td>Snacks</td><td>Samosa</td><td data-input="10700" data-format="₹#,##0">₹10,700</td></tr>
-            <tr><td>Snacks</td><td>Sandwich</td><td data-input="43400" data-format="₹#,##0">₹43,400</td></tr>
-            <tr><td>Snacks</td><td>Dosa</td><td data-input="47100" data-format="₹#,##0">₹47,100</td></tr>
-            <tr><td>Sweets</td><td>Cake</td><td data-input="47100" data-format="₹#,##0">₹47,100</td></tr>
-            <tr><td>Sweets</td><td>Ladoo</td><td data-input="16000" data-format="₹#,##0">₹16,000</td></tr>
-            <tr><td>Sweets</td><td>Jalebi</td><td data-input="29200" data-format="₹#,##0">₹29,200</td></tr>
+            <tr><td>Indoor</td><td>Van</td><td data-input="17500" data-format="₹#,##0">₹17,500</td></tr>
+            <tr><td>Indoor</td><td>Crayon</td><td data-input="29300" data-format="₹#,##0">₹29,300</td></tr>
+            <tr><td>Indoor</td><td>Kazoo</td><td data-input="33100" data-format="₹#,##0">₹33,100</td></tr>
+            <tr><td>Outdoor</td><td>Shovel</td><td data-input="10700" data-format="₹#,##0">₹10,700</td></tr>
+            <tr><td>Outdoor</td><td>Swing</td><td data-input="43400" data-format="₹#,##0">₹43,400</td></tr>
+            <tr><td>Outdoor</td><td>Disc</td><td data-input="47100" data-format="₹#,##0">₹47,100</td></tr>
+            <tr><td>Travel</td><td>Bear</td><td data-input="47100" data-format="₹#,##0">₹47,100</td></tr>
+            <tr><td>Travel</td><td>Lorry</td><td data-input="16000" data-format="₹#,##0">₹16,000</td></tr>
+            <tr><td>Travel</td><td>Jigsaw</td><td data-input="29200" data-format="₹#,##0">₹29,200</td></tr>
             </table>
             </div>
             <script type="application/json">{"chart":{"type":"treemap","range":"A1:C10","groups":true,"title":"Income by category and item","types":["treemap","sunburst"]}}</script>
@@ -240,7 +240,7 @@
             <table data-name="Funnel">
             <tr><th>Step</th><th>People</th><th>Share of the step before</th></tr>
             <tr><td>See the advertisement</td><td>12000</td><td></td></tr>
-            <tr><td>Open the menu</td><td>3600</td><td data-input="=B3/B2" data-format="0%">30%</td></tr>
+            <tr><td>Open the website</td><td>3600</td><td data-input="=B3/B2" data-format="0%">30%</td></tr>
             <tr><td>Put something in the basket</td><td>1100</td><td data-format="0%"></td></tr>
             <tr><td>Order</td><td>640</td><td data-format="0%"></td></tr>
             <tr><td>Order again</td><td>210</td><td data-format="0%"></td></tr>
@@ -260,7 +260,7 @@
             <tr><th>Reason</th><th>Number</th><th>Share until here</th></tr>
             <tr><td>Late delivery</td><td>86</td><td data-input="=SUM($B$2:B2)/SUM($B$2:$B$7)" data-format="0%">47%</td></tr>
             <tr><td>Wrong item</td><td>52</td><td data-format="0%"></td></tr>
-            <tr><td>Cold food</td><td>21</td><td data-format="0%"></td></tr>
+            <tr><td>Broken parts</td><td>21</td><td data-format="0%"></td></tr>
             <tr><td>Damaged box</td><td>12</td><td data-format="0%"></td></tr>
             <tr><td>Price</td><td>7</td><td data-format="0%"></td></tr>
             <tr><td>Other</td><td>4</td><td data-format="0%"></td></tr>
@@ -278,12 +278,12 @@
             <div class="scroll">
             <table data-name="Items">
             <tr><th>Item</th><th>Price</th><th>Sold</th><th>Profit</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>870</td><td data-input="10400" data-format="₹#,##0">₹10,400</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>840</td><td data-input="17600" data-format="₹#,##0">₹17,600</td></tr>
-            <tr><td>Juice</td><td data-input="50" data-format="₹#,##0">₹50</td><td>660</td><td data-input="15200" data-format="₹#,##0">₹15,200</td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>720</td><td data-input="5700" data-format="₹#,##0">₹5,700</td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>790</td><td data-input="22800" data-format="₹#,##0">₹22,800</td></tr>
-            <tr><td>Sandwich</td><td data-input="80" data-format="₹#,##0">₹80</td><td>540</td><td data-input="22700" data-format="₹#,##0">₹22,700</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>870</td><td data-input="10400" data-format="₹#,##0">₹10,400</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>840</td><td data-input="17600" data-format="₹#,##0">₹17,600</td></tr>
+            <tr><td>Kazoo</td><td data-input="50" data-format="₹#,##0">₹50</td><td>660</td><td data-input="15200" data-format="₹#,##0">₹15,200</td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td>720</td><td data-input="5700" data-format="₹#,##0">₹5,700</td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>790</td><td data-input="22800" data-format="₹#,##0">₹22,800</td></tr>
+            <tr><td>Swing</td><td data-input="80" data-format="₹#,##0">₹80</td><td>540</td><td data-input="22700" data-format="₹#,##0">₹22,700</td></tr>
             </table>
             </div>
             <script type="application/json">{"chart":{"type":"bubble","range":"A1:D7","title":"Which items deserve more attention?","xTitle":"Price","yTitle":"Sold","types":["bubble","scatter"]}}</script>

@@ -331,10 +331,10 @@
             <div class="scroll">
             <table data-name="Stock">
             <tr><th>Item</th><th>In stock</th><th>Minimum</th><th>Order or -</th><th>Already ordered</th></tr>
-            <tr><td>Tea</td><td>12</td><td>20</td><td></td><td>No</td></tr>
-            <tr><td>Coffee</td><td>8</td><td>15</td><td></td><td>Yes</td></tr>
-            <tr><td>Cups</td><td>300</td><td>200</td><td></td><td>No</td></tr>
-            <tr><td>Sugar</td><td>5</td><td>5</td><td></td><td>No</td></tr>
+            <tr><td>Van</td><td>12</td><td>20</td><td></td><td>No</td></tr>
+            <tr><td>Crayon</td><td>8</td><td>15</td><td></td><td>Yes</td></tr>
+            <tr><td>Sets</td><td>300</td><td>200</td><td></td><td>No</td></tr>
+            <tr><td>Slate</td><td>5</td><td>5</td><td></td><td>No</td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2:D5","answer":"=IF(AND(B2\u003cC2,NOT(E2=\"Yes\")),\"Order\",\"-\")","tests":[{"E3":""},{"B4":"1"}],"hints":["Two things must be true: B2 is less than C2, and E2 is not Yes.","Put both conditions into AND. “Is not” is \u003c>."],"miss":"Write Order when the stock is below the minimum and nothing is ordered yet. Otherwise write a minus sign."}}</script>

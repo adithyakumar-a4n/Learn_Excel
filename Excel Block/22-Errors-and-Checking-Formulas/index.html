@@ -155,12 +155,12 @@
             <figure class="xl" data-tools="steps" data-start="E2">
             <figcaption>The error museum</figcaption>
             <div class="scroll">
-            <table data-name="Menu" data-rows="6" data-cols="5">
+            <table data-name="Prices" data-rows="6" data-cols="5">
             <tr><th>Code</th><th>Item</th><th>Price</th><td></td><th>Result</th></tr>
-            <tr><td>P10</td><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td data-input="=SUM(C2:C5)" data-format="₹#,##0">₹130</td></tr>
-            <tr><td>P20</td><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td></tr>
-            <tr><td>P30</td><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td></td></tr>
-            <tr><td>P40</td><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td></td><td></td></tr>
+            <tr><td>P10</td><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td data-input="=SUM(C2:C5)" data-format="₹#,##0">₹130</td></tr>
+            <tr><td>P20</td><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td></tr>
+            <tr><td>P30</td><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td></td></tr>
+            <tr><td>P40</td><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td></td><td></td></tr>
             <tr><td></td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
@@ -252,14 +252,14 @@
             <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Sold</th><th scope="col">Income</th></tr>
             </thead>
             <tbody>
-            <tr><td>Tea</td><td>20</td><td>40</td><td>800</td></tr>
-            <tr><td>Coffee</td><td>35</td><td>25</td><td>875</td></tr>
-            <tr><td>Cake</td><td>60</td><td>12</td><td>60</td></tr>
+            <tr><td>Van</td><td>20</td><td>40</td><td>800</td></tr>
+            <tr><td>Crayon</td><td>35</td><td>25</td><td>875</td></tr>
+            <tr><td>Bear</td><td>60</td><td>12</td><td>60</td></tr>
             <tr><td>Total</td><td></td><td></td><td>1735</td></tr>
             </tbody>
             </table>
             </div>
-            <p>The income of the cake cannot be 60.</p>
+            <p>The income of the bear cannot be 60.</p>
             </div></li>
             <li><strong>Trace Precedents</strong>
             <div class="walk-state">
@@ -267,7 +267,7 @@
             </div></li>
             <li><strong>One step back</strong>
             <div class="walk-state">
-            <p>Select the income of the cake and trace again. The arrow comes only from the price, not from the number sold.</p>
+            <p>Select the income of the bear and trace again. The arrow comes only from the price, not from the number sold.</p>
             </div></li>
             <li><strong>Look at the formula</strong>
             <div class="walk-state">
@@ -304,7 +304,7 @@
             <figcaption>A control cell</figcaption>
             <div class="scroll">
             <table data-name="Check">
-            <tr><th>City</th><th>Tea</th><th>Coffee</th><th>Total</th></tr>
+            <tr><th>City</th><th>Van</th><th>Crayon</th><th>Total</th></tr>
             <tr><td>Delhi</td><td data-input="620" data-format="₹#,##0">₹620</td><td data-input="875" data-format="₹#,##0">₹875</td><td data-input="=SUM(B2:C2)" data-format="₹#,##0">₹1,495</td></tr>
             <tr><td>Mumbai</td><td data-input="440" data-format="₹#,##0">₹440</td><td data-input="770" data-format="₹#,##0">₹770</td><td data-input="=SUM(B3:C3)" data-format="₹#,##0">₹1,210</td></tr>
             <tr><td>Pune</td><td data-input="390" data-format="₹#,##0">₹390</td><td data-input="510" data-format="₹#,##0">₹510</td><td data-input="=SUM(B4:C4)" data-format="₹#,##0">₹900</td></tr>
@@ -333,9 +333,9 @@
             <div class="scroll">
             <table data-name="Average">
             <tr><th>Item</th><th>Income</th><th>Sold</th><th>Average price</th></tr>
-            <tr><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td>40</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Juice</td><td data-input="0" data-format="₹#,##0">₹0</td><td>0</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Cake</td><td data-input="700" data-format="₹#,##0">₹700</td><td>12</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td>40</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Kazoo</td><td data-input="0" data-format="₹#,##0">₹0</td><td>0</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Bear</td><td data-input="700" data-format="₹#,##0">₹700</td><td>12</td><td data-format="₹#,##0.00"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2:D4","answer":"=IF(C2=0,\"No sales\",B2/C2)","tests":[{"C2":"0"},{"C4":"4"}],"hints":["Test column C before you divide."],"miss":"Show No sales when nothing was sold. Otherwise divide the income by the number."}}</script>
@@ -373,13 +373,13 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><th>Sold</th><th>Income</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td data-input="=B2*C2" data-format="₹#,##0">₹800</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td data-input="=A3*C3" data-format="₹#,##0">#VALUE!</td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td data-input="=B4*C4" data-format="₹#,##0">₹720</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td data-input="=B2*C2" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td data-input="=A3*C3" data-format="₹#,##0">#VALUE!</td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td data-input="=B4*C4" data-format="₹#,##0">₹720</td></tr>
             <tr><td>Total</td><td></td><td></td><td data-input="=SUM(D2:D4)" data-format="₹#,##0">#VALUE!</td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"D3","answer":"=B3*C3","tests":[{"C3":"10"}],"hints":["The total only passes the error on. Which row does it come from?","The formula in D3 multiplies the wrong cells."],"miss":"The income of the coffee is its price × the number sold.","done":"The total was never the problem. It only passed the error on."}}</script>
+            <script type="application/json">{"task":{"target":"D3","answer":"=B3*C3","tests":[{"C3":"10"}],"hints":["The total only passes the error on. Which row does it come from?","The formula in D3 multiplies the wrong cells."],"miss":"The income of the crayon is its price × the number sold.","done":"The total was never the problem. It only passed the error on."}}</script>
             </figure>
         </section>
 

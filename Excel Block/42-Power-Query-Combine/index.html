@@ -157,15 +157,15 @@
             <div class="query-table">
             <table><thead><tr><th><small>ABC</small> City</th><th><small>ABC</small> Item</th><th><small>123</small> Amount</th></tr></thead>
             <tbody>
-            <tr><td>Delhi</td><td>Tea</td><td class="number">420</td></tr>
-            <tr><td>Pune</td><td>Cake</td><td class="number">1080</td></tr>
-            <tr><td>Delhi</td><td>Dosa</td><td class="number">960</td></tr>
-            <tr><td>Pune</td><td>Tea</td><td class="number">300</td></tr>
-            <tr><td>Mumbai</td><td>Juice</td><td class="number">750</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td class="number">420</td></tr>
+            <tr><td>Pune</td><td>Bear</td><td class="number">1080</td></tr>
+            <tr><td>Delhi</td><td>Disc</td><td class="number">960</td></tr>
+            <tr><td>Pune</td><td>Van</td><td class="number">300</td></tr>
+            <tr><td>Mumbai</td><td>Kazoo</td><td class="number">750</td></tr>
             </tbody></table>
             <p class="label">5 rows, 3 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Tea",420],["Pune","Cake",1080]]},"others":{"May":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Dosa",960],["Pune","Tea",300],["Mumbai","Juice",750]]},"June":{"columns":[{"name":"City","type":"text"},{"name":"Product","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Pune","Cake",1200]]}},"steps":[["append","May"]],"add":"append group filter"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Van",420],["Pune","Bear",1080]]},"others":{"May":{"columns":[{"name":"City","type":"text"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Delhi","Disc",960],["Pune","Van",300],["Mumbai","Kazoo",750]]},"June":{"columns":[{"name":"City","type":"text"},{"name":"Product","type":"text"},{"name":"Amount","type":"number"}],"rows":[["Pune","Bear",1200]]}},"steps":[["append","May"]],"add":"append group filter"}</script>
             </figure>
             <ol>
             <li>Append <code>June</code> as well. It has a column <strong>Product</strong> instead of <strong>Item</strong>: now there are two half-empty columns.</li>
@@ -181,14 +181,14 @@
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th><th><small>123</small> Quantity</th><th><small>123</small> Price</th><th><small>ABC</small> Category<small class="bad"> 1 empty</small></th><th><small>123</small> Cost<small class="bad"> 1 empty</small></th></tr></thead>
             <tbody>
-            <tr><td class="number">1001</td><td>Tea</td><td class="number">40</td><td class="number">20</td><td>Drinks</td><td class="number">8</td></tr>
-            <tr><td class="number">1002</td><td>Cake</td><td class="number">12</td><td class="number">60</td><td>Sweets</td><td class="number">31</td></tr>
-            <tr><td class="number">1003</td><td>Tea</td><td class="number">15</td><td class="number">20</td><td>Drinks</td><td class="number">8</td></tr>
-            <tr><td class="number">1004</td><td>Milk</td><td class="number">5</td><td class="number">30</td><td><i>null</i></td><td class="number"><i>null</i></td></tr>
+            <tr><td class="number">1001</td><td>Van</td><td class="number">40</td><td class="number">20</td><td>Indoor</td><td class="number">8</td></tr>
+            <tr><td class="number">1002</td><td>Bear</td><td class="number">12</td><td class="number">60</td><td>Travel</td><td class="number">31</td></tr>
+            <tr><td class="number">1003</td><td>Van</td><td class="number">15</td><td class="number">20</td><td>Indoor</td><td class="number">8</td></tr>
+            <tr><td class="number">1004</td><td>Mask</td><td class="number">5</td><td class="number">30</td><td><i>null</i></td><td class="number"><i>null</i></td></tr>
             </tbody></table>
             <p class="label">4 rows, 6 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"},{"name":"Price","type":"number"}],"rows":[[1001,"Tea",40,20],[1002,"Cake",12,60],[1003,"Tea",15,20],[1004,"Milk",5,30]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Cost","type":"number"}],"rows":[["Tea","Drinks",8],["Cake","Sweets",31],["Dosa","Snacks",25]]}},"steps":[["merge","Products","Item","left"]],"add":"merge custom group filter"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"},{"name":"Price","type":"number"}],"rows":[[1001,"Van",40,20],[1002,"Bear",12,60],[1003,"Van",15,20],[1004,"Mask",5,30]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Cost","type":"number"}],"rows":[["Van","Indoor",8],["Bear","Travel",31],["Disc","Outdoor",25]]}},"steps":[["merge","Products","Item","left"]],"add":"merge custom group filter"}</script>
             </figure>
             <p>In Excel, a merge has two parts: first you get a column with small tables, then you click the double arrow in its heading and choose the columns. Here both happen in one step.</p>
             <h3 id="which-rows-stay">Which rows stay?</h3>
@@ -199,10 +199,10 @@
             <tr><th scope="col">Kind</th><th scope="col">Result here</th></tr>
             </thead>
             <tbody>
-            <tr><td>Left outer</td><td>All 4 orders. Milk has no category: <code>null</code></td></tr>
-            <tr><td>Inner</td><td>3 orders. Milk is gone</td></tr>
-            <tr><td>Left anti</td><td>Only Milk: what has no match?</td></tr>
-            <tr><td>Full outer</td><td>5 rows: also Dosa, which nobody ordered</td></tr>
+            <tr><td>Left outer</td><td>All 4 orders. Mask has no category: <code>null</code></td></tr>
+            <tr><td>Inner</td><td>3 orders. Mask is gone</td></tr>
+            <tr><td>Left anti</td><td>Only Mask: what has no match?</td></tr>
+            <tr><td>Full outer</td><td>5 rows: also Disc, which nobody ordered</td></tr>
             </tbody>
             </table>
             </div>
@@ -220,15 +220,15 @@
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th><th><small>123</small> Amount</th><th><small>ABC</small> Supplier</th></tr></thead>
             <tbody>
-            <tr><td class="number">1001</td><td>Tea</td><td class="number">800</td><td>S01</td></tr>
-            <tr><td class="number">1001</td><td>Tea</td><td class="number">800</td><td>S04</td></tr>
-            <tr><td class="number">1002</td><td>Cake</td><td class="number">720</td><td>S02</td></tr>
+            <tr><td class="number">1001</td><td>Van</td><td class="number">800</td><td>S01</td></tr>
+            <tr><td class="number">1001</td><td>Van</td><td class="number">800</td><td>S04</td></tr>
+            <tr><td class="number">1002</td><td>Bear</td><td class="number">720</td><td>S02</td></tr>
             </tbody></table>
             <p class="label">3 rows, 4 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[[1001,"Tea",800],[1002,"Cake",720]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Supplier","type":"text"}],"rows":[["Tea","S01"],["Tea","S04"],["Cake","S02"]]}},"steps":[["merge","Products","Item","left"]],"add":"merge distinct group"}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"},{"name":"Amount","type":"number"}],"rows":[[1001,"Van",800],[1002,"Bear",720]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Supplier","type":"text"}],"rows":[["Van","S01"],["Van","S04"],["Bear","S02"]]}},"steps":[["merge","Products","Item","left"]],"add":"merge distinct group"}</script>
             </figure>
-            <p>Tea is in the product list twice, so the order appears twice, and its amount is counted twice. <strong>Count the rows before and after every merge.</strong> The second table should have each key only once.</p>
+            <p>Van is in the product list twice, so the order appears twice, and its amount is counted twice. <strong>Count the rows before and after every merge.</strong> The second table should have each key only once.</p>
         </section>
 
         <section>
@@ -257,9 +257,9 @@
             <div class="walk-state">
             <p>Click <strong>Combine &amp; Transform Data</strong>. Excel shows the first file as an example.</p>
             </div></li>
-            <li><strong>3. One recipe</strong>
+            <li><strong>3. One pattern</strong>
             <div class="walk-state">
-            <p>Excel creates a group of helper queries. The one named <strong>Transform Sample File</strong> is the recipe: change it, and every file gets the same steps.</p>
+            <p>Excel creates a group of helper queries. The one named <strong>Transform Sample File</strong> is the pattern: change it, and every file gets the same steps.</p>
             </div></li>
             <li><strong>4. One table</strong>
             <div class="walk-state">
@@ -333,7 +333,7 @@
             <h2 id="common-mistakes">Common mistakes</h2>
             <ul>
             <li><strong>Different types in the key:</strong> the number <code>1001</code> never fits the text <code>&quot;1001&quot;</code>. Set both types first.</li>
-            <li><strong>Capitals and spaces:</strong> <code>tea</code> and <code>Tea </code> are not <code>Tea</code>. Trim and capitalize both sides.</li>
+            <li><strong>Capitals and spaces:</strong> <code>van</code> and <code>Van </code> are not <code>Van</code>. Trim and capitalize both sides.</li>
             <li><strong>Files with other headings:</strong> one renamed column gives <code>null</code> in all its rows.</li>
             <li><strong>Fuzzy matching without a check:</strong> it finds similar names such as <code>Hydrabad</code>. Look at every pair it makes.</li>
             </ul>
@@ -346,15 +346,15 @@
             <div class="query-table">
             <table><thead><tr><th><small>123</small> Order</th><th><small>ABC</small> Item</th></tr></thead>
             <tbody>
-            <tr><td class="number">1001</td><td>Tea</td></tr>
+            <tr><td class="number">1001</td><td>Van</td></tr>
             <tr><td class="number">1002</td><td>Lassi</td></tr>
-            <tr><td class="number">1003</td><td>Cake</td></tr>
-            <tr><td class="number">1004</td><td>Tea</td></tr>
-            <tr><td class="number">1005</td><td>Vada</td></tr>
+            <tr><td class="number">1003</td><td>Bear</td></tr>
+            <tr><td class="number">1004</td><td>Van</td></tr>
+            <tr><td class="number">1005</td><td>Yoyo</td></tr>
             </tbody></table>
             <p class="label">5 rows, 2 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"}],"rows":[[1001,"Tea"],[1002,"Lassi"],[1003,"Cake"],[1004,"Tea"],[1005,"Vada"]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Price","type":"number"}],"rows":[["Tea",20],["Cake",60],["Dosa",60]]}},"steps":[],"add":"merge append filter","task":{"steps":[["merge","Products","Item","anti"]],"done":"Two items are missing in the product list. Now you know what to add.","hints":["Compare the orders with the products. The common column is Item.","Keep only the rows without a match."]}}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"number"},{"name":"Item","type":"text"}],"rows":[[1001,"Van"],[1002,"Lassi"],[1003,"Bear"],[1004,"Van"],[1005,"Yoyo"]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Price","type":"number"}],"rows":[["Van",20],["Bear",60],["Disc",60]]}},"steps":[],"add":"merge append filter","task":{"steps":[["merge","Products","Item","anti"]],"done":"Two items are missing in the product list. Now you know what to add.","hints":["Compare the orders with the products. The common column is Item.","Keep only the rows without a match."]}}</script>
             </figure>
             <figure class="query">
             <figcaption>Task 2: Income by category</figcaption>
@@ -362,15 +362,15 @@
             <div class="query-table">
             <table><thead><tr><th><small>ABC</small> Item</th><th><small>123</small> Quantity</th></tr></thead>
             <tbody>
-            <tr><td>Tea</td><td class="number">40</td></tr>
-            <tr><td>Cake</td><td class="number">12</td></tr>
-            <tr><td>Coffee</td><td class="number">20</td></tr>
-            <tr><td>Dosa</td><td class="number">9</td></tr>
-            <tr><td>Cake</td><td class="number">5</td></tr>
+            <tr><td>Van</td><td class="number">40</td></tr>
+            <tr><td>Bear</td><td class="number">12</td></tr>
+            <tr><td>Crayon</td><td class="number">20</td></tr>
+            <tr><td>Disc</td><td class="number">9</td></tr>
+            <tr><td>Bear</td><td class="number">5</td></tr>
             </tbody></table>
             <p class="label">5 rows, 2 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["Tea",40],["Cake",12],["Coffee",20],["Dosa",9],["Cake",5]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Price","type":"number"}],"rows":[["Tea","Drinks",20],["Coffee","Drinks",35],["Cake","Sweets",60],["Dosa","Snacks",60]]}},"steps":[],"add":"merge custom group append","task":{"steps":[["merge","Products","Item","left"],["custom","Amount","[Quantity] * [Price]"],["group","Category","sum","Amount","Income"]],"done":"Merge, calculate, group: this order solves many questions.","hints":["Merge with Products to get price and category.","Add a column Amount: [Quantity] * [Price].","Group by Category with the sum of Amount, named Income."]}}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["Van",40],["Bear",12],["Crayon",20],["Disc",9],["Bear",5]]},"others":{"Products":{"columns":[{"name":"Item","type":"text"},{"name":"Category","type":"text"},{"name":"Price","type":"number"}],"rows":[["Van","Indoor",20],["Crayon","Indoor",35],["Bear","Travel",60],["Disc","Outdoor",60]]}},"steps":[],"add":"merge custom group append","task":{"steps":[["merge","Products","Item","left"],["custom","Amount","[Quantity] * [Price]"],["group","Category","sum","Amount","Income"]],"done":"Merge, calculate, group: this order solves many questions.","hints":["Merge with Products to get price and category.","Add a column Amount: [Quantity] * [Price].","Group by Category with the sum of Amount, named Income."]}}</script>
             </figure>
             <figure class="query">
             <figcaption>Task 3: One list from two shops</figcaption>
@@ -378,12 +378,12 @@
             <div class="query-table">
             <table><thead><tr><th><small>ABC</small> Product</th><th><small>123</small> Sold</th></tr></thead>
             <tbody>
-            <tr><td>Tea</td><td class="number">42</td></tr>
-            <tr><td>Cake</td><td class="number">18</td></tr>
+            <tr><td>Van</td><td class="number">42</td></tr>
+            <tr><td>Bear</td><td class="number">18</td></tr>
             </tbody></table>
             <p class="label">2 rows, 2 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Product","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Tea",42],["Cake",18]]},"others":{"Pune":{"columns":[{"name":"Item","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Tea",30],["Juice",25]]}},"steps":[],"add":"rename append custom","task":{"steps":[["rename","Product","Item"],["append","Pune"]],"done":"Columns are matched by name, so the names must be equal first.","hints":["Look at the column names of both tables. The other shop calls it Item.","Rename Product to Item, then append Pune."]}}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Product","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Van",42],["Bear",18]]},"others":{"Pune":{"columns":[{"name":"Item","type":"text"},{"name":"Sold","type":"number"}],"rows":[["Van",30],["Kazoo",25]]}},"steps":[],"add":"rename append custom","task":{"steps":[["rename","Product","Item"],["append","Pune"]],"done":"Columns are matched by name, so the names must be equal first.","hints":["Look at the column names of both tables. The other shop calls it Item.","Rename Product to Item, then append Pune."]}}</script>
             </figure>
         </section>
 
@@ -409,7 +409,7 @@
             <tbody>
             <tr><td>Rows of the three months together</td><td>90</td></tr>
             <tr><td>Income of the three months</td><td>₹46,005</td></tr>
-            <tr><td>Income of the category Drinks</td><td>₹10,050</td></tr>
+            <tr><td>Income of the category Indoor</td><td>₹10,050</td></tr>
             <tr><td>Profit of the three months</td><td>₹24,855</td></tr>
             <tr><td>Orders of April that are not paid</td><td>2</td></tr>
             <tr><td>Payments with a wrong amount</td><td>1</td></tr>

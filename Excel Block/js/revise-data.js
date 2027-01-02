@@ -307,7 +307,7 @@ globalThis.TOPICS = [
     "precision-as-displayed"
    ]
   ],
-  "recap": "<p>A number format changes the look, never the value. The formula bar shows the value. Percentages are parts of 1. With a custom code such as <code>#,##0&quot; cups&quot;</code>, a number can have a unit and still be a number.</p>",
+  "recap": "<p>A number format changes the look, never the value. The formula bar shows the value. Percentages are parts of 1. With a custom code such as <code>#,##0&quot; sets&quot;</code>, a number can have a unit and still be a number.</p>",
   "words": "ROUND",
   "quiz": [
    [
@@ -971,8 +971,8 @@ globalThis.TOPICS = [
   "words": "LEFT RIGHT MID LEN VALUE FIND SEARCH TEXTBEFORE TEXTAFTER TEXTJOIN TRUE CONCAT CONCATENATE PROPER TEXT SUM FALSE EXACT CHAR",
   "quiz": [
    [
-    "What does <code>=MID(&quot;Samosa&quot;,3,2)</code> give?",
-    "<code>mo</code>: two characters from the third one on."
+    "What does <code>=MID(&quot;Shovel&quot;,3,2)</code> give?",
+    "<code>ov</code>: two characters from the third one on."
    ],
    [
     "What is the difference between <code>FIND</code> and <code>SEARCH</code>?",
@@ -2872,7 +2872,7 @@ globalThis.TOPICS = [
    ]
   ],
   "recap": "<p>Clean text first, then types, then duplicates. Look for the reason of errors before you remove them. Custom columns use <code>[Column]</code>, Unpivot makes one row for each value, and Group By summarises. All of it runs again with one click.</p>",
-  "words": "TEA",
+  "words": "VAN",
   "quiz": [
    [
     "What is the difference between <code>null</code> and <code>Error</code>?",
@@ -3587,19 +3587,19 @@ globalThis.TERMS = [
   "term-index"
  ],
  [
-  "Tea",
+  "Van",
   "400",
-  "term-tea"
+  "term-van"
  ],
  [
-  "Sandwich",
+  "Swing",
   "75",
-  "term-sandwich"
+  "term-swing"
  ],
  [
-  "Cake",
+  "Bear",
   "150",
-  "term-cake"
+  "term-bear"
  ],
  [
   "Revenue",
@@ -4267,14 +4267,14 @@ globalThis.TERMS = [
   "term-year"
  ],
  [
-  "Sandwiches are returned most often",
-  "Sandwiches have the highest return rate: 16 of 75 orders (21.3%)",
-  "term-sandwiches-are-returned-most-often"
+  "Swings are returned most often",
+  "Swings have the highest return rate: 16 of 75 orders (21.3%)",
+  "term-swings-are-returned-most-often"
  ],
  [
-  "Tea is our best item",
-  "Tea sells the most pieces: 1,200 cups in 2026",
-  "term-tea-is-our-best-item"
+  "The van is our best item",
+  "The van sells the most pieces: 1,200 in 2026",
+  "term-the-van-is-our-best-item"
  ],
  [
   "Delivery loses the most people",

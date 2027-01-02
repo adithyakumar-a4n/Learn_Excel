@@ -158,10 +158,10 @@
             <div class="scroll">
             <table data-name="Order" data-rows="4" data-cols="4">
             <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Order 5 cups","set":{"C2":"5"},"select":"D2","note":"C2 changed, so D2 calculated again. The formula is still =B2*C2."},{"label":"Type the numbers instead","set":{"D2":"=20*3"},"select":"D2","note":"This gives the right total only while the price is 20 and the quantity is 3. Change C2 and nothing happens."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Order 5 sets","set":{"C2":"5"},"select":"D2","note":"C2 changed, so D2 calculated again. The formula is still =B2*C2."},{"label":"Type the numbers instead","set":{"D2":"=20*3"},"select":"D2","note":"This gives the right total only while the price is 20 and the quantity is 3. Change C2 and nothing happens."}]}</script>
             </figure>
             <p>Click a cell and type to change it. Select <code>D2</code> to see its formula: each reference has the colour of its cell.</p>
         </section>
@@ -174,10 +174,10 @@
             <div class="scroll">
             <table data-name="Order">
             <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>2</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>6</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>1</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>3</td><td data-input="=B2*C2" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>2</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td>6</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>1</td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
             </figure>
@@ -203,12 +203,12 @@
             <figure class="xl" data-tools="copy formulas" data-start="C2">
             <figcaption>One discount for all</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Item</th><th>Price</th><th>You save</th><td></td><th>Discount</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*E2" data-format="₹#,##0.00">₹2.00</td><td></td><td data-format="0%">10%</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*E2" data-format="₹#,##0.00">₹2.00</td><td></td><td data-format="0%">10%</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0.00"></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Copy without $","set":{"C2":"=B2*E2","C3":"=B3*E3","C4":"=B4*E4","C5":"=B5*E5"},"select":"C3","note":"C3 uses E3, which is empty. The reference to the discount moved down with the formula."},{"label":"Copy with $","set":{"C2":"=B2*$E$2","C3":"=B3*$E$2","C4":"=B4*$E$2","C5":"=B5*$E$2"},"select":"C3","note":"$E$2 stays the same in every row, and B2 still moves."}]}</script>
@@ -257,18 +257,18 @@
             <table data-name="Sales">
             <caption>Sales</caption>
             <tr><th>Item</th><th>Sold</th><th>Income</th></tr>
-            <tr><td>Tea</td><td>40</td><td data-input="=B2*Prices!B2" data-format="₹#,##0">₹800</td></tr>
-            <tr><td>Coffee</td><td>25</td><td data-input="=B3*Prices!B3" data-format="₹#,##0">₹875</td></tr>
-            <tr><td>Samosa</td><td>60</td><td data-input="=B4*Prices!B4" data-format="₹#,##0">₹900</td></tr>
+            <tr><td>Van</td><td>40</td><td data-input="=B2*Prices!B2" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Crayon</td><td>25</td><td data-input="=B3*Prices!B3" data-format="₹#,##0">₹875</td></tr>
+            <tr><td>Shovel</td><td>60</td><td data-input="=B4*Prices!B4" data-format="₹#,##0">₹900</td></tr>
             </table>
             </div>
             <div class="scroll">
             <table data-name="Prices">
             <caption>Prices</caption>
             <tr><th>Item</th><th>Price</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td></tr>
             </table>
             </div>
             </figure>
@@ -285,9 +285,9 @@
             <div class="scroll">
             <table data-name="Order">
             <tr><th>Item</th><th>Price</th><th>Tax</th><td></td><th>Tax rate</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*TaxRate" data-format="₹#,##0.00">₹1.00</td><td></td><td data-format="0%">5%</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-input="=B3*TaxRate" data-format="₹#,##0.00">₹1.75</td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="=B4*TaxRate" data-format="₹#,##0.00">₹3.00</td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-input="=B2*TaxRate" data-format="₹#,##0.00">₹1.00</td><td></td><td data-format="0%">5%</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-input="=B3*TaxRate" data-format="₹#,##0.00">₹1.75</td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-input="=B4*TaxRate" data-format="₹#,##0.00">₹3.00</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"names":{"TaxRate":"Order!$E$2"}}</script>
@@ -315,8 +315,8 @@
             <table data-name="Order">
             <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
             <tr><td>Idli</td><td data-input="30" data-format="₹#,##0">₹30</td><td>4</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Dosa</td><td data-input="50" data-format="₹#,##0">₹50</td><td>2</td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Vada</td><td data-input="25" data-format="₹#,##0">₹25</td><td>5</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Disc</td><td data-input="50" data-format="₹#,##0">₹50</td><td>2</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Yoyo</td><td data-input="25" data-format="₹#,##0">₹25</td><td>5</td><td data-format="₹#,##0"></td></tr>
             <tr><td>Poori</td><td data-input="45" data-format="₹#,##0">₹45</td><td>3</td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>

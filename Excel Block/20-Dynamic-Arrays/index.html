@@ -160,10 +160,10 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><th>Sold</th><td></td><th>Income</th><th>Sum</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td></td><td data-input="=B2:B5*C2:C5" data-format="₹#,##0">₹800</td><td></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td></td><td data-input="" data-format="₹#,##0">₹875</td><td></td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td></td><td data-input="" data-format="₹#,##0">₹900</td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td></td><td data-input="" data-format="₹#,##0">₹720</td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td></td><td data-input="=B2:B5*C2:C5" data-format="₹#,##0">₹800</td><td></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td></td><td data-input="" data-format="₹#,##0">₹875</td><td></td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td></td><td data-input="" data-format="₹#,##0">₹900</td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td></td><td data-input="" data-format="₹#,##0">₹720</td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Block the way","set":{"E4":"X"},"select":"E2","note":"#SPILL! means that a cell in the way is not empty. Delete the X."},{"label":"Use the whole result","set":{"F2":"=SUM(E2#)"},"select":"F2","note":"E2# means everything that spills from E2, however long it is."}]}</script>
@@ -180,10 +180,10 @@
             <div class="scroll">
             <table data-name="Orders" data-rows="8" data-cols="8">
             <tr><th>Item</th><th>Price</th><th>Sold</th><th>Modern</th><td></td><th>Classic</th><td></td><td></td></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td data-input="=B2:B5*C2:C5">800</td><td></td><td data-input="">800</td><td></td><td></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td data-input="">875</td><td></td><td data-input="">875</td><td></td><td></td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td data-input="">900</td><td></td><td data-input="">900</td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td data-input="">720</td><td></td><td data-input="">720</td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td data-input="=B2:B5*C2:C5">800</td><td></td><td data-input="">800</td><td></td><td></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td data-input="">875</td><td></td><td data-input="">875</td><td></td><td></td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td>60</td><td data-input="">900</td><td></td><td data-input="">900</td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td data-input="">720</td><td></td><td data-input="">720</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"arrays":[{"sheet":"Orders","range":"F2:F5","formula":"=B2:B5*C2:C5"}],"actions":[{"label":"Block the modern one","set":{"D4":"X"},"select":"D2","note":"The dashed frame shows the cells that the result needs. Something in D4 is in the way."},{"label":"Change one classic cell","set":{"F4":"5"},"select":"F4","note":"Excel refuses: “You can't change part of an array.” The four cells belong together."},{"label":"Select too many cells","set":{"H2:H7":"{=B2:B5*C2:C5}"},"select":"H6","note":"A classic array does not fit itself to the result. The two extra cells show #N/A."}]}</script>
@@ -228,10 +228,10 @@
             <div class="scroll">
             <table data-name="Prices">
             <tr><th>Item</th><th>Price</th><td></td><th>With @</th><td></td><th>Without</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td data-input="=@B2:B5">₹20</td><td></td><td data-input="=B2:B5" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td data-input="=@B2:B5">₹35</td><td></td><td data-input="" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Samosa</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td data-input="=@B2:B5">₹15</td><td></td><td data-input="" data-format="₹#,##0">₹15</td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td></td><td data-input="=@B2:B5">₹60</td><td></td><td data-input="" data-format="₹#,##0">₹60</td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td data-input="=@B2:B5">₹20</td><td></td><td data-input="=B2:B5" data-format="₹#,##0">₹20</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td data-input="=@B2:B5">₹35</td><td></td><td data-input="" data-format="₹#,##0">₹35</td></tr>
+            <tr><td>Shovel</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td data-input="=@B2:B5">₹15</td><td></td><td data-input="" data-format="₹#,##0">₹15</td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td></td><td data-input="=@B2:B5">₹60</td><td></td><td data-input="" data-format="₹#,##0">₹60</td></tr>
             <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
@@ -247,14 +247,14 @@
             <div class="scroll">
             <table data-name="Sales" data-rows="10" data-cols="8">
             <tr><th>City</th><th>Item</th><th>Sold</th><th>Income</th><th>Show</th><th>Hyderabad</th><td></td><td></td></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td>40</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td>25</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td data-input="=FILTER(B2:D9,A2:A9=F1,&quot;No orders&quot;)">Tea</td><td data-input="">40</td><td data-input="" data-format="₹#,##0">₹800</td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td>12</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td data-input="">Cake</td><td data-input="">9</td><td data-input="" data-format="₹#,##0">₹540</td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td>31</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td data-input="">Coffee</td><td data-input="">18</td><td data-input="" data-format="₹#,##0">₹630</td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td>9</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Mumbai</td><td>Coffee</td><td>22</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td>14</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Hyderabad</td><td>Coffee</td><td>18</td><td data-input="630" data-format="₹#,##0">₹630</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td>40</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td>25</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td data-input="=FILTER(B2:D9,A2:A9=F1,&quot;No orders&quot;)">Van</td><td data-input="">40</td><td data-input="" data-format="₹#,##0">₹800</td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td>12</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td data-input="">Bear</td><td data-input="">9</td><td data-input="" data-format="₹#,##0">₹540</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td>31</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td data-input="">Crayon</td><td data-input="">18</td><td data-input="" data-format="₹#,##0">₹630</td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td>9</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Crayon</td><td>22</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td>14</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Crayon</td><td>18</td><td data-input="630" data-format="₹#,##0">₹630</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
@@ -281,15 +281,15 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Income</th><td></td><th>Best first</th><td></td><th>Cities in order</th></tr>
-            <tr><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td data-input="=SORT(A2:B7,2,-1)">Cake</td><td data-input="" data-format="₹#,##0">₹1,260</td><td data-input="=SORTBY(A2:A7,B2:B7,-1)">Cake</td></tr>
-            <tr><td>Coffee</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td data-input="">Coffee</td><td data-input="" data-format="₹#,##0">₹1,050</td><td data-input="">Coffee</td></tr>
-            <tr><td>Samosa</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td data-input="">Samosa</td><td data-input="" data-format="₹#,##0">₹900</td><td data-input="">Samosa</td></tr>
-            <tr><td>Juice</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td data-input="">Tea</td><td data-input="" data-format="₹#,##0">₹800</td><td data-input="">Tea</td></tr>
-            <tr><td>Cake</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td data-input="">Juice</td><td data-input="" data-format="₹#,##0">₹640</td><td data-input="">Juice</td></tr>
-            <tr><td>Ladoo</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td data-input="">Ladoo</td><td data-input="" data-format="₹#,##0">₹310</td><td data-input="">Ladoo</td></tr>
+            <tr><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td data-input="=SORT(A2:B7,2,-1)">Bear</td><td data-input="" data-format="₹#,##0">₹1,260</td><td data-input="=SORTBY(A2:A7,B2:B7,-1)">Bear</td></tr>
+            <tr><td>Crayon</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td data-input="">Crayon</td><td data-input="" data-format="₹#,##0">₹1,050</td><td data-input="">Crayon</td></tr>
+            <tr><td>Shovel</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td data-input="">Shovel</td><td data-input="" data-format="₹#,##0">₹900</td><td data-input="">Shovel</td></tr>
+            <tr><td>Kazoo</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td data-input="">Van</td><td data-input="" data-format="₹#,##0">₹800</td><td data-input="">Van</td></tr>
+            <tr><td>Bear</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td data-input="">Kazoo</td><td data-input="" data-format="₹#,##0">₹640</td><td data-input="">Kazoo</td></tr>
+            <tr><td>Lorry</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td data-input="">Lorry</td><td data-input="" data-format="₹#,##0">₹310</td><td data-input="">Lorry</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"A new best seller","set":{"B5":"2000"},"select":"D2","note":"Juice moved to the top without a click."}]}</script>
+            <script type="application/json">{"actions":[{"label":"A new best seller","set":{"B5":"2000"},"select":"D2","note":"Kazoo moved to the top without a click."}]}</script>
             </figure>
             <p><code>SORT(list, 2, -1)</code> sorts by the second column, from large to small. <code>SORTBY</code> sorts a list by another list, which you do not have to show.</p>
             <figure class="xl" data-tools="steps" data-start="C2">
@@ -338,19 +338,19 @@
             <figure class="xl" data-tools="steps" data-start="E3">
             <figcaption>Type a part of a name</figcaption>
             <div class="scroll">
-            <table data-name="Menu" data-rows="9" data-cols="6">
+            <table data-name="Prices" data-rows="9" data-cols="6">
             <tr><th>Item</th><th>Group</th><th>Price</th><th>Search</th><th>co</th><td></td></tr>
-            <tr><td>Black tea</td><td>Drinks</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td><td></td></tr>
-            <tr><td>Cold coffee</td><td>Drinks</td><td data-input="45" data-format="₹#,##0">₹45</td><td></td><td data-input="=SORT(FILTER(CHOOSECOLS(A2:C8,1,3),ISNUMBER(SEARCH(E1,A2:A8)),&quot;Nothing found&quot;),2,-1)">Chocolate cake</td><td data-input="" data-format="₹#,##0">₹75</td></tr>
-            <tr><td>Coffee</td><td>Drinks</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td data-input="">Cold coffee</td><td data-input="" data-format="₹#,##0">₹45</td></tr>
-            <tr><td>Green tea</td><td>Drinks</td><td data-input="25" data-format="₹#,##0">₹25</td><td></td><td data-input="">Coffee</td><td data-input="" data-format="₹#,##0">₹35</td></tr>
-            <tr><td>Samosa</td><td>Snacks</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td data-input="">Coconut ladoo</td><td data-input="" data-format="₹#,##0">₹30</td></tr>
-            <tr><td>Chocolate cake</td><td>Sweets</td><td data-input="75" data-format="₹#,##0">₹75</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Coconut ladoo</td><td>Sweets</td><td data-input="30" data-format="₹#,##0">₹30</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Black van</td><td>Indoor</td><td data-input="20" data-format="₹#,##0">₹20</td><td></td><td></td><td></td></tr>
+            <tr><td>Wax crayon</td><td>Indoor</td><td data-input="45" data-format="₹#,##0">₹45</td><td></td><td data-input="=SORT(FILTER(CHOOSECOLS(A2:C8,1,3),ISNUMBER(SEARCH(E1,A2:A8)),&quot;Nothing found&quot;),2,-1)">#VALUE!</td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Crayon</td><td>Indoor</td><td data-input="35" data-format="₹#,##0">₹35</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Green van</td><td>Indoor</td><td data-input="25" data-format="₹#,##0">₹25</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Shovel</td><td>Outdoor</td><td data-input="15" data-format="₹#,##0">₹15</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Brown bear</td><td>Travel</td><td data-input="75" data-format="₹#,##0">₹75</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Yellow lorry</td><td>Travel</td><td data-input="30" data-format="₹#,##0">₹30</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             <tr><td></td><td></td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Search for tea","set":{"E1":"tea"},"select":"E3","note":"SEARCH finds the letters anywhere, and ISNUMBER turns the answer into TRUE or FALSE."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Search for vans","set":{"E1":"van"},"select":"E3","note":"SEARCH finds the letters anywhere, and ISNUMBER turns the answer into TRUE or FALSE."}]}</script>
             </figure>
         </section>
 
@@ -372,13 +372,13 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Item</th><th>Income</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Mumbai</td><td>Coffee</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Pune</td><td>Tea</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Crayon</td><td data-input="770" data-format="₹#,##0">₹770</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Pune</td><td>Van</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"E2","answer":"=FILTER(A2:C8,C2:C8>=700)","area":"E2:G5","tests":[{"C2":"100"},{"C5":"701"}],"hints":["The list is A2:C8. The test looks at C2:C8.","“From 700 on” is >=700."],"miss":"Show all three columns of the orders from ₹700 on."}}</script>
@@ -388,12 +388,12 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>Item</th><th>Income</th><td></td><th>Item</th><th>Income</th></tr>
-            <tr><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Coffee</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Samosa</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Juice</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td></td><td></td></tr>
-            <tr><td>Ladoo</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Crayon</td><td data-input="1050" data-format="₹#,##0">₹1,050</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Shovel</td><td data-input="900" data-format="₹#,##0">₹900</td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Kazoo</td><td data-input="640" data-format="₹#,##0">₹640</td><td></td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="1260" data-format="₹#,##0">₹1,260</td><td></td><td></td><td></td></tr>
+            <tr><td>Lorry</td><td data-input="310" data-format="₹#,##0">₹310</td><td></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"D2","answer":"=TAKE(SORT(A2:B7,2,-1),3)","area":"D2:E4","tests":[{"B7":"5000"}],"hints":["First sort the list by its second column, from large to small.","TAKE(list,3) keeps the first three rows."]}}</script>
@@ -419,13 +419,13 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Item</th><th>Income</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="520" data-format="₹#,##0">₹520</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Pune</td><td>Tea</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="520" data-format="₹#,##0">₹520</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Pune</td><td>Van</td><td data-input="390" data-format="₹#,##0">₹390</td><td></td><td></td><td></td><td data-format="₹#,##0"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"E2","answer":"=FILTER(A2:C8,(A2:A8=\"Delhi\")*(C2:C8>600),\"None\")","area":"E2:G4","tests":[{"C3":"10"},{"A6":"Delhi","C6":"999"}],"hints":["Multiply two tests, each in its own brackets."],"miss":"Show the orders from Delhi with more than ₹600."}}</script>

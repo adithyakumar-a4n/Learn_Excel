@@ -90,7 +90,7 @@ After each part, a checkpoint mixes the topics. The projects then join what you 
 | **Start button** | Opens lesson 0. Later, it opens your next lesson |
 | **New quote** | Shows another quote. You also get a new one on every visit |
 | **Lessons** | Choose a goal, tick finished lessons, and save or load your progress |
-| **Playground** | A free sheet with four sets of data: a tea shop, class marks, monthly expenses, and an empty sheet. Click an example formula to put it into the sheet |
+| **Playground** | A free sheet with four sets of data: a toy shop, class marks, monthly expenses, and an empty sheet. Click an example formula to put it into the sheet |
 | **Search bar** | Finds lessons, functions, business terms and projects, on every page. Press **Alt + Q** to use it, as in Excel. Choose with the arrow keys and press Enter |
 | **Sun and moon switch** | Turns dark mode on and off, on every page |
 

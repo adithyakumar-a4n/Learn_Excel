@@ -13,16 +13,16 @@ tools: copy
 start: C2
 format: C2:C5 ₹ ; G2:G5 ₹
 task: C2:C5 | =XLOOKUP(B2,$F$2:$F$5,$G$2:$G$5)
-test: B2=Cake
+test: B2=Bear
 test: G4=18
 hint: The item is the key. It stands in both tables.
 hint: `XLOOKUP`, or `VLOOKUP` with `FALSE`. Lock the ranges.
 --- Orders
 Order | Item | Price | | Code | Item | Price
-1 | Samosa | | | P10 | Tea | 20
-2 | Tea | | | P20 | Coffee | 35
-3 | Cake | | | P30 | Samosa | 15
-4 | Tea | | | P40 | Cake | 60
+1 | Shovel | | | P10 | Van | 20
+2 | Van | | | P20 | Crayon | 35
+3 | Bear | | | P30 | Shovel | 15
+4 | Van | | | P40 | Bear | 60
 ~~~
 
 ? Explain it
@@ -53,18 +53,18 @@ tools: copy
 start: C2
 format: C2:C3 ₹ ; G2:G7 ₹
 task: C2:C3 | =XLOOKUP(1,($E$2:$E$7=A2)*($F$2:$F$7=B2),$G$2:$G$7)
-test: B2=Coffee
+test: B2=Crayon
 test: G5=31
 hint: The city alone is not enough, and the item alone is not enough.
 hint: Multiply two tests and look for 1. `SUMIFS` works too, because each pair appears once.
 --- Prices
 City | Item | Price | | City | Item | Price
-Delhi | Tea | | | Hyderabad | Tea | 20
-Pune | Coffee | | | Hyderabad | Coffee | 35
- | | | | Delhi | Tea | 22
- | | | | Delhi | Coffee | 38
- | | | | Pune | Tea | 21
- | | | | Pune | Coffee | 36
+Delhi | Van | | | Hyderabad | Van | 20
+Pune | Crayon | | | Hyderabad | Crayon | 35
+ | | | | Delhi | Van | 22
+ | | | | Delhi | Crayon | 38
+ | | | | Pune | Van | 21
+ | | | | Pune | Crayon | 36
 ~~~
 
 ? Explain it
@@ -75,19 +75,19 @@ tools: copy
 start: F2
 format: A2:A8 date ; C2:C8 ₹ ; F2:F3 ₹
 task: F2:F3 | =XLOOKUP(E2,$B$2:$B$8,$C$2:$C$8,,0,-1)
-test: B8=Coffee
+test: B8=Crayon
 test: C7=39
 hint: The list is sorted by date, so the last row of an item is the newest one.
 hint: `XLOOKUP` can search from the last row to the first: -1 as the sixth part.
 --- Prices
 Date | Item | Price | | Item | Price now
-2026-01-01 | Tea | 18 | | Tea |
-2026-01-01 | Coffee | 32 | | Coffee |
-2026-02-15 | Tea | 19 | |
-2026-03-01 | Coffee | 35 | |
-2026-04-10 | Tea | 20 | |
-2026-05-05 | Coffee | 36 | |
-2026-06-01 | Tea | 22 | |
+2026-01-01 | Van | 18 | | Van |
+2026-01-01 | Crayon | 32 | | Crayon |
+2026-02-15 | Van | 19 | |
+2026-03-01 | Crayon | 35 | |
+2026-04-10 | Van | 20 | |
+2026-05-05 | Crayon | 36 | |
+2026-06-01 | Van | 22 | |
 ~~~
 
 ? Explain it
@@ -121,17 +121,17 @@ tools: copy
 start: B2
 format: B2:B4 ₹ ; E2:E6 ₹
 task: B2:B4 | =VLOOKUP(A2,$D$2:$E$6,2,FALSE)
-test: A2=Dosa
+test: A2=Disc
 test: E6=16
 hint: The formula has only three parts. What does `VLOOKUP` do when the fourth one is missing?
 hint: Add `FALSE` for an exact match.
 --- Orders
 Item | Price | | Item | Price
-Coffee | =VLOOKUP(A2,$D$2:$E$6,2) | | Tea | 20
-Samosa | =VLOOKUP(A3,$D$2:$E$6,2) | | Coffee | 35
-Cake | =VLOOKUP(A4,$D$2:$E$6,2) | | Dosa | 60
- | | | Cake | 65
- | | | Samosa | 15
+Crayon | =VLOOKUP(A2,$D$2:$E$6,2) | | Van | 20
+Shovel | =VLOOKUP(A3,$D$2:$E$6,2) | | Crayon | 35
+Bear | =VLOOKUP(A4,$D$2:$E$6,2) | | Disc | 60
+ | | | Bear | 65
+ | | | Shovel | 15
 ~~~
 
 There is a mistake in the existing formulas. Repair all three.
@@ -229,14 +229,14 @@ hint: What is the total income, and how many pieces are that?
 hint: `SUMPRODUCT` multiplies row by row and adds. Divide by the sum of the pieces.
 --- Sales
 Item | Price | Pieces | | Average price for one piece
-Tea | 20 | 500 | |
-Coffee | 35 | 180 | |
-Cake | 60 | 40 | |
-Sandwich | 80 | 20 | |
+Van | 20 | 500 | |
+Crayon | 35 | 180 | |
+Bear | 60 | 40 | |
+Swing | 80 | 20 | |
 ~~~
 
 ? Explain it
-= “This is a weighted average. A simple `AVERAGE` treats all four prices the same, although we sold 500 teas and only 20 sandwiches.”
+= “This is a weighted average. A simple `AVERAGE` treats all four prices the same, although we sold 500 vans and only 20 swings.”
 
 ~~~xl Task 11: The three best days together
 tools: none
@@ -351,10 +351,10 @@ Employee | Department | Salary | Rank
 E01 | Sales | 52000 |
 E02 | Office | 61000 |
 E03 | Sales | 58000 |
-E04 | Kitchen | 34000 |
+E04 | Marketing | 34000 |
 E05 | Office | 49000 |
 E06 | Sales | 41000 |
-E07 | Kitchen | 39000 |
+E07 | Marketing | 39000 |
 ~~~
 
 ? Explain it
@@ -411,18 +411,18 @@ start: D2
 format: C2:C7 ₹ ; D2:D7 %
 task: D2:D7 | =C2/SUMIFS($C$2:$C$7,$B$2:$B$7,B2)
 test: C3=9000
-test: B7=Drinks
+test: B7=Indoor
 miss: Divide by the total of the same category, not by the total of everything.
-hint: The total is different for drinks and for snacks.
+hint: The total is different for indoor toys and for outdoor toys.
 hint: `SUMIFS` adds the income of the same category.
 --- Items
 Item | Category | Income | Share of category
-Tea | Drinks | 6000 |
-Coffee | Drinks | 3000 |
-Juice | Drinks | 1000 |
-Samosa | Snacks | 2500 |
-Sandwich | Snacks | 1500 |
-Dosa | Snacks | 1000 |
+Van | Indoor | 6000 |
+Crayon | Indoor | 3000 |
+Kazoo | Indoor | 1000 |
+Shovel | Outdoor | 2500 |
+Swing | Outdoor | 1500 |
+Disc | Outdoor | 1000 |
 ~~~
 
 ? Explain it
@@ -435,15 +435,15 @@ tools: copy
 start: B2
 task: B2:B5 | =TEXTBEFORE(TEXTAFTER(A2,"@"),".")
 test: A2=info@north-mills.example
-test: A5=a.b.c@sugar.example
+test: A5=a.b.c@paper.example
 hint: The name stands between two signs.
 hint: `TEXTAFTER` with `"@"`, then `TEXTBEFORE` with `"."`.
 --- Suppliers
 E-mail | Company
-orders@milkfarm.example |
-sales@tea-garden.example |
+orders@paperfarm.example |
+sales@toy-garden.example |
 hello@cupsandmore.example |
-first.contact@bakery.example |
+first.contact@bookshop.example |
 ~~~
 
 ? Explain it
@@ -460,9 +460,9 @@ hint: Remove `" kg"` with `SUBSTITUTE`, turn the rest into numbers with `VALUE`,
 --- Stock
 Item | Weight | | Total in kg
 Flour | 12 kg | |
-Sugar | 8 kg | |
-Rice | 25 kg | |
-Tea | 4 kg | |
+Slate | 8 kg | |
+Rope | 25 kg | |
+Van | 4 kg | |
 Salt | 2 kg | |
 ~~~
 

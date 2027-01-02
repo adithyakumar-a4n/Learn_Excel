@@ -95,15 +95,15 @@
             <div class="query-table">
             <table><thead><tr><th><small>ABC</small> Order</th><th><small>Date</small> Date<small class="bad"> 1 empty</small></th><th><small>ABC</small> Item<small class="bad"> 1 empty</small></th><th><small>123</small> Quantity</th></tr></thead>
             <tbody>
-            <tr><td>D201</td><td>2026-01-12</td><td>Tea</td><td class="number">14</td></tr>
-            <tr><td>D203</td><td>2026-01-18</td><td>TEA</td><td class="number">9</td></tr>
-            <tr><td>D203</td><td>2026-01-18</td><td>tea</td><td class="number">9</td></tr>
-            <tr><td>M205</td><td>2026-02-10</td><td>␣Coffee␣</td><td class="number">6</td></tr>
+            <tr><td>D201</td><td>2026-01-12</td><td>Van</td><td class="number">14</td></tr>
+            <tr><td>D203</td><td>2026-01-18</td><td>VAN</td><td class="number">9</td></tr>
+            <tr><td>D203</td><td>2026-01-18</td><td>van</td><td class="number">9</td></tr>
+            <tr><td>M205</td><td>2026-02-10</td><td>␣Crayon␣</td><td class="number">6</td></tr>
             <tr><td>Total</td><td><i>null</i></td><td><i>null</i></td><td class="number">16040</td></tr>
             </tbody></table>
             <p class="label">5 rows, 4 columns.</p>
             </div>
-            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"text"},{"name":"Date","type":"date"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["D201",46034,"Tea",14],["D203",46040,"TEA",9],["D203",46040,"tea",9],["M205",46063," Coffee ",6],["Total",null,null,16040]]},"others":{},"steps":[],"add":"type trim proper distinct filter remove fill","task":{"steps":[["filter","Date","\u003c>",""],["trim","Item"],["proper","Item"],["distinct"]],"done":"Clean the spelling first. Then rows that are the same are found.","hints":["The total has no date. Filter the rows: Date is not empty.","Trim and Proper Case make all names equal. Remove the duplicates after that."]}}</script>
+            <script type="application/json">{"source":{"columns":[{"name":"Order","type":"text"},{"name":"Date","type":"date"},{"name":"Item","type":"text"},{"name":"Quantity","type":"number"}],"rows":[["D201",46034,"Van",14],["D203",46040,"VAN",9],["D203",46040,"van",9],["M205",46063," Crayon ",6],["Total",null,null,16040]]},"others":{},"steps":[],"add":"type trim proper distinct filter remove fill","task":{"steps":[["filter","Date","\u003c>",""],["trim","Item"],["proper","Item"],["distinct"]],"done":"Clean the spelling first. Then rows that are the same are found.","hints":["The total has no date. Filter the rows: Date is not empty.","Trim and Proper Case make all names equal. Remove the duplicates after that."]}}</script>
             </figure>
         </section>
 

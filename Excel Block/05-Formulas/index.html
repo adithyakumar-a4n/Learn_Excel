@@ -158,7 +158,7 @@
             <table data-name="Order">
             <tr><th>What</th><th>Value</th></tr>
             <tr><td>Price</td><td data-input="20" data-format="₹#,##0">₹20</td></tr>
-            <tr><td>Cups</td><td>5</td></tr>
+            <tr><td>Sets</td><td>5</td></tr>
             <tr><td>To pay</td><td data-input="=B2*B3" data-format="₹#,##0">₹100</td></tr>
             </table>
             </div>
@@ -204,12 +204,12 @@
             <div class="scroll">
             <table data-name="Order">
             <tr><th>What</th><th>Result</th></tr>
-            <tr><td>Tea and coffee for two people</td><td data-input="=20+35*2">90</td></tr>
+            <tr><td>A van and a crayon for two children</td><td data-input="=20+35*2">90</td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Add brackets","set":{"B2":"=(20+35)*2"},"select":"B2","note":"Now the addition comes first: 55 × 2."}]}</script>
             </figure>
-            <p>Two people order a tea for 20 and a coffee for 35 each. Without brackets, only the coffee counts twice. When you are not sure, add brackets. They also help the next reader.</p>
+            <p>Two children get a van for 20 and a crayon for 35 each. Without brackets, only the crayon counts twice. When you are not sure, add brackets. They also help the next reader.</p>
             <div class="choice">
             <p>What is the result of <code>=10-4/2</code>?</p>
             <ul>
@@ -244,11 +244,11 @@
             <figcaption>Make a sentence</figcaption>
             <div class="scroll">
             <table data-name="Orders">
-            <tr><th>Order</th><th>Cups</th><th>Message</th></tr>
-            <tr><td>17</td><td>5</td><td data-input="=&quot;Order &quot;&amp;A2&amp;&quot;: &quot;&amp;B2&amp;&quot; cups&quot;">Order 17: 5 cups</td></tr>
+            <tr><th>Order</th><th>Sets</th><th>Message</th></tr>
+            <tr><td>17</td><td>5</td><td data-input="=&quot;Order &quot;&amp;A2&amp;&quot;: &quot;&amp;B2&amp;&quot; sets&quot;">Order 17: 5 sets</td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Forget the spaces","set":{"C2":"=\"Order \"&A2&\":\"&B2&\"cups\""},"select":"C2","note":"Excel joins exactly what you write. The space belongs inside the quotation marks."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Forget the spaces","set":{"C2":"=\"Order \"&A2&\":\"&B2&\"sets\""},"select":"C2","note":"Excel joins exactly what you write. The space belongs inside the quotation marks."}]}</script>
             </figure>
         </section>
 
@@ -261,7 +261,7 @@
             <table data-name="Order">
             <tr><th>What</th><th>Value</th></tr>
             <tr><td>Price</td><td>20</td></tr>
-            <tr><td>Cups</td><td>5</td></tr>
+            <tr><td>Sets</td><td>5</td></tr>
             <tr><td>Result</td><td data-input="=B2*B3">100</td></tr>
             </table>
             </div>
@@ -322,11 +322,11 @@
             <figure class="xl xl-task" data-tools="copy steps" data-start="C2">
             <figcaption>Task 3: Price with tax</figcaption>
             <div class="scroll">
-            <table data-name="Menu">
+            <table data-name="Prices">
             <tr><th>Item</th><th>Price</th><th>With 5% tax</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0.00"></td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td data-format="₹#,##0.00"></td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td data-format="₹#,##0.00"></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"C2:C4","answer":"=B2+B2*5%","tests":[{"B2":"200"},{"B4":"0"}],"hints":["The new price is the price plus 5% of the price.","You can write B2+B2*5% or B2*105%."]}}</script>
@@ -336,12 +336,12 @@
             <div class="scroll">
             <table data-name="Labels">
             <tr><th>Item</th><th>City</th><th>Label</th></tr>
-            <tr><td>Tea</td><td>Delhi</td><td></td></tr>
-            <tr><td>Coffee</td><td>Mumbai</td><td></td></tr>
-            <tr><td>Cake</td><td>Hyderabad</td><td></td></tr>
+            <tr><td>Van</td><td>Delhi</td><td></td></tr>
+            <tr><td>Crayon</td><td>Mumbai</td><td></td></tr>
+            <tr><td>Bear</td><td>Hyderabad</td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"C2:C4","answer":"=A2&\" (\"&B2&\")\"","tests":[{"A2":"Dosa"},{"B3":"Pune"}],"hints":["Join five parts: the item, a space with a bracket, the city, and the closing bracket.","The parts in quotation marks are \" (\" and \")\"."],"miss":"Tea in Delhi should become Tea (Delhi), with one space."}}</script>
+            <script type="application/json">{"task":{"target":"C2:C4","answer":"=A2&\" (\"&B2&\")\"","tests":[{"A2":"Disc"},{"B3":"Pune"}],"hints":["Join five parts: the item, a space with a bracket, the city, and the closing bracket.","The parts in quotation marks are \" (\" and \")\"."],"miss":"Vans in Delhi should become Van (Delhi), with one space."}}</script>
             </figure>
         </section>
 
@@ -350,11 +350,11 @@
             <div class="workbook">
             <p class="files"><a href="formulas-starter.xlsx" download>Download the starter workbook</a> <a href="formulas-solution.xlsx" download>Download the solution</a></p>
             <ol>
-            <li>Add the food, drinks and sweets of each table.</li>
+            <li>Add the repair, parts and delivery of each order.</li>
             <li>Calculate the tax: 5% of the sum.</li>
-            <li>Calculate what each table has to pay.</li>
+            <li>Calculate what each customer has to pay.</li>
             <li>Test in column H if it is more than 1000. The result is <code>TRUE</code> or <code>FALSE</code>.</li>
-            <li>Write a message in column I, such as <code>Table 1 pays 682.5</code>.</li>
+            <li>Write a message in column I, such as <code>Order 1 costs 682.5</code>.</li>
             <li>Select <code>G2</code>, press <kbd>F2</kbd> and see which cells have a colour.</li>
             </ol>
             <p>Your values should be:</p>
@@ -367,7 +367,7 @@
             <tr><td><code>G2</code></td><td>₹682.50</td></tr>
             <tr><td><code>G6</code></td><td>₹1,144.50</td></tr>
             <tr><td><code>H4</code></td><td>TRUE</td></tr>
-            <tr><td><code>I2</code></td><td>Table 1 pays 682.5</td></tr>
+            <tr><td><code>I2</code></td><td>Order 1 costs 682.5</td></tr>
             </tbody>
             </table>
             </div>

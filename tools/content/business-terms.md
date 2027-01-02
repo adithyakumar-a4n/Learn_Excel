@@ -14,9 +14,9 @@ Ask four questions about each rate:
 | Term | What it means | Calculation or example |
 | Count | How many there are | 16 returned orders |
 | Amount | How much money it is | ₹4,800 of returned orders |
-| Share | A part of a whole, usually in percent | snacks ÷ all sales |
+| Share | A part of a whole, usually in percent | outdoor toys ÷ all sales |
 | Rate | How often something happens, compared with how often it could happen | returned orders ÷ all orders |
-| Ratio | One number compared with another. It doesn't have to be a part of it | 3 guests for each table |
+| Ratio | One number compared with another. It doesn't have to be a part of it | 3 visitors for each order |
 | Growth rate | The change compared with the start | (new − old) ÷ old |
 | Percentage point | The plain difference between two percentages | from 10% to 12% = 2 percentage points |
 | Index | Every value compared with a start value of 100 | value ÷ first value × 100 |
@@ -25,16 +25,16 @@ Ask four questions about each rate:
 tools: steps
 start: D3
 format: D2:D4 %1
-try: More tea is sold | B2=800 ; C2=40 | select D2 | Twice as many cups of tea come back, but the rate stays the same.
+try: More vans are sold | B2=800 ; C2=40 | select D2 | Twice as many vans come back, but the rate stays the same.
 try: Only 4 orders | B3=4 ; C3=1 | select D3 | One order out of four is 25%. With so few orders, a rate says almost nothing.
 --- Returns
 Item | Orders | Returned | Return rate
-Tea | 400 | 20 | =C2/B2
-Sandwich | 75 | 16 | =C3/B3
-Cake | 150 | 6 | =C4/B4
+Van | 400 | 20 | =C2/B2
+Swing | 75 | 16 | =C3/B3
+Bear | 150 | 6 | =C4/B4
 ~~~
 
-Tea has the **most returns**: 20 orders. Sandwiches have the **highest return rate**: 21.3%. Both sentences are true, but they answer different questions.
+The van has the **most returns**: 20 orders. Swings have the **highest return rate**: 21.3%. Both sentences are true, but they answer different questions.
 
 ~~~choice The return rate rises from 4% to 6%. Which sentence is right?
 - It rose by 2% :: That would be from 4% to 4.08%.
@@ -46,12 +46,12 @@ Tea has the **most returns**: 20 orders. Sandwiches have the **highest return ra
 
 | Term | What it means | Calculation or example |
 | Revenue | The money earned by selling, before any cost. This course calls it **income**. Tax that you only pass on, such as GST, is not part of it | price × quantity |
-| Units sold | The number of pieces, not the money | 1,200 cups of tea |
+| Units sold | The number of pieces, not the money | 1,200 vans |
 | Orders | The number of purchases. One order can hold many pieces | 600 orders |
 | Gross sales | All sales before anything is taken off | |
 | Net sales | What is left of the gross sales | gross sales − returns − discounts |
 | Average order value (AOV) | What one order brings | revenue ÷ orders |
-| Cost of goods sold (COGS) | What the sold goods cost you | ingredients of the sold cakes |
+| Cost of goods sold (COGS) | What the sold goods cost you | materials of the sold toys |
 | Gross profit | What is left after the goods | revenue − cost of goods sold |
 | Operating expenses | Costs of running the business | rent, wages, advertising |
 | Operating profit | What the business itself earns | gross profit − operating expenses |
@@ -72,7 +72,7 @@ start: B4
 format: B2:B4 ₹ ; B5:B6 %1
 try: The markup is 100% | B3=50 | select B5 | You doubled the cost, but the margin is only 50%.
 try: Sold below cost | B3=120 | select B4 | Now both are negative.
---- Cake
+--- Bear
 Measure | Value
 Price | 100
 Cost | 60
@@ -188,7 +188,7 @@ Together | =B7+B8
 **Easily mixed up**
 
 - **Return, refund and cancellation:** a cancelled order was never delivered. A returned order was delivered and came back. A refund is about the money, and can happen with both.
-- **Return rate by orders or by pieces:** somebody orders ten cakes and gives one back. That is one returned order out of one, but only one piece out of ten.
+- **Return rate by orders or by pieces:** somebody orders ten bears and gives one back. That is one returned order out of one, but only one piece out of ten.
 - **Stock turnover and employee turnover:** the first one counts how often goods are sold, the second one how many people leave.
 
 ## Accounting and cash
@@ -208,7 +208,7 @@ Together | =B7+B8
 | Working capital | The money for daily business | assets of the next 12 months − debts of the next 12 months |
 | Current ratio | Can the bills of the next 12 months be paid? | the same two numbers, divided |
 | Fixed cost | Stays the same when you sell more | rent |
-| Variable cost | Grows with each piece | milk |
+| Variable cost | Grows with each piece | wrapping paper |
 | Contribution | What one piece pays towards the fixed costs | price − variable cost |
 | Break-even point | The quantity where the profit is 0 | fixed costs ÷ contribution |
 | CapEx | Money for things that last for years | a new oven |
@@ -225,7 +225,7 @@ Together | =B7+B8
 ## Projects and service
 
 | Term | What it means | Calculation or example |
-| Milestone | An important point in the plan | the kitchen is finished |
+| Milestone | An important point in the plan | the workshop is finished |
 | Baseline | The first agreed plan, kept to compare with | |
 | Effort | The working time | 2 people × 3 days = 6 days of work |
 | Duration | The time from start to end | 3 days |
@@ -276,8 +276,8 @@ These words cause the most misunderstandings at work. Say the longer name.
 ## How to write it in a report
 
 | Not so clear | Clear |
-| Sandwiches are returned most often | Sandwiches have the highest return rate: 16 of 75 orders (21.3%) |
-| Tea is our best item | Tea sells the most pieces: 1,200 cups in 2026 |
+| Swings are returned most often | Swings have the highest return rate: 16 of 75 orders (21.3%) |
+| The van is our best item | The van sells the most pieces: 1,200 in 2026 |
 | Delivery loses the most people | Delivery has the highest attrition rate in 2026 |
 | Sales are up 20% | Revenue in 2026 is 20% higher than in 2025 |
 | The rate fell by 2% | The rate fell by 2 percentage points, from 10% to 8% |

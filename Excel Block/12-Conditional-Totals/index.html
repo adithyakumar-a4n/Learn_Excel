@@ -156,14 +156,14 @@
             <div class="scroll">
             <table data-name="Sales">
             <tr><th>City</th><th>Item</th><th>Sold</th><th>Income</th><td></td><th>City</th><th>Income</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td>40</td><td data-input="=C2*20" data-format="₹#,##0">₹800</td><td></td><td>Hyderabad</td><td data-input="=SUMIF($A$2:$A$9,F2,$D$2:$D$9)" data-format="₹#,##0">₹1,700</td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td>25</td><td data-input="=C3*35" data-format="₹#,##0">₹875</td><td></td><td>Delhi</td><td data-input="=SUMIF($A$2:$A$9,F3,$D$2:$D$9)" data-format="₹#,##0">₹2,335</td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td>12</td><td data-input="=C4*60" data-format="₹#,##0">₹720</td><td></td><td>Mumbai</td><td data-input="=SUMIF($A$2:$A$9,F4,$D$2:$D$9)" data-format="₹#,##0">₹1,490</td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td>31</td><td data-input="=C5*20" data-format="₹#,##0">₹620</td><td></td><td></td><td></td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td>9</td><td data-input="=C6*60" data-format="₹#,##0">₹540</td><td></td><td></td><td></td></tr>
-            <tr><td>Mumbai</td><td>Coffee</td><td>22</td><td data-input="=C7*35" data-format="₹#,##0">₹770</td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td>14</td><td data-input="=C8*60" data-format="₹#,##0">₹840</td><td></td><td></td><td></td></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td>18</td><td data-input="=C9*20" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td>40</td><td data-input="=C2*20" data-format="₹#,##0">₹800</td><td></td><td>Hyderabad</td><td data-input="=SUMIF($A$2:$A$9,F2,$D$2:$D$9)" data-format="₹#,##0">₹1,700</td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td>25</td><td data-input="=C3*35" data-format="₹#,##0">₹875</td><td></td><td>Delhi</td><td data-input="=SUMIF($A$2:$A$9,F3,$D$2:$D$9)" data-format="₹#,##0">₹2,335</td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td>12</td><td data-input="=C4*60" data-format="₹#,##0">₹720</td><td></td><td>Mumbai</td><td data-input="=SUMIF($A$2:$A$9,F4,$D$2:$D$9)" data-format="₹#,##0">₹1,490</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td>31</td><td data-input="=C5*20" data-format="₹#,##0">₹620</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td>9</td><td data-input="=C6*60" data-format="₹#,##0">₹540</td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td>Crayon</td><td>22</td><td data-input="=C7*35" data-format="₹#,##0">₹770</td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td>14</td><td data-input="=C8*60" data-format="₹#,##0">₹840</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td>18</td><td data-input="=C9*20" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"A new sale in Delhi","set":{"C9":"20","A9":"Delhi"},"select":"G3","note":"Row 9 belongs to Delhi now. Both cities changed."}]}</script>
@@ -187,21 +187,21 @@
             <h2 id="several-conditions">Several conditions</h2>
             <p>The functions with an <strong>S</strong> accept many conditions. All of them must be true.</p>
             <figure class="xl" data-tools="steps" data-start="G4">
-            <figcaption>Tea in Delhi</figcaption>
+            <figcaption>Vans in Delhi</figcaption>
             <div class="scroll">
             <table data-name="Sales" data-rows="9" data-cols="7">
             <tr><th>City</th><th>Item</th><th>Sold</th><th>Income</th><td></td><th>Question</th><th>Answer</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td>40</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td>Item</td><td>Tea</td></tr>
-            <tr><td>Delhi</td><td>Coffee</td><td>25</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td>City</td><td>Delhi</td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td>12</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td>Income</td><td data-input="=SUMIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹980</td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td>31</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td>Rows</td><td data-input="=COUNTIFS(A2:A9,G3,B2:B9,G2)">2</td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td>9</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td>Average</td><td data-input="=IFERROR(AVERAGEIFS(D2:D9,A2:A9,G3,B2:B9,G2),0)" data-format="₹#,##0">₹490</td></tr>
-            <tr><td>Mumbai</td><td>Tea</td><td>22</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td>Largest</td><td data-input="=MAXIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹620</td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td>14</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td>Smallest</td><td data-input="=MINIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹360</td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td>18</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td>40</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td>Item</td><td>Van</td></tr>
+            <tr><td>Delhi</td><td>Crayon</td><td>25</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td>City</td><td>Delhi</td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td>12</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><td>Income</td><td data-input="=SUMIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹980</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td>31</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td>Rows</td><td data-input="=COUNTIFS(A2:A9,G3,B2:B9,G2)">2</td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td>9</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td>Average</td><td data-input="=IFERROR(AVERAGEIFS(D2:D9,A2:A9,G3,B2:B9,G2),0)" data-format="₹#,##0">₹490</td></tr>
+            <tr><td>Mumbai</td><td>Van</td><td>22</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td>Largest</td><td data-input="=MAXIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹620</td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td>14</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td>Smallest</td><td data-input="=MINIFS(D2:D9,A2:A9,G3,B2:B9,G2)" data-format="₹#,##0">₹360</td></tr>
+            <tr><td>Delhi</td><td>Van</td><td>18</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"actions":[{"label":"Look for cake","set":{"G2":"Cake"},"select":"G4","note":"Only the condition changed. The formula reads it from G2."}]}</script>
+            <script type="application/json">{"actions":[{"label":"Look for the bear","set":{"G2":"Bear"},"select":"G4","note":"Only the condition changed. The formula reads it from G2."}]}</script>
             </figure>
             <p>Watch the order: in <code>SUMIFS</code>, the numbers to add come <strong>first</strong>. In <code>SUMIF</code>, they come last. Many people always use <code>SUMIFS</code>, also for one condition.</p>
             <div class="choice">
@@ -222,13 +222,13 @@
             <div class="scroll">
             <table data-name="Sales" data-rows="8" data-cols="5">
             <tr><th>Date</th><th>Item</th><th>Income</th><th>Question</th><th>Answer</th></tr>
-            <tr><td data-input="2026-01-12" data-format="d mmm yyyy">12 Jan 2026</td><td>Black tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td>Sum of all from 600 on</td><td data-input="=SUMIF(C2:C8,&quot;&gt;=600&quot;)" data-format="₹#,##0">₹3,765</td></tr>
-            <tr><td data-input="2026-01-28" data-format="d mmm yyyy">28 Jan 2026</td><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td>Rows above the limit in E7</td><td data-input="=COUNTIF(C2:C8,&quot;&gt;&quot;&amp;E7)">5</td></tr>
-            <tr><td data-input="2026-02-05" data-format="d mmm yyyy">5 Feb 2026</td><td>Green tea</td><td data-input="620" data-format="₹#,##0">₹620</td><td>Income in February</td><td data-input="=SUMIFS(C2:C8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A2:A8,&quot;&lt;&quot;&amp;DATE(2026,3,1))" data-format="₹#,##0">₹1,930</td></tr>
-            <tr><td data-input="2026-02-19" data-format="d mmm yyyy">19 Feb 2026</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td>Everything that ends with tea</td><td data-input="=SUMIF(B2:B8,&quot;*tea&quot;,C2:C8)" data-format="₹#,##0">₹1,880</td></tr>
-            <tr><td data-input="2026-02-26" data-format="d mmm yyyy">26 Feb 2026</td><td>Coffee</td><td data-input="770" data-format="₹#,##0">₹770</td><td>Rows that are not coffee</td><td data-input="=COUNTIF(B2:B8,&quot;&lt;&gt;Coffee&quot;)">5</td></tr>
-            <tr><td data-input="2026-03-03" data-format="d mmm yyyy">3 Mar 2026</td><td>Ice tea</td><td data-input="460" data-format="₹#,##0">₹460</td><td>Limit</td><td>600</td></tr>
-            <tr><td data-input="2026-03-14" data-format="d mmm yyyy">14 Mar 2026</td><td>Juice</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td></tr>
+            <tr><td data-input="2026-01-12" data-format="d mmm yyyy">12 Jan 2026</td><td>Black van</td><td data-input="800" data-format="₹#,##0">₹800</td><td>Sum of all from 600 on</td><td data-input="=SUMIF(C2:C8,&quot;&gt;=600&quot;)" data-format="₹#,##0">₹3,765</td></tr>
+            <tr><td data-input="2026-01-28" data-format="d mmm yyyy">28 Jan 2026</td><td>Crayon</td><td data-input="875" data-format="₹#,##0">₹875</td><td>Rows above the limit in E7</td><td data-input="=COUNTIF(C2:C8,&quot;&gt;&quot;&amp;E7)">5</td></tr>
+            <tr><td data-input="2026-02-05" data-format="d mmm yyyy">5 Feb 2026</td><td>Green van</td><td data-input="620" data-format="₹#,##0">₹620</td><td>Income in February</td><td data-input="=SUMIFS(C2:C8,A2:A8,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A2:A8,&quot;&lt;&quot;&amp;DATE(2026,3,1))" data-format="₹#,##0">₹1,930</td></tr>
+            <tr><td data-input="2026-02-19" data-format="d mmm yyyy">19 Feb 2026</td><td>Bear</td><td data-input="540" data-format="₹#,##0">₹540</td><td>Everything that ends with van</td><td data-input="=SUMIF(B2:B8,&quot;*van&quot;,C2:C8)" data-format="₹#,##0">₹1,880</td></tr>
+            <tr><td data-input="2026-02-26" data-format="d mmm yyyy">26 Feb 2026</td><td>Crayon</td><td data-input="770" data-format="₹#,##0">₹770</td><td>Rows that are not crayons</td><td data-input="=COUNTIF(B2:B8,&quot;&lt;&gt;Crayon&quot;)">5</td></tr>
+            <tr><td data-input="2026-03-03" data-format="d mmm yyyy">3 Mar 2026</td><td>Big van</td><td data-input="460" data-format="₹#,##0">₹460</td><td>Limit</td><td>600</td></tr>
+            <tr><td data-input="2026-03-14" data-format="d mmm yyyy">14 Mar 2026</td><td>Kazoo</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"actions":[{"label":"Another limit","set":{"E7":"700"},"select":"E3","note":"The sign stays in quotation marks, and & joins it with the cell."}]}</script>
@@ -242,8 +242,8 @@
             <tr><td><code>&quot;Delhi&quot;</code></td><td>Exactly Delhi. Capital letters make no difference</td></tr>
             <tr><td><code>&quot;&gt;=600&quot;</code></td><td>600 and more</td></tr>
             <tr><td><code>&quot;&gt;&quot;&amp;E7</code></td><td>More than the value in E7</td></tr>
-            <tr><td><code>&quot;&lt;&gt;Coffee&quot;</code></td><td>Everything except coffee</td></tr>
-            <tr><td><code>&quot;*tea&quot;</code></td><td>Texts that end with tea</td></tr>
+            <tr><td><code>&quot;&lt;&gt;Crayon&quot;</code></td><td>Everything except crayons</td></tr>
+            <tr><td><code>&quot;*van&quot;</code></td><td>Texts that end with van</td></tr>
             <tr><td><code>&quot;???&quot;</code></td><td>Texts with exactly three characters</td></tr>
             <tr><td><code>&quot;&quot;</code></td><td>Empty cells</td></tr>
             </tbody>
@@ -307,15 +307,15 @@
             <figcaption>Task 2: A table with two directions</figcaption>
             <div class="scroll">
             <table data-name="Sales">
-            <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Tea</th><th>Cake</th></tr>
-            <tr><td>Hyderabad</td><td>Tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><th>Hyderabad</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><th>Delhi</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Mumbai</td><td>Cake</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><th>Mumbai</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Hyderabad</td><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Mumbai</td><td>Tea</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Cake</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Delhi</td><td>Tea</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th>City</th><th>Item</th><th>Income</th><td></td><th>City</th><th>Van</th><th>Bear</th></tr>
+            <tr><td>Hyderabad</td><td>Van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><th>Hyderabad</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><th>Delhi</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Mumbai</td><td>Bear</td><td data-input="720" data-format="₹#,##0">₹720</td><td></td><th>Mumbai</th><td data-format="₹#,##0"></td><td data-format="₹#,##0"></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Hyderabad</td><td>Bear</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Mumbai</td><td>Van</td><td data-input="440" data-format="₹#,##0">₹440</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Bear</td><td data-input="840" data-format="₹#,##0">₹840</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Delhi</td><td>Van</td><td data-input="360" data-format="₹#,##0">₹360</td><td></td><td></td><td></td><td></td></tr>
             </table>
             </div>
             <script type="application/json">{"task":{"target":"F2:G4","answer":"=SUMIFS($C$2:$C$9,$A$2:$A$9,$E2,$B$2:$B$9,F$1)","tests":[{"C3":"1"},{"A2":"Delhi"}],"hints":["The numbers come first: C2:C9. Then two pairs: the city with E2, and the item with F1.","The city must stay in column E: $E2. The item must stay in row 1: F$1."]},"copyRight":true}</script>
@@ -336,19 +336,19 @@
             <script type="application/json">{"task":{"target":"D2","answer":"=COUNTIFS(A2:A7,\">=\"&DATE(2026,3,1),A2:A7,\"\u003c\"&DATE(2026,4,1),B2:B7,\">=500\")","tests":[{"A2":"2026-03-20"},{"B5":"500"},{"A6":"2026-03-31"}],"hints":["You need three pairs: the date from 1 March, the date before 1 April, and the amount.","DATE(2026,3,1) is 1 March. Join it with a sign: \">=\"&DATE(2026,3,1)"],"miss":"Count the orders in March 2026 with at least 500 rupees."}}</script>
             </figure>
             <figure class="xl xl-task" data-tools="steps" data-start="D2">
-            <figcaption>Task 4: The share of tea</figcaption>
+            <figcaption>Task 4: The share of vans</figcaption>
             <div class="scroll">
             <table data-name="Sales">
-            <tr><th>Item</th><th>Income</th><td></td><th>Share of all teas</th></tr>
-            <tr><td>Black tea</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td data-format="0.0%"></td></tr>
-            <tr><td>Coffee</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td></tr>
-            <tr><td>Tea with milk</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td></tr>
-            <tr><td>Cake</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td></tr>
-            <tr><td>Ice tea</td><td data-input="460" data-format="₹#,##0">₹460</td><td></td><td></td></tr>
-            <tr><td>Juice</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td></tr>
+            <tr><th>Item</th><th>Income</th><td></td><th>Share of all vans</th></tr>
+            <tr><td>Black van</td><td data-input="800" data-format="₹#,##0">₹800</td><td></td><td data-format="0.0%"></td></tr>
+            <tr><td>Crayon</td><td data-input="875" data-format="₹#,##0">₹875</td><td></td><td></td></tr>
+            <tr><td>Van with lights</td><td data-input="620" data-format="₹#,##0">₹620</td><td></td><td></td></tr>
+            <tr><td>Bear</td><td data-input="540" data-format="₹#,##0">₹540</td><td></td><td></td></tr>
+            <tr><td>Big van</td><td data-input="460" data-format="₹#,##0">₹460</td><td></td><td></td></tr>
+            <tr><td>Kazoo</td><td data-input="700" data-format="₹#,##0">₹700</td><td></td><td></td></tr>
             </table>
             </div>
-            <script type="application/json">{"task":{"target":"D2","answer":"=SUMIF(A2:A7,\"*tea*\",B2:B7)/SUM(B2:B7)","tests":[{"A3":"Lemon tea"},{"B2":"0"}],"hints":["A star on both sides finds the word anywhere: \"*tea*\"","Divide the income with tea by the whole income."],"miss":"Every item with the word tea counts, wherever it stands."}}</script>
+            <script type="application/json">{"task":{"target":"D2","answer":"=SUMIF(A2:A7,\"*van*\",B2:B7)/SUM(B2:B7)","tests":[{"A3":"Metal van"},{"B2":"0"}],"hints":["A star on both sides finds the word anywhere: \"*van*\"","Divide the income with vans by the whole income."],"miss":"Every item with the word van counts, wherever it stands."}}</script>
             </figure>
         </section>
 
@@ -417,14 +417,14 @@
             <div class="scroll">
             <table data-name="Orders">
             <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Question</th><th>Answer</th></tr>
-            <tr><td>Tea</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td>Income of all</td><td data-input="=SUMPRODUCT(B2:B5,C2:C5)" data-format="₹#,##0">₹2,745</td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td>Income of coffee</td><td data-input="=SUMPRODUCT((A2:A5=&quot;Coffee&quot;)*B2:B5*C2:C5)" data-format="₹#,##0">₹1,225</td></tr>
-            <tr><td>Cake</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td></td><td></td></tr>
-            <tr><td>Coffee</td><td data-input="35" data-format="₹#,##0">₹35</td><td>10</td><td></td><td></td></tr>
+            <tr><td>Van</td><td data-input="20" data-format="₹#,##0">₹20</td><td>40</td><td>Income of all</td><td data-input="=SUMPRODUCT(B2:B5,C2:C5)" data-format="₹#,##0">₹2,745</td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>25</td><td>Income of crayons</td><td data-input="=SUMPRODUCT((A2:A5=&quot;Crayon&quot;)*B2:B5*C2:C5)" data-format="₹#,##0">₹1,225</td></tr>
+            <tr><td>Bear</td><td data-input="60" data-format="₹#,##0">₹60</td><td>12</td><td></td><td></td></tr>
+            <tr><td>Crayon</td><td data-input="35" data-format="₹#,##0">₹35</td><td>10</td><td></td><td></td></tr>
             </table>
             </div>
             </figure>
-            <p><code>(A2:A5=&quot;Coffee&quot;)</code> gives <code>TRUE</code> or <code>FALSE</code> for each row, and they count as 1 or 0 in the multiplication.</p>
+            <p><code>(A2:A5=&quot;Crayon&quot;)</code> gives <code>TRUE</code> or <code>FALSE</code> for each row, and they count as 1 or 0 in the multiplication.</p>
             <h3 id="a-real-star">A real star</h3>
             <p>To find a real <code>*</code> or <code>?</code>, write a tilde before it: <code>&quot;~*&quot;</code>.</p>
             <h3 id="long-numbers">Long numbers</h3>
