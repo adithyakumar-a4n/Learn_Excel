@@ -661,7 +661,6 @@ write("revise.html", shell({
     main: `        <h1>Revise</h1>
         <p class="lead">Find a topic quickly, or test yourself.</p>
         <noscript>
-            <style>main section { display: none; }</style>
             <p class="needs"><strong>JavaScript is off.</strong> Searching and test questions need it. Without it, you can revise with these pages:</p>
             <ul>
                 <li><a href="cheat-sheet.html">Cheat sheet</a>: formulas, keys and steps on one page</li>

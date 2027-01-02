@@ -71,11 +71,13 @@ module.exports = ({ xl, stages, parts, ready, lessons, indent, paths, projects, 
                 <span class="data-bar" id="data-bar" aria-hidden="true" hidden><i></i></span>
                 <a class="start" id="start" href="${ready[0].folder}/index.html">Start with lesson ${Number(ready[0].number)}</a>
             </div>
-            <figure class="quote" id="quote" data-cell="quote" hidden>
-                <blockquote id="quote-words" aria-live="polite"></blockquote>
-                <figcaption><span id="quote-who"></span><cite id="quote-work"></cite></figcaption>
+            <div class="quote" id="quote" data-cell="quote" hidden>
+                <figure>
+                    <blockquote id="quote-words" aria-live="polite"></blockquote>
+                    <figcaption><span id="quote-who"></span><cite id="quote-work"></cite></figcaption>
+                </figure>
                 <button type="button" id="new-quote">New quote</button>
-            </figure>
+            </div>
 ${parts.map(({ title, id, count, lessons: inside }, i) => `            <div class="part" data-cell="part${i + 1}">
                 <a href="#${id}">${title}</a>
                 <span class="part-count">${count} lessons</span>

@@ -111,6 +111,7 @@ button, summary { touch-action: manipulation; }
 #part { padding: 0.4rem; font: inherit; }
 #begin, #card button { padding: 0.45rem 1rem; font: inherit; color: #13241a; background: #fff; border: 1px solid #13241a; cursor: pointer; }
 #begin { color: #fff; background: #107c41; border-color: #107c41; }
+@media (scripting: none) { main:has(#begin) section { display: none; } } /* the search and the test questions need JavaScript */
 /* A wide screen has room for the list of contents beside the text. search.js opens it. */
 @media screen and (min-width: 80rem) {
     body:has(.toc) { box-sizing: border-box; max-width: 82rem; padding-right: 22rem; }
