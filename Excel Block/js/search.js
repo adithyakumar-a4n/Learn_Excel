@@ -180,3 +180,9 @@
         }, true);
     });
 })();
+
+// On a wide screen, the list of contents stays open beside the text.
+{
+    const contents = document.querySelector(".toc");
+    if (contents && matchMedia("(min-width: 80rem)").matches) contents.open = true;
+}

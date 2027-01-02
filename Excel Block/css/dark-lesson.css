@@ -33,6 +33,9 @@
 :where([data-theme="dark"]) #card { background: #181d1a; }
 :where([data-theme="dark"]) #begin, :where([data-theme="dark"]) #card button { color: #cee4d6; background: #131714; border: 1px solid #cee4d6; }
 :where([data-theme="dark"]) #begin { color: #fff; background: #107c41; border-color: #107c41; }
+@media screen and (min-width: 80rem) {
+:where([data-theme="dark"]) .toc { border-left: 1px solid #203e2d; }
+}
 :where([data-theme="dark"]) .wireframe > div { border: 2px dashed #5f7268; }
 :where([data-theme="dark"]) .cards > div { background: #131714; border: 1px solid #2c343d; }
 :where([data-theme="dark"]) .cards .good { color: #75bc8a; }

@@ -111,6 +111,15 @@ button, summary { touch-action: manipulation; }
 #part { padding: 0.4rem; font: inherit; }
 #begin, #card button { padding: 0.45rem 1rem; font: inherit; color: #13241a; background: #fff; border: 1px solid #13241a; cursor: pointer; }
 #begin { color: #fff; background: #107c41; border-color: #107c41; }
+/* A wide screen has room for the list of contents beside the text. search.js opens it. */
+@media screen and (min-width: 80rem) {
+    body:has(.toc) { box-sizing: border-box; max-width: 82rem; padding-right: 22rem; }
+    body:has(.toc) main > section > :is(p, ul, ol, dl), body:has(.toc) main > :is(p, ul):not(.tasks, .needs) { max-width: 46rem; }
+    .toc { position: fixed; top: 1rem; left: calc(50% + 22rem); width: 18rem; max-height: calc(100vh - 2rem); margin: 0; padding-left: 1.25rem; overflow-y: auto; font-size: 0.95rem; border-left: 1px solid #b7d9c4; }
+    .toc ul { padding-left: 0; list-style: none; }
+    .toc li { margin: 0.45rem 0; }
+    .toc summary { font-weight: bold; }
+}
 @media print { header, footer, .toc, .tasks, .finish, .run, .skip { display: none; } body { max-width: none; } }
 
 /* The plan of a dashboard */
