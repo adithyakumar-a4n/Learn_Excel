@@ -795,7 +795,9 @@ fs.writeFileSync(path.join(out, "js/quotes.js"), `// Built by tools/build.cjs fr
 const parts = course.map((part) => ({ title: part.name, id: slug(part.name), lessons: lessons.filter((lesson) => lesson.ready && lesson.part === part.name), count: lessons.filter((lesson) => lesson.ready && lesson.part === part.name).length }));
 const home = require("./home.cjs")({ xl, stages, parts, ready, lessons, indent, paths, projects, count, interview });
 // home.cjs names the files as seen from "Excel Block". The page itself is one folder higher.
-fs.writeFileSync(path.join(out, "../index.html"), home.replace(/((?:href|src)=")(?!https?:|#|index\.html)/g, "$1Excel%20Block/").replaceAll("Excel%20Block/../", ""));
+// The version changes with each stylesheet, so browsers never show the new page with styles they saved earlier.
+const version = (file) => require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(out, file), "utf8").replaceAll("\r", "")).digest("hex").slice(0, 8);
+fs.writeFileSync(path.join(out, "../index.html"), home.replace(/(href=")(css\/[\w-]+\.css)"/g, (_, start, file) => `${start}${file}?v=${version(file)}"`).replace(/((?:href|src)=")(?!https?:|#|index\.html)/g, "$1Excel%20Block/").replaceAll("Excel%20Block/../", ""));
 fs.writeFileSync(path.join(output, "workbooks.json"), JSON.stringify(books));
 
 // Every state of every practice sheet with its results: at the start, after each button, and with the answer of the task

@@ -322,7 +322,7 @@ button.main { font-weight: bold; color: var(--on-band); background: var(--band);
 
 /* Creator */
 
-.site-footer { --edge: max(1.25rem, (100% - var(--page)) / 2); color: #fff; background: var(--dark); }
+.site-footer { --edge: max(1.25rem, 50% - 55rem); color: #fff; background: var(--dark); }
 .site-footer a { color: inherit; }
 .site-footer :focus-visible { outline-color: var(--bright); }
 .maker { display: grid; grid-template-columns: 15rem minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 2.2rem 3rem; padding: 3.5rem var(--edge) 2.9rem; }
