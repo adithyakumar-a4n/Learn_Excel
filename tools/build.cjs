@@ -281,6 +281,7 @@ const lessonLink = (up) => (number) => {
 const tidy = (html) => indent(html.replace(/<h3>(.*?)<\/h3>/g, (_, text) => `<h3 id="${slug(text)}">${text}</h3>`), 12);
 
 // The frame of every page except the home page
+const SITE = "https://adithyakumar-a4n.github.io/";
 const known = Object.keys(Engine.parts.FUNCTIONS).length;
 function shell({ title, about, up, here, before = "", main, after = "", scripts = SCRIPTS, id = "", kind = "lesson" }) {
     const live = /<figure class="xl/.test(main);
@@ -291,6 +292,15 @@ function shell({ title, about, up, here, before = "", main, after = "", scripts 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="${escape(about)}">
     <title>${escape(title)} | Learn Excel</title>
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="%PAGE%">
+    <meta property="og:title" content="${escape(title)} | Learn Excel">
+    <meta property="og:description" content="${escape(about)}">
+    <meta property="og:image" content="${SITE}Learn_Excel/assets/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A green Excel sheet with the words Learn Excel in the selected cell">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="${up}../assets/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${up}css/lesson.css">
     <link rel="stylesheet" href="${up}css/sheet.css">
@@ -346,7 +356,7 @@ function read(file, up) {
 }
 const write = (file, text) => {
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
-    fs.writeFileSync(path.join(out, file), text);
+    fs.writeFileSync(path.join(out, file), text.replace("%PAGE%", () => `${SITE}Learn_Excel/Excel%20Block/${encodeURI(file)}`));
 };
 const readme = (goals) => goals.map((goal) => `- ${goal}`).join("\n");
 // The files of a folder, and what to do with each kind.
